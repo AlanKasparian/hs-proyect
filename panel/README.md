@@ -1,0 +1,25 @@
+# Panel de servidores de juegos
+
+Muestra los contenedores con la etiqueta `gameserver: "true"`; enciende/apaga/reinicia,
+lanza comandos rápidos por RCON y enseña el registro. Solo accesible por Tailscale (100.113.74.28:3005).
+
+## Etiquetas en el compose de cada servidor (servicio `mc`)
+    labels:
+      gameserver: "true"
+      panel.title: "Craftoria 2"
+      panel.rcon.host: "craftoria2-ts"      # nombre del contenedor sidecar
+      panel.cmd.01-dia: "Día|time set day"
+      panel.cmd.02-noche: "Noche|time set night"
+      panel.cmd.03-despejar: "Despejar|weather clear"
+      panel.cmd.04-lluvia: "Lluvia|weather rain"
+      panel.cmd.05-guardar: "Guardar mundo|save-all"
+Y en el servicio `tailscale`:
+    networks: [default, gamenet]
+y al final del fichero:
+    networks:
+      gamenet:
+        external: true
+
+## Despliegue
+    docker network create gamenet
+    cd panel && docker compose up -d --build

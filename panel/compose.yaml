@@ -1,0 +1,60 @@
+name: panel
+
+services:
+  # Proxy 1, SOLO LECTURA: listar contenedores, inspect, logs y stats.
+  # POST=0 deniega todo lo que no sea GET.
+  docker-proxy-games:
+    image: tecnativa/docker-socket-proxy:latest
+    restart: unless-stopped
+    environment:
+      CONTAINERS: "1"
+      POST: "0"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    security_opt:
+      - no-new-privileges:true
+    networks: [backend]
+
+  # Proxy 2, SOLO ACCIONES: el filtro de método exige POST=1, pero con CONTAINERS=0
+  # lo único permitido es /containers/<id>/start y /stop (ALLOW_*); el resto cae en deny.
+  # No se activa ALLOW_RESTARTS (incluye kill): el reinicio del panel es stop + start.
+  docker-proxy-actions:
+    image: tecnativa/docker-socket-proxy:latest
+    restart: unless-stopped
+    environment:
+      CONTAINERS: "0"
+      POST: "1"
+      ALLOW_START: "1"
+      ALLOW_STOP: "1"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    security_opt:
+      - no-new-privileges:true
+    networks: [backend]
+
+  panel:
+    build: .
+    container_name: game-panel
+    restart: unless-stopped
+    depends_on: [docker-proxy-games, docker-proxy-actions]
+    environment:
+      DOCKER_HOST: tcp://docker-proxy-games:2375
+      DOCKER_ACTION_HOST: tcp://docker-proxy-actions:2375
+      ALLOWED_HOSTS: ${PANEL_HOSTS:-100.113.74.28:3005,home-server:3005}
+      STOP_TIMEOUT: "120"
+    ports:
+      - "100.113.74.28:3005:8080"
+    networks: [backend, gamenet]
+    user: "10001:10001"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+
+networks:
+  backend:
+  # red compartida con los sidecars de los servidores (para llegar al RCON)
+  gamenet:
+    external: true

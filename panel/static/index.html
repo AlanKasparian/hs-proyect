@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servidores de juegos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%2346c98b'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%232e9f6c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --slate:#1e2229; --deep:#262b34; --raised:#2d333d; --edge:#39404c; --log:#171a1f;
+  --parch:#ebe6d6; --ash:#8e97a4; --emerald:#46c98b; --redstone:#e5584b; --gold:#e8b64a; --lapis:#7b9cff;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  --mono:"Cascadia Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--slate);color:var(--parch);font:15px/1.5 var(--sans)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+
+/* lista de servidores */
+.rail{background:var(--deep);border-right:1px solid var(--edge);padding:24px 0}
+.rail h1{margin:0 20px 16px;font-size:15px;font-weight:600;color:var(--ash)}
+#list{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 20px;background:none;border:0;border-left:3px solid transparent;text-align:left;cursor:pointer}
+.item:hover{background:var(--raised)}
+.item[aria-current="true"]{background:var(--raised);border-left-color:var(--parch)}
+.item .name{display:block;font-weight:600}
+.item .meta{display:block;font-size:13px;color:var(--ash)}
+.block{flex:none;width:12px;height:12px;border:2px solid var(--ash);border-radius:2px}
+.block.on{background:var(--emerald);border-color:var(--emerald)}
+.block.busy{background:var(--gold);border-color:var(--gold)}
+.block.bad{background:var(--redstone);border-color:var(--redstone)}
+.rail-note{margin:16px 20px 0;font-size:13px;color:var(--ash)}
+
+/* zona principal */
+main{padding:32px 40px 48px;max-width:1120px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.head h2{margin:0;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;font-weight:650;letter-spacing:-.015em}
+#state{margin:6px 0 0;color:var(--ash)}
+#state.warn{color:var(--gold)}
+#state.bad{color:var(--redstone)}
+#image{margin:2px 0 0;font:12.5px var(--mono);color:var(--ash)}
+
+.power{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:112px}
+.lamp{width:96px;height:96px;border:0;border-radius:6px;cursor:pointer;display:grid;place-items:center;color:var(--parch);
+  background:#2b313b;box-shadow:inset 0 0 0 6px #353c48,inset 0 -10px 0 rgba(0,0,0,.25)}
+.lamp svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.lamp.on{background:var(--emerald);color:#0f3a26;box-shadow:inset 0 0 0 6px #2e9f6c,inset 0 -10px 0 rgba(0,0,0,.18),0 0 32px rgba(70,201,139,.32)}
+.lamp.busy{background:var(--gold);color:#4a3607;cursor:progress;box-shadow:inset 0 0 0 6px #c4932c,inset 0 -10px 0 rgba(0,0,0,.18);animation:pulse 1.4s ease-in-out infinite}
+.lamp:disabled:not(.busy){opacity:.5;cursor:default}
+@keyframes pulse{50%{filter:brightness(.82)}}
+@media (prefers-reduced-motion:reduce){.lamp.busy{animation:none}}
+#power-label{font-weight:600}
+.linkish{background:none;border:0;padding:2px 4px;color:var(--ash);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkish:hover{color:var(--parch)}
+
+.confirm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0 0;padding:12px 16px;border:1px solid var(--edge);border-left:3px solid var(--gold);border-radius:6px;background:var(--deep)}
+.confirm[hidden]{display:none}
+.confirm p{margin:0;flex:1 1 280px}
+
+.btn{min-height:40px;padding:6px 16px;border:1px solid var(--edge);border-radius:6px;background:var(--raised);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--ash)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.danger{background:var(--redstone);border-color:var(--redstone);color:#2a0b08;font-weight:600}
+
+/* lecturas */
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:32px 0 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}
+.readout{padding:16px 20px}
+.readout + .readout{border-left:1px solid var(--edge)}
+.readout:first-child{padding-left:0}
+.readout dt{font-size:13px;color:var(--ash)}
+.readout dd{margin:2px 0 0;font:600 22px/1.3 var(--mono)}
+.readout small{font:13px var(--sans);color:var(--ash);font-weight:400}
+.bar{height:6px;margin-top:8px;border-radius:3px;background:var(--edge);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--emerald);transition:width .4s}
+.bar i.mid{background:var(--gold)}
+.bar i.high{background:var(--redstone)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+section{margin-top:32px}
+.who{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.who span{padding:2px 10px;border:1px solid var(--edge);border-radius:999px;background:var(--deep);font-size:14px}
+.who[hidden]{display:none}
+.hist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.chart h4{margin:0 0 4px;font-size:14px;font-weight:500;color:var(--ash)}
+.chart svg{display:block;width:100%;height:84px;background:var(--deep);border-radius:6px}
+.chart .axis{margin:4px 0 0;font-size:12.5px;color:var(--ash);display:flex;justify-content:space-between}
+@media (max-width:860px){.hist{grid-template-columns:1fr}}
+h3{margin:0 0 12px;font-size:16px;font-weight:600}
+#cmds{display:flex;flex-wrap:wrap;gap:8px}
+.hint{margin:0;font-size:13px;color:var(--ash)}
+
+/* registro */
+.logbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+.logbar h3{margin:0 auto 0 0}
+.logbar label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ash)}
+.logbar input[type=search]{width:180px;min-height:36px;padding:4px 10px;border:1px solid var(--edge);border-radius:6px;background:var(--deep)}
+#log{height:clamp(320px,52vh,640px);overflow:auto;padding:10px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--log);font:12.5px/1.55 var(--mono);overflow-wrap:anywhere}
+.ln{white-space:pre-wrap}
+.ln[hidden]{display:none}
+.ln .t{color:#6d7684;margin-right:10px}
+.ln.w{color:var(--gold)}
+.ln.e{color:var(--redstone)}
+
+#empty{max-width:560px}
+#empty[hidden],#view[hidden]{display:none}
+#empty code{font:13px var(--mono);background:var(--deep);padding:1px 6px;border-radius:4px}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(560px,calc(100vw - 32px));padding:10px 16px;border:1px solid var(--edge);border-left:3px solid var(--emerald);border-radius:6px;background:var(--raised);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#toast.bad{border-left-color:var(--redstone)}
+#toast[hidden]{display:none}
+
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{border-right:0;border-bottom:1px solid var(--edge);padding:16px 0 0}
+  #list{display:flex;overflow-x:auto}
+  .item{width:auto;flex:none;border-left:0;border-bottom:3px solid transparent}
+  .item[aria-current="true"]{border-bottom-color:var(--parch)}
+  main{padding:24px 16px 40px}
+  .head{flex-direction:column}
+  .readouts{grid-template-columns:1fr}
+  .readout + .readout{border-left:0;border-top:1px solid var(--edge)}
+  .readout:first-child{padding-left:20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Servidores">
+    <h1>Servidores</h1>
+    <ul id="list"></ul>
+    <p class="rail-note" id="rail-note"></p>
+  </nav>
+
+  <main>
+    <div id="empty" hidden>
+      <h2>No hay servidores todavía</h2>
+      <p>El panel muestra los contenedores que llevan la etiqueta <code>gameserver: "true"</code>. Añádela al servicio de Minecraft de tu <code>compose.yaml</code> y ejecuta <code>docker compose up -d</code>.</p>
+    </div>
+
+    <div id="view" hidden>
+      <header class="head">
+        <div>
+          <h2 id="title"></h2>
+          <p id="state"></p>
+          <p id="image"></p>
+        </div>
+        <div class="power">
+          <button id="power" class="lamp" type="button" aria-label="Encender">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+          </button>
+          <span id="power-label">Encender</span>
+          <button id="restart" class="linkish" type="button" hidden>Reiniciar</button>
+        </div>
+      </header>
+
+      <div id="confirm" class="confirm" hidden role="alertdialog" aria-labelledby="confirm-text">
+        <p id="confirm-text"></p>
+        <button id="confirm-yes" class="btn danger" type="button"></button>
+        <button id="confirm-no" class="btn" type="button">Cancelar</button>
+      </div>
+
+      <dl class="readouts">
+        <div class="readout"><dt>Memoria</dt><dd id="mem">—</dd><div class="bar" aria-hidden="true"><i id="mem-bar"></i></div></div>
+        <div class="readout"><dt>Procesador</dt><dd id="cpu">—</dd></div>
+        <div class="readout"><dt>Jugadores</dt><dd id="players">—</dd></div>
+      </dl>
+
+      <div id="who" class="who" hidden aria-label="Jugadores conectados"></div>
+
+      <section aria-labelledby="h-hist">
+        <h3 id="h-hist">Última hora</h3>
+        <div class="hist">
+          <div class="chart"><h4>Memoria</h4><svg id="c-mem" viewBox="0 0 300 84" preserveAspectRatio="none" role="img" aria-label="Memoria usada en la última hora"></svg><p class="axis" id="a-mem"></p></div>
+          <div class="chart"><h4>Procesador</h4><svg id="c-cpu" viewBox="0 0 300 84" preserveAspectRatio="none" role="img" aria-label="Procesador en la última hora"></svg><p class="axis" id="a-cpu"></p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-cmds">
+        <h3 id="h-cmds">Comandos rápidos</h3>
+        <div id="cmds"></div>
+      </section>
+
+      <section aria-labelledby="h-log">
+        <div class="logbar">
+          <h3 id="h-log">Registro</h3>
+          <label><input type="checkbox" id="follow" checked> Seguir</label>
+          <input type="search" id="filter" placeholder="Filtrar" aria-label="Filtrar el registro">
+          <button id="clear" class="btn" type="button">Limpiar</button>
+        </div>
+        <div id="log" tabindex="0" role="log" aria-label="Registro del servidor"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const S = {servers: [], sel: null, d: null, live: null, lastTs: '', cmdsKey: '', listKey: '', logBusy: false};
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, {...opts, cache: 'no-store', headers: {'X-Panel-Request': '1'}});
+  let data = null;
+  try { data = await r.json(); } catch (e) { /* sin cuerpo */ }
+  if (!r.ok) throw new Error((data && data.error) || 'Error ' + r.status);
+  return data;
+}
+
+let toastTimer;
+function toast(msg, bad = false, ms = 6000) {
+  const t = $('#toast');
+  t.textContent = msg; t.className = bad ? 'bad' : ''; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms);
+}
+
+const gib = b => (b / 2 ** 30).toFixed(1).replace('.', ',');
+function ago(iso) {
+  const m = Math.floor(Math.max(0, Date.now() - Date.parse(iso)) / 60000);
+  if (m < 1) return 'unos segundos';
+  if (m < 60) return m + ' min';
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + ' h ' + (m % 60) + ' min';
+  return Math.floor(h / 24) + ' d ' + (h % 24) + ' h';
+}
+const BUSY_TEXT = {start: 'Encendiendo…', stop: 'Apagando y guardando el mundo…', restart: 'Reiniciando…'};
+
+function stateInfo(x) {
+  if (x.busy) return {text: BUSY_TEXT[x.busy], cls: 'warn', block: 'busy', short: BUSY_TEXT[x.busy].replace('…', '')};
+  if (x.state === 'running') {
+    if (x.health === 'starting') return {text: 'Arrancando: cargando mods…', cls: 'warn', block: 'busy', short: 'Arrancando'};
+    if (x.health === 'unhealthy') return {text: 'En marcha, pero no responde', cls: 'bad', block: 'bad', short: 'No responde'};
+    return {text: x.started_at ? 'En marcha desde hace ' + ago(x.started_at) : 'En marcha', cls: '', block: 'on', short: 'En marcha'};
+  }
+  if (x.state === 'restarting') return {text: 'Se reinicia en bucle: revisa el registro', cls: 'bad', block: 'bad', short: 'En bucle'};
+  if (x.state === 'created') return {text: 'Creado, aún sin arrancar', cls: '', block: '', short: 'Sin arrancar'};
+  return {text: 'Apagado', cls: '', block: '', short: 'Apagado'};
+}
+
+/* ---- lista ---- */
+function renderRail() {
+  const key = JSON.stringify(S.servers.map(s => [s.name, s.title, s.state, s.busy, s.sel = s.name === S.sel]));
+  if (key === S.listKey) return;
+  S.listKey = key;
+  const ul = $('#list'); ul.textContent = '';
+  for (const s of S.servers) {
+    const info = stateInfo(s);
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'item';
+    b.setAttribute('aria-current', s.name === S.sel ? 'true' : 'false');
+    const blk = document.createElement('span'); blk.className = 'block ' + info.block;
+    const txt = document.createElement('span');
+    const n = document.createElement('span'); n.className = 'name'; n.textContent = s.title;
+    const m = document.createElement('span'); m.className = 'meta'; m.textContent = info.short;
+    txt.append(n, m); b.append(blk, txt);
+    b.onclick = () => select(s.name);
+    li.append(b); ul.append(li);
+  }
+}
+
+async function loadList() {
+  try {
+    const data = await api('/api/servers');
+    S.servers = data.servers;
+    $('#rail-note').textContent = '';
+    if (!S.servers.some(s => s.name === S.sel)) S.sel = null;
+    if (!S.sel && S.servers.length) {
+      const wanted = decodeURIComponent(location.hash.slice(1));
+      select(S.servers.some(s => s.name === wanted) ? wanted : S.servers[0].name);
+    }
+    $('#empty').hidden = S.servers.length > 0;
+    $('#view').hidden = !S.sel;
+    renderRail();
+  } catch (e) {
+    $('#rail-note').textContent = e.message;
+  }
+}
+
+function select(name) {
+  S.sel = name; S.d = null; S.live = null; S.lastTs = ''; S.cmdsKey = '';
+  history.replaceState(null, '', '#' + encodeURIComponent(name));
+  $('#log').textContent = ''; $('#confirm').hidden = true;
+  $('#view').hidden = false;
+  S.listKey = ''; renderRail();
+  loadDetail().then(loadLive); loadLogs(true); loadHistory(); renderWho();
+}
+
+/* ---- detalle ---- */
+async function loadDetail() {
+  const name = S.sel; if (!name) return;
+  try {
+    const d = await api('/api/servers/' + encodeURIComponent(name));
+    if (name !== S.sel) return;
+    const wasRunning = S.d && S.d.state === 'running';
+    S.d = d; renderDetail();
+    if (d.state === 'running' && !wasRunning) loadLive();
+    const mine = S.servers.find(s => s.name === name);
+    if (mine) { mine.state = d.state; mine.busy = d.busy; renderRail(); }
+    if (d.last_error) toast(d.last_error.message, true, 9000);
+  } catch (e) { $('#state').textContent = e.message; $('#state').className = 'bad'; }
+}
+
+function renderDetail() {
+  const d = S.d, info = stateInfo(d);
+  $('#title').textContent = d.title;
+  $('#state').textContent = info.text; $('#state').className = info.cls;
+  $('#image').textContent = d.image || '';
+  document.title = d.title + ' · Servidores de juegos';
+  const p = $('#power'), run = d.state === 'running' && !d.busy && d.health !== 'starting';
+  p.className = 'lamp' + (d.busy || d.health === 'starting' ? ' busy' : (d.state === 'running' ? ' on' : ''));
+  p.disabled = !!d.busy;
+  const label = d.busy ? 'Espera…' : (d.state === 'running' ? 'Apagar' : 'Encender');
+  p.setAttribute('aria-label', label); $('#power-label').textContent = label;
+  $('#restart').hidden = !(d.state === 'running' && !d.busy);
+  const key = JSON.stringify([d.commands, d.state === 'running']);
+  if (key !== S.cmdsKey) {
+    S.cmdsKey = key;
+    const box = $('#cmds'); box.textContent = '';
+    if (!d.commands.length) {
+      const h = document.createElement('p'); h.className = 'hint';
+      h.textContent = 'Este servidor no define comandos. Añade etiquetas panel.cmd.* en su compose.yaml.';
+      box.append(h);
+    }
+    for (const c of d.commands) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.textContent = c.label; b.title = c.command;
+      b.disabled = d.state !== 'running';
+      b.onclick = () => runCmd(c, b);
+      box.append(b);
+    }
+  }
+  if (!run && d.state !== 'running') { $('#mem').textContent = '—'; $('#cpu').textContent = '—'; $('#players').textContent = '—'; $('#mem-bar').style.width = '0'; }
+}
+
+async function loadLive() {
+  const name = S.sel; if (!name || !S.d || S.d.state !== 'running') return;
+  try {
+    const l = await api('/api/servers/' + encodeURIComponent(name) + '/live');
+    if (name !== S.sel) return;
+    S.live = l; renderLive(); renderWho();
+  } catch (e) { /* la siguiente lectura lo reintenta */ }
+}
+
+function renderLive() {
+  const l = S.live; if (!l || !l.running) return;
+  const used = l.stats.mem_used, lim = (S.d && S.d.memory_limit) || l.stats.mem_limit;
+  const pct = lim ? used / lim * 100 : 0;
+  $('#mem').textContent = '';
+  $('#mem').append(gib(used), ' ');
+  const sm = document.createElement('small'); sm.textContent = 'de ' + gib(lim) + ' GiB'; $('#mem').append(sm);
+  const bar = $('#mem-bar'); bar.style.width = Math.min(100, pct).toFixed(1) + '%';
+  bar.className = pct > 95 ? 'high' : (pct > 85 ? 'mid' : '');
+  $('#cpu').textContent = l.stats.cpu.toFixed(0) + ' %';
+  const pl = $('#players'); pl.textContent = '';
+  if (l.players === null) { pl.append('—'); const s = document.createElement('small'); s.textContent = l.rcon_error ? ' sin RCON' : ''; pl.append(s); pl.title = l.rcon_error || ''; }
+  else { pl.title = ''; pl.append(String(l.players), ' '); const s = document.createElement('small'); s.textContent = 'de ' + l.players_max; pl.append(s); }
+}
+
+function renderWho() {
+  const box = $('#who'), names = (S.live && S.live.running && S.live.names) || [];
+  box.textContent = ''; box.hidden = !names.length;
+  for (const n of names) { const s = document.createElement('span'); s.textContent = n; box.append(s); }
+}
+
+/* ---- historial ---- */
+function drawChart(svgId, axisId, pts, max, fmt) {
+  const svg = $(svgId); svg.textContent = '';
+  const NS = 'http://www.w3.org/2000/svg';
+  if (pts.length < 2) { $(axisId).textContent = 'Reuniendo datos…'; return; }
+  const t0 = pts[0][0], t1 = pts[pts.length - 1][0], span = Math.max(t1 - t0, 1);
+  const xy = p => [((p[0] - t0) / span * 296 + 2).toFixed(1), (80 - Math.min(p[1] / max, 1) * 76).toFixed(1)];
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + xy(p).join(' ')).join(' ');
+  const area = document.createElementNS(NS, 'path');
+  area.setAttribute('d', d + ' L298 82 L2 82 Z'); area.setAttribute('fill', 'rgba(70,201,139,.16)');
+  const line = document.createElementNS(NS, 'path');
+  line.setAttribute('d', d); line.setAttribute('fill', 'none'); line.setAttribute('stroke', '#46c98b');
+  line.setAttribute('stroke-width', '1.6'); line.setAttribute('vector-effect', 'non-scaling-stroke');
+  svg.append(area, line);
+  const vals = pts.map(p => p[1]);
+  $(axisId).textContent = 'hace ' + Math.max(1, Math.round(span / 60)) + ' min · máx. ' + fmt(Math.max(...vals)) + ' · ahora ' + fmt(vals[vals.length - 1]);
+}
+async function loadHistory() {
+  const name = S.sel; if (!name) return;
+  try {
+    const h = await api('/api/servers/' + encodeURIComponent(name) + '/history');
+    if (name !== S.sel) return;
+    const lim = (S.d && S.d.memory_limit) || 8 * 2 ** 30;
+    drawChart('#c-mem', '#a-mem', h.points.map(p => [p[0], p[2]]), lim, v => gib(v) + ' GiB');
+    drawChart('#c-cpu', '#a-cpu', h.points.map(p => [p[0], p[1]]), 100, v => v.toFixed(0) + ' %');
+  } catch (e) { /* se reintenta */ }
+}
+
+/* ---- acciones ---- */
+async function act(action) {
+  const name = S.sel;
+  try {
+    await api('/api/servers/' + encodeURIComponent(name) + '/' + action, {method: 'POST'});
+    if (S.d) { S.d.busy = action; renderDetail(); }
+    setTimeout(loadDetail, 600);
+  } catch (e) { toast(e.message, true); }
+}
+
+let pending = null;
+function askConfirm(action) {
+  const n = S.live && S.live.players;
+  const who = n > 0 ? 'Hay ' + n + (n === 1 ? ' jugador conectado' : ' jugadores conectados') + ' y se quedará' + (n === 1 ? '' : 'n') + ' sin servidor. ' : '';
+  $('#confirm-text').textContent = who + (action === 'stop' ? 'Se guardará el mundo antes de apagar.' : 'Se guardará el mundo y el servidor tardará un minuto en volver.');
+  $('#confirm-yes').textContent = action === 'stop' ? 'Apagar' : 'Reiniciar';
+  pending = action; $('#confirm').hidden = false; $('#confirm-yes').focus();
+}
+$('#power').onclick = () => { if (!S.d || S.d.busy) return; S.d.state === 'running' ? askConfirm('stop') : act('start'); };
+$('#restart').onclick = () => askConfirm('restart');
+$('#confirm-no').onclick = () => { pending = null; $('#confirm').hidden = true; $('#power').focus(); };
+$('#confirm-yes').onclick = () => { const a = pending; pending = null; $('#confirm').hidden = true; if (a) act(a); };
+
+async function runCmd(c, btn) {
+  btn.disabled = true;
+  try {
+    const r = await api('/api/servers/' + encodeURIComponent(S.sel) + '/cmd/' + encodeURIComponent(c.id), {method: 'POST'});
+    toast(r.label + ': ' + r.output);
+  } catch (e) { toast(e.message, true); }
+  btn.disabled = !(S.d && S.d.state === 'running');
+}
+
+/* ---- registro ---- */
+const LOGMAX = 1500;
+function lineEl(raw) {
+  const sp = raw.indexOf(' ');
+  const ts = sp > 0 ? raw.slice(0, sp) : '', text = sp > 0 ? raw.slice(sp + 1) : raw;
+  const el = document.createElement('div'); el.className = 'ln';
+  if (/\/(ERROR|FATAL)\]|\bERROR\b|\bFATAL\b|Exception/.test(text)) el.classList.add('e');
+  else if (/\/WARN\]|\bWARN\b/.test(text)) el.classList.add('w');
+  const t = document.createElement('span'); t.className = 't';
+  const date = new Date(ts); t.textContent = isNaN(date) ? '' : date.toLocaleTimeString('es-ES');
+  el.append(t, text); el.dataset.q = text.toLowerCase();
+  return {el, ts};
+}
+function applyFilter(el) { const q = $('#filter').value.trim().toLowerCase(); el.hidden = !!q && !el.dataset.q.includes(q); }
+
+async function loadLogs(first) {
+  const name = S.sel; if (!name || S.logBusy) return;
+  S.logBusy = true;
+  try {
+    const url = '/api/servers/' + encodeURIComponent(name) + '/logs?' + (first || !S.lastTs ? 'tail=400' : 'since=' + Math.floor(Date.parse(S.lastTs) / 1000));
+    const data = await api(url);
+    if (name !== S.sel) return;
+    const log = $('#log'), frag = document.createDocumentFragment();
+    for (const raw of data.lines) {
+      const {el, ts} = lineEl(raw);
+      if (ts && S.lastTs && ts <= S.lastTs) continue;
+      if (ts) S.lastTs = ts;
+      applyFilter(el); frag.append(el);
+    }
+    if (frag.childNodes.length) {
+      log.append(frag);
+      while (log.childNodes.length > LOGMAX) log.removeChild(log.firstChild);
+      if ($('#follow').checked) log.scrollTop = log.scrollHeight;
+    }
+  } catch (e) { /* se reintenta en el siguiente ciclo */ }
+  finally { S.logBusy = false; }
+}
+$('#log').addEventListener('scroll', () => {
+  const l = $('#log'); $('#follow').checked = l.scrollHeight - l.scrollTop - l.clientHeight < 60;
+});
+$('#follow').onchange = () => { if ($('#follow').checked) $('#log').scrollTop = $('#log').scrollHeight; };
+$('#filter').oninput = () => document.querySelectorAll('#log .ln').forEach(applyFilter);
+$('#clear').onclick = () => { $('#log').textContent = ''; };
+
+/* ---- ciclos ---- */
+const every = (fn, ms) => setInterval(() => { if (!document.hidden) fn(); }, ms);
+every(loadHistory, 15000); every(loadList, 5000); every(loadDetail, 3000); every(loadLive, 5000); every(() => loadLogs(false), 2000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadList(); loadDetail(); loadLive(); } });
+loadList();
+</script>
+</body>
+</html>

@@ -12,6 +12,7 @@ services:
       TS_ACCEPT_DNS: "false"
     volumes:
       - ./ts-state:/var/lib/tailscale
+    networks: [default, gamenet]
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
@@ -28,6 +29,13 @@ services:
     mem_limit: 8g
     labels:
       gameserver: "true"
+      panel.title: "Craftoria 2"
+      panel.rcon.host: "craftoria2-ts"
+      panel.cmd.01-dia: "Día|time set day"
+      panel.cmd.02-noche: "Noche|time set night"
+      panel.cmd.03-despejar: "Despejar|weather clear"
+      panel.cmd.04-lluvia: "Lluvia|weather rain"
+      panel.cmd.05-guardar: "Guardar mundo|save-all"
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
@@ -36,3 +44,7 @@ services:
       RCON_PASSWORD: ${RCON_PASSWORD}
     volumes:
       - ./data:/data
+
+networks:
+  gamenet:
+    external: true
