@@ -1,0 +1,121 @@
+# 0. Plan maestro
+
+Documento vivo: es lo primero que se lee y se actualiza al cerrar cada tarea.
+Última revisión: 2026-12-12.
+
+## Estado
+- **Fase 0** (decisiones y mediciones). No hay código, compose ni nada desplegado.
+- El proyecto está en `~/hs-proyect/secretaria` (repo Git), fuera de Dockge, igual que el panel.
+
+## Decisiones tomadas
+| Fecha | Decisión | Dónde se detalla |
+|---|---|---|
+| 2026-12-12 | El proyecto vive en el repo, no en `/opt/stacks` | este documento |
+| — | En Slack se responde siempre en texto | [02-arquitectura.md](02-arquitectura.md) |
+| 2026-12-12 | La memoria a largo plazo va en un grafo (candidato: Hindsight) | [07-memoria.md](07-memoria.md) |
+| 2026-12-12 | No se programa nada hasta cerrar la fase 0 | este documento |
+
+## Presupuesto de RAM (rellenar en T3 y T4)
+Disponibles con Craftoria apagado: **~9,9 GiB** (`free -h`, 2026-12-12).
+
+| Componente | Craftoria apagado | Craftoria encendido | Fuente |
+|---|---|---|---|
+| Craftoria 2 | 0 | hasta 8 GiB (`mem_limit`) | `servers/craftoria2/compose.yaml` |
+| Hermes Agent | ? | ? | T1/T4 |
+| Whisper (`base`/`small`) | ? | ? | T1 |
+| Ollama + modelo | ? | ? | T4 |
+| Hindsight | ? | ? | T7 |
+| **Margen libre** | ? | ? | debe quedar ≥ 1 GiB |
+
+Si con Craftoria encendido no hay margen, la primera pieza que sale es Ollama (ver T4).
+
+## Tareas de la fase 0
+Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
+
+### T0. Colocar el proyecto ✅
+- Hecho: proyecto en el repo, CLAUDE.md corregido con los datos reales del servidor, este plan
+  y [07-memoria.md](07-memoria.md) escritos, commit hecho.
+
+### T1. Verificar Hermes contra su documentación
+- **Quién:** Claude (lee) + Alan (revisa).
+- **Entrada:** pendientes 2-10 de [06-pendientes.md](06-pendientes.md).
+- **Primero el 9:** ¿se puede **quitar del todo** la herramienta de terminal/shell
+  (toolsets)? Si no se puede, el diseño choca con la regla de seguridad 3 y se para todo
+  hasta replantearlo.
+- **Salida:** cada pendiente con respuesta, enlace a la documentación y fecha.
+- **Hecho cuando:** no queda ningún pendiente de Hermes sin respuesta y se sabe si el diseño
+  sigue en pie.
+
+### T2. Cómo se paga Claude
+- **Quién:** Alan (consola de Anthropic) + Claude (lee los términos).
+- **Recomendación:** PLAN B (clave de API con tope mensual). El PLAN A (crédito de Pro) no está
+  claro que exista ni que se pueda usar desde herramientas de terceros.
+- Decidir también si Hindsight usa la misma clave o una aparte (aparte = gasto visible por
+  separado; recomendado).
+- **Hecho cuando:** hay una clave guardada en `.env` (con `read -rsp`, nunca en el chat), un
+  tope mensual puesto en la consola y "extra usage" comprobado.
+
+### T3. Medir la RAM real con Craftoria
+- **Quién:** Alan juega; Claude da los comandos.
+- **Cómo:** `free -h` y `docker stats --no-stream` con Craftoria vacío y con 2-3 jugadores
+  durante 15 minutos.
+- **Hecho cuando:** la columna "Craftoria encendido" del presupuesto tiene cifras reales.
+
+### T4. Cerebro local: ¿sí o no, y cuál?
+- **Quién:** Claude.
+- **Cómo:** Ollama temporal con `mem_limit`, sin puertos publicados, borrado al terminar.
+  Probar 2-3 modelos de 1-4B (Q4) y compararlos con "sin modelo local, todo con Haiku".
+- **Medir:** tokens/s en el i5-8500, RAM, si acierta llamando herramientas (10 pruebas fijas)
+  y el coste mensual estimado con Haiku para ~3 avisos al día.
+- **Hecho cuando:** hay una tabla con los resultados en este documento y una decisión.
+
+### T5. Fuentes de datos
+- **Quién:** Claude.
+- Tiempo: Open-Meteo (sin clave) para Málaga; comprobar si la probabilidad de lluvia es útil
+  para el aviso de la mañana.
+- Festivos: nacionales y de Andalucía por API pública; los locales de Málaga, en una lista a
+  mano desde el BOJA, revisada cada año.
+- **Hecho cuando:** URLs probadas con `curl` y anotadas en [06-pendientes.md](06-pendientes.md)
+  (pendiente 11).
+
+### T6. Topes de memoria en el resto de pilas (opcional, aparte)
+- **Quién:** Alan + Claude, una pila cada vez.
+- Hoy solo el panel y Craftoria tienen `mem_limit`. Poner tope a Immich (sobre todo
+  `machine_learning`), Jellyfin y la pila de monitoring evita que el kernel mate un proceso al
+  azar cuando la memoria se agote.
+- **Hecho cuando:** `docker stats` no muestra ningún contenedor con "/ 14.89GiB".
+
+### T7. Evaluar la memoria en grafo (Hindsight)
+- **Quién:** Alan lee el código del plugin y la imagen (regla 5); Claude prepara la prueba.
+- **Cómo:** con los criterios de [07-memoria.md](07-memoria.md#5-evaluación-t7-criterios-de-sirve):
+  RAM, coste por turno, calidad de recuerdo y si se pueden listar y borrar recuerdos.
+- **Depende de:** T1 (Hermes viable), T2 (clave) y T3 (RAM).
+- **Hecho cuando:** decisión "Hindsight sí", "Hindsight no → plugin propio (plan B)" o
+  "posponer", anotada en la tabla de decisiones.
+
+## Después de la fase 0
+Las fases están en [05-fases.md](05-fases.md). Cambios respecto a ese documento:
+- **Fase 1:** si T7 sale bien, Hindsight entra en el `compose.yaml` inicial (red interna, sin
+  puertos, `mem_limit`), para que la memoria se llene desde el primer día con etiquetas de
+  origen.
+- **Fase 1:** si T4 dice "sin cerebro local", la fase 2 cambia: lo proactivo sigue disparado por
+  reglas y Haiku redacta los avisos.
+- **Fase 4:** la skill `limpieza-memoria` incluye el grafo.
+
+## Riesgos principales
+| Riesgo | Efecto | Defensa |
+|---|---|---|
+| Hermes no permite quitar el shell | Rompe la regla de seguridad 3 | T1 lo primero; sin solución, no se despliega |
+| Falta RAM con Craftoria encendido | OOM, Craftoria o la secretaria se caen | T3 + T4; `mem_limit` a todo; T6 |
+| Coste de la extracción del grafo | Cada turno = una llamada más al LLM | Clave aparte con tope; `recall_budget: low`; T7 mide el coste |
+| Memoria envenenada en el grafo | Instrucciones de un correo vuelven en sesiones futuras | Etiquetas de origen, limpieza semanal y confirmación en acciones |
+| Hermes cambia rápido | La configuración deja de valer | Fijar versiones; volver a leer la documentación antes de cada fase |
+
+## Índice de documentos
+- [01-vision.md](01-vision.md): qué es y escenarios de prueba
+- [02-arquitectura.md](02-arquitectura.md): piezas y enrutado
+- [03-accesos-y-seguridad.md](03-accesos-y-seguridad.md): permisos y amenazas
+- [04-comportamiento.md](04-comportamiento.md): cómo se comporta
+- [05-fases.md](05-fases.md): fases y criterios de "hecho"
+- [06-pendientes.md](06-pendientes.md): lo que falta verificar
+- [07-memoria.md](07-memoria.md): memoria en grafo y mapa de datos
