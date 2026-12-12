@@ -1,0 +1,4 @@
+*.zip
+.env
+servers/*/data/
+servers/*/ts-state/

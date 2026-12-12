@@ -1,0 +1,38 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: craftoria2-ts
+    hostname: craftoria2
+    restart: unless-stopped
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY}
+      TS_HOSTNAME: craftoria2
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"
+      TS_ACCEPT_DNS: "false"
+    volumes:
+      - ./ts-state:/var/lib/tailscale
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    cap_add: [DAC_OVERRIDE]
+
+  mc:
+    image: itzg/minecraft-server:java25
+    container_name: craftoria2
+    user: "1000:1000"
+    network_mode: service:tailscale
+    depends_on: [tailscale]
+    restart: unless-stopped
+    stop_grace_period: 120s
+    mem_limit: 8g
+    labels:
+      gameserver: "true"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    env_file: mc.env
+    environment:
+      RCON_PASSWORD: ${RCON_PASSWORD}
+    volumes:
+      - ./data:/data
