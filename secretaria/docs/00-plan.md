@@ -21,7 +21,7 @@ Disponibles con Craftoria apagado: **~9,9 GiB** (`free -h`, 2026-12-12).
 | Componente | Craftoria apagado | Craftoria encendido | Fuente |
 |---|---|---|---|
 | Craftoria 2 | 0 | hasta 8 GiB (`mem_limit`) | `servers/craftoria2/compose.yaml` |
-| Hermes Agent | ? | ? | T1/T4 |
+| Hermes Agent (en reposo, medido 2026-12-18) | ~0,42 GiB | ~0,42 GiB | prueba de arranque (pendiente 2) |
 | Whisper (`base`/`small`) | ? | ? | T1 |
 | Navegador (Chromium del toolset `browser`) | ? | ? | T1 (pendiente 16) |
 | Ollama + modelo | ? | ? | T4 |
@@ -47,6 +47,9 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
 - **Avance:** nº 9 resuelto el 2026-12-18. El diseño se sostiene si la configuración va en
   managed scope y los montajes son `:ro` (ver "Endurecimiento de Hermes" en
   [03-accesos-y-seguridad.md](03-accesos-y-seguridad.md)). Salen los pendientes 14-16.
+  nº 2 resuelto el 2026-12-18: imagen fijada por digest, `/opt/data`, UID 10000, s6. Arranca
+  con `cap_drop ALL` + 4 capacidades (`CHOWN SETUID SETGID KILL`, pendiente 17 resuelto).
+  Quedan abiertos el 18 y el 19.
 - **Hecho cuando:** no queda ningún pendiente de Hermes sin respuesta y se sabe si el diseño
   sigue en pie.
 

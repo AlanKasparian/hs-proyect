@@ -9,7 +9,34 @@ Las rutas que se citan abajo son relativas a esa carpeta.
    la documentación oficial de Anthropic permita; nunca el OAuth de la suscripción si los
    términos lo prohíben. Confirmar que "extra usage" está desactivado.
    Si no es viable: PLAN B, clave de API con 10 € y tope mensual.
-2. Hermes: imagen o método de instalación en Docker y ruta de datos (`~/.hermes`).
+2. ~~Hermes: imagen o método de instalación en Docker y ruta de datos (`~/.hermes`).~~
+   RESUELTO 2026-12-18 (`user-guide/docker.md` + inspección de la imagen; scripts de arranque
+   volcados en `~/ref/hermes-entrypoint.txt` y `~/ref/hermes-boot-scripts.txt`).
+   - Imagen oficial `nousresearch/hermes-agent`, fijada por digest:
+     `nousresearch/hermes-agent@sha256:23c880e74ba785f7a6a39455a712bf2a1d4c798d63aa29034919a1464383c68f`
+     (`:stable` del 2026-12-18; 1,4 GB, Chromium incluido). Nunca `latest`.
+   - `HERMES_HOME=/opt/data`: **un único volumen** para todo (config, `.env`, sesiones, skills,
+     memorias, plugins, logs). El HOME de los subprocesos es `/opt/data/home`. El código vive en
+     `/opt/hermes`, que es de root y de solo lectura para el agente.
+   - Arranque: `entrypoint-dispatch.sh` → si es PID 1, `/init` (s6-overlay) supervisa el
+     gateway. **No usar `init: true`** en el compose: con tini como PID 1 se pierde la
+     supervisión.
+   - Arranca como **root** (`Config.User=root`), hace `chown`/`chmod` en `/opt/data` y baja a
+     `hermes` (**UID/GID 10000**) con `s6-setuidgid`. Comprobado con `docker top`: solo los
+     supervisores de s6 son root y el gateway Python corre como 10000.
+   - Cada arranque hace `chown hermes` + `chmod 640` sobre `config.yaml` y `chmod 600` sobre
+     `.env`. Los archivos montados `:ro` deben ser **legibles por el UID 10000** (644, o
+     `root:10000` con 640); si no, falla en silencio (`|| true`).
+   - UID: se puede cambiar con `HERMES_UID`/`HERMES_GID` (o `PUID`/`PGID`). **Decidido: no
+     cambiarlo.** El 10000 no es nadie en el host; si fuera 1000 (alan, en el grupo `docker`),
+     escapar del contenedor equivaldría a ser root. `./data` será de `10000:10000`.
+   - Variables de la imagen: `HERMES_WRITE_SAFE_ROOT=/opt/data` por defecto (cubre
+     `config.yaml`, `hooks/` y `plugins/`, así que no protege nada si no se reduce). Instalaciones
+     en caliente desactivadas: las dependencias extra van en una imagen propia.
+   - Abre una API (8642) en el loopback del contenedor (`API_SERVER_KEY` generada). No se publica.
+   - RAM en reposo: ~418 MiB (sin Whisper ni Chromium abiertos).
+   - Arranca con `--cap-drop ALL` + `no-new-privileges` + solo `CHOWN SETUID SETGID KILL`
+     (pruebas del 2026-12-18, detalle en el pendiente 17).
 3. Hermes: ¿se puede fijar un modelo/perfil distinto por canal de Slack o por bot (Bot Mode)?
 4. Hermes: claves de `delegation` (model, provider, base_url) y plugin `advanced-delegation`
    para elegir modelo por tarea.
@@ -59,3 +86,28 @@ Las rutas que se citan abajo son relativas a esa carpeta.
     toolsets básicos.
 16. Hermes `browser`: RAM de Chromium dentro del contenedor (va al presupuesto de 00-plan.md) y
     si `browser_vault` (formularios con credenciales) se puede quitar sin perder el navegador.
+17. ~~Hermes, capacidades mínimas.~~ RESUELTO 2026-12-18 (provisional hasta la fase 1).
+    Prueba: un contenedor por capacidad quitada, sin red, sin tokens y con `./data` vacío de
+    dueño 10000, más un contenedor de control con las 6.
+    | Sin… | Resultado | ¿Hace falta? |
+    |---|---|---|
+    | `CHOWN` | Se cae (`chown /run/hermes-service`, `s6-svscan: fatal`) | **Sí** |
+    | `SETUID` | Se cae (`s6-applyuidgid: unable to setuid`) | **Sí** |
+    | `SETGID` | Se cae (`unable to set supplementary group list`) | **Sí** |
+    | `KILL` | Arranca, pero `docker stop` tarda 11 s (frente a 3-4 s) y el siguiente arranque registra "exited UNCLEANLY … SIGKILL" | **Sí**: un cierre sucio pone en riesgo `state.db` |
+    | `DAC_OVERRIDE` | Arranca; root no puede crear `.env`, lo crea después `hermes` con 600 | No [Probable] |
+    | `FOWNER` | Arranca; `config.yaml` se queda en 644 (en nuestro diseño viene `:ro` y ya en 644) | No [Probable] |
+    **Decisión:** `cap_add: [CHOWN, SETUID, SETGID, KILL]`. Quitar `DAC_OVERRIDE` es lo que más
+    gana: es la capacidad de root para saltarse cualquier permiso de archivo.
+    Volver a comprobar en la fase 1 con configuración real (Slack, plugins, `HERMES_UID` sin
+    tocar): logs sin errores de permisos nuevos, `.env` en 600, `docker stop` en menos de 5 s.
+    Si algo falla, se devuelve `DAC_OVERRIDE`/`FOWNER` y se anota el motivo.
+    Lección del método: la primera tanda dio "gateway=0" en todas porque `docker top -eo
+    user,args` falla sin la columna `pid` y el `2>/dev/null` escondía el error. El contenedor de
+    control lo destapó.
+18. Hindsight + imagen de Hermes: con las instalaciones en caliente desactivadas, ¿el plugin
+    de Hindsight trae su SDK o hay que construir una imagen propia
+    (`FROM nousresearch/hermes-agent@sha256:…` + `pip install`)? Afecta a T7.
+19. Hermes: aviso `[stage2] default plugins not settled` al arrancar sin red
+    [Suposición: no llega al catálogo]. Comprobar si desaparece con red y qué plugins
+    "por defecto" intenta instalar.

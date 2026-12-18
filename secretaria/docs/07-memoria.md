@@ -42,7 +42,12 @@ junto a él. De los proveedores que lista la documentación, el único con grafo
 - **Modo `local_external`**: Hindsight en su propio contenedor, en la red interna `secretaria`,
   **sin puertos publicados**. Se elige este modo y no `local_embedded` porque así tiene su
   propio `mem_limit`, se actualiza por separado, y Hermes no instala paquetes en caliente
-  (`security.allow_lazy_installs` puede quedarse desactivado).
+  (`security.allow_lazy_installs` puede quedarse desactivado). Además, la imagen oficial de
+  Hermes **desactiva** las instalaciones en caliente, así que `local_embedded` no funcionaría
+  sin una imagen propia [Seguro según docs, 2026-12-18].
+- El plugin de Hermes para Hindsight va en `/opt/data/plugins/`, que se monta `:ro` desde
+  `config/plugins/` con solo lo revisado por Alan. Si necesita un SDK de Python que no trae la
+  imagen, hará falta una imagen propia (pendiente 18).
 - Imagen `images.hindsight.ai/hindsight:latest`, con la API en el 8888 y la UI en el 9999.
   Base de datos Postgres embebida (pg0) en un volumen dentro de `./data/hindsight/`
   [Probable: deducido del volumen `/home/hindsight/.pg0`]. Fijar una versión concreta, nunca
@@ -95,14 +100,21 @@ Claves sacadas de la documentación; los valores son propuesta.
 ~/hs-proyect/secretaria/
 ├── docs/, config/, skills/      → en Git
 ├── .env                         → NO en Git (claves de Anthropic, Slack, Hindsight)
-└── data/                        → NO en Git; montado como HERMES_HOME
+├── config/                      → en Git; se monta :ro dentro de /opt/data (ver 03)
+│   ├── config.yaml, SOUL.md
+│   ├── managed/config.yaml      (→ /etc/hermes: disabled_toolsets)
+│   ├── plugins/                 (solo plugins revisados)
+│   └── empty/                   (→ /opt/data/hooks)
+└── data/                        → NO en Git; montado en /opt/data (= HERMES_HOME); dueño 10000:10000
     ├── memories/MEMORY.md, USER.md
-    ├── state.db                 (sesiones)
-    ├── SOUL.md, config.yaml     (copiados desde config/ al desplegar)
+    ├── state.db                 (sesiones, SQLite)
+    ├── home/                    (HOME de los subprocesos)
+    ├── logs/                    (incluye logs/gateways/ de s6-log)
     ├── skills/                  (las que cree el agente; revisarlas como las de terceros)
     ├── hindsight/config.json
     └── hindsight-db/            (volumen de Postgres de Hindsight)
 ```
+Dentro del contenedor: `/opt/hermes` es el código (root, solo lectura) y `/opt/data` el estado.
 Copia de seguridad: todo `data/` entra en el plan 3-2-1 (pendiente en el servidor). Postgres
 no se copia "en caliente" sin más: parar Hindsight o usar su exportación, a confirmar en T7.
 
