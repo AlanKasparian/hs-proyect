@@ -23,6 +23,7 @@ Disponibles con Craftoria apagado: **~9,9 GiB** (`free -h`, 2026-12-12).
 | Craftoria 2 | 0 | hasta 8 GiB (`mem_limit`) | `servers/craftoria2/compose.yaml` |
 | Hermes Agent | ? | ? | T1/T4 |
 | Whisper (`base`/`small`) | ? | ? | T1 |
+| Navegador (Chromium del toolset `browser`) | ? | ? | T1 (pendiente 16) |
 | Ollama + modelo | ? | ? | T4 |
 | Hindsight | ? | ? | T7 |
 | **Margen libre** | ? | ? | debe quedar ≥ 1 GiB |
@@ -43,6 +44,9 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
   (toolsets)? Si no se puede, el diseño choca con la regla de seguridad 3 y se para todo
   hasta replantearlo.
 - **Salida:** cada pendiente con respuesta, enlace a la documentación y fecha.
+- **Avance:** nº 9 resuelto el 2026-12-18. El diseño se sostiene si la configuración va en
+  managed scope y los montajes son `:ro` (ver "Endurecimiento de Hermes" en
+  [03-accesos-y-seguridad.md](03-accesos-y-seguridad.md)). Salen los pendientes 14-16.
 - **Hecho cuando:** no queda ningún pendiente de Hermes sin respuesta y se sabe si el diseño
   sigue en pie.
 
