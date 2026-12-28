@@ -14,6 +14,7 @@ Documento vivo: es lo primero que se lee y se actualiza al cerrar cada tarea.
 | — | En Slack se responde siempre en texto | [02-arquitectura.md](02-arquitectura.md) |
 | 2026-12-12 | La memoria a largo plazo va en un grafo (candidato: Hindsight) | [07-memoria.md](07-memoria.md) |
 | 2026-12-12 | No se programa nada hasta cerrar la fase 0 | este documento |
+| 2026-12-28 | **Sin cerebro local**: todo con Claude (Haiku para lo rutinario, Sonnet en la delegación). Sin Ollama. T4 queda aparcada | pendiente 5 de [06-pendientes.md](06-pendientes.md) |
 
 ## Presupuesto de RAM (rellenar en T3 y T4)
 Disponibles con Craftoria apagado: **~9,9 GiB** (`free -h`, 2026-12-12).
@@ -50,10 +51,19 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
   nº 2 resuelto el 2026-12-18: imagen fijada por digest, `/opt/data`, UID 10000, s6. Arranca
   con `cap_drop ALL` + 4 capacidades (`CHOWN SETUID SETGID KILL`, pendiente 17 resuelto).
   Quedan abiertos el 18 y el 19.
+  nº 3-8 resueltos el 2026-12-28 (Slack, STT, delegación, Ollama, salida a internet). **T1
+  cerrada en lo que se puede leer**; lo que queda (14, 15, 19, 20, 21) solo se comprueba con
+  el contenedor en la fase 1.
 - **Hecho cuando:** no queda ningún pendiente de Hermes sin respuesta y se sabe si el diseño
   sigue en pie.
 
-### T2. Cómo se paga Claude
+### T2. Cómo se paga Claude ✅ (2026-12-28)
+- **Hecho:** clave de API `secretaria` (`sk-ant-usr…`, vinculada a la cuenta de Alan) en `.env`
+  (600, ignorado por Git), probada contra la API (HTTP 200). Saldo prepago de 10 US$ **sin
+  recarga automática**: el saldo es el tope real. **Sin caducidad** (decisión de Alan): rotarla
+  a mano cada 6 meses o al menor indicio de fuga (próxima revisión: 2027-06).
+- Pendiente: tope mensual en la consola, como segunda barrera; y decidir en T7 si Hindsight
+  lleva clave propia.
 - **Quién:** Alan (consola de Anthropic) + Claude (lee los términos).
 - **Recomendación:** PLAN B (clave de API con tope mensual). El PLAN A (crédito de Pro) no está
   claro que exista ni que se pueda usar desde herramientas de terceros.
@@ -68,7 +78,12 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
   durante 15 minutos.
 - **Hecho cuando:** la columna "Craftoria encendido" del presupuesto tiene cifras reales.
 
-### T4. Cerebro local: ¿sí o no, y cuál?
+### T4. Cerebro local: ¿sí o no, y cuál? (APARCADA 2026-12-28: se empieza sin él)
+- **Dato nuevo (2026-12-28, pendiente 5):** Hermes pide ≥ 64k de contexto para trabajar con
+  herramientas. En CPU, eso hace que un modelo local de 3-4B sea lento y pesado en RAM
+  [Probable]. **Recomendación: empezar sin cerebro local** (todo con Claude: Haiku para lo
+  rutinario y la delegación en Sonnet para lo pesado) y dejar T4 como medición rápida de
+  confirmación, no como bloqueo. Decide Alan.
 - **Quién:** Claude.
 - **Cómo:** Ollama temporal con `mem_limit`, sin puertos publicados, borrado al terminar.
   Probar 2-3 modelos de 1-4B (Q4) y compararlos con "sin modelo local, todo con Haiku".
@@ -76,7 +91,7 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
   y el coste mensual estimado con Haiku para ~3 avisos al día.
 - **Hecho cuando:** hay una tabla con los resultados en este documento y una decisión.
 
-### T5. Fuentes de datos
+### T5. Fuentes de datos ✅ (2026-12-28, pendiente 11)
 - **Quién:** Claude.
 - Tiempo: Open-Meteo (sin clave) para Málaga; comprobar si la probabilidad de lluvia es útil
   para el aviso de la mañana.

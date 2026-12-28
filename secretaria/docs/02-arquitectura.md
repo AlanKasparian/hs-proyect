@@ -19,6 +19,9 @@
 ```
 
 ## Cerebro local
+> **Aparcado (2026-12-28):** se empieza sin Ollama. Hermes pide ≥ 64k de contexto y en este
+> hardware no compensa. El diagrama y esta sección quedan como referencia por si se retoma.
+
 - Ollama en su propio contenedor, solo en la red interna (sin puerto publicado).
 - Modelo pequeño (3-4B, cuantizado Q4) que quepa en ~3-4 GiB. Elegir en fase 0 midiendo
   velocidad real en el i5-8500 y fiabilidad llamando herramientas.

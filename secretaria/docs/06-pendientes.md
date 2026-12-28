@@ -37,13 +37,55 @@ Las rutas que se citan abajo son relativas a esa carpeta.
    - RAM en reposo: ~418 MiB (sin Whisper ni Chromium abiertos).
    - Arranca con `--cap-drop ALL` + `no-new-privileges` + solo `CHOWN SETUID SETGID KILL`
      (pruebas del 2026-12-18, detalle en el pendiente 17).
-3. Hermes: ¿se puede fijar un modelo/perfil distinto por canal de Slack o por bot (Bot Mode)?
-4. Hermes: claves de `delegation` (model, provider, base_url) y plugin `advanced-delegation`
-   para elegir modelo por tarea.
-5. Hermes: conexión a Ollama local (guía "Run Hermes Locally with Ollama").
-6. Hermes: Slack en Socket Mode, lista de usuarios permitidos, transcripción de audio en Slack.
-7. Hermes: STT local (`stt.provider`, `stt.local.model`) y consumo de RAM de cada modelo Whisper.
-8. Hermes: aislamiento de salida de red en Docker (egress allowlist).
+3. ~~Hermes: ¿modelo/perfil distinto por canal de Slack (Bot Mode)?~~ RESUELTO 2026-12-28.
+   **No hay "modelo por canal".** Por canal solo hay `slack.channel_prompts` (un prompt que se
+   inyecta en cada turno) y skills asociadas a un canal (`user-guide/messaging/slack.md`). Para
+   tener otro modelo hace falta otro **perfil** (= otro agente: su propio `config.yaml`, `.env`,
+   memoria y **su propia app de Slack**); un solo gateway los sirve a todos
+   (`user-guide/profiles.md`). Es caro de mantener: solo si de verdad hacen falta dos cerebros
+   (ver 5).
+4. ~~Hermes: claves de `delegation`.~~ RESUELTO 2026-12-28. `delegation.model` y
+   `delegation.provider` (y `base_url`) en `config.yaml`: **un único modelo para todos los
+   subagentes** (`user-guide/features/delegation.md`, "Model Override"). La propia
+   documentación propone "planificador caro, trabajadores baratos". Los subagentes heredan los
+   toolsets del padre (pendiente 14 sigue abierto por `/review`).
+5. ~~Hermes con Ollama local.~~ RESUELTO 2026-12-28 (`guides/local-ollama-setup.md`):
+   `model.provider: "custom"`, `base_url: "http://ollama:11434/v1"`. **Problema:** *"Hermes
+   requires at least 64,000 tokens for agentic work with tools"* (Ollama trae 2.048 por
+   defecto; hay que crear un modelo con `num_ctx 64000`). [Probable] En el i5-8500 sin GPU, un
+   modelo de 3-4B con 64k de contexto necesita varios GiB solo de caché KV y tarda decenas de
+   segundos por turno en procesar el prompt de sistema con las herramientas. Esto pone en duda
+   el "cerebro local" del diseño: ver la decisión pendiente en T4 de [00-plan.md](00-plan.md).
+6. ~~Hermes: Slack.~~ RESUELTO 2026-12-28 (`user-guide/messaging/slack.md`).
+   - Socket Mode: dos tokens, `SLACK_BOT_TOKEN` (`xoxb-`) y `SLACK_APP_TOKEN` (`xapp-`, scope
+     `connections:write`). Sin URL pública ni puertos.
+   - Solo Alan: `SLACK_ALLOWED_USERS=<Member ID>`. **Sin esa variable deniega todo** (seguro por
+     defecto). Para desconocidos: `slack.unauthorized_dm_behavior: "ignore"` (el valor por
+     defecto, `"pair"`, les ofrece un código de emparejamiento: no queremos ni eso).
+   - Canales: `SLACK_ALLOWED_CHANNELS` limita los canales donde responde; los DM 1:1 quedan
+     exentos. Recomendado: un canal privado `#secretaria` + DM.
+   - Scopes: la lista de la documentación (13). `files:read` es necesario para las notas de voz.
+     Riesgo asumido: el bot puede leer los archivos de los canales en los que esté, así que
+     no se le invita a otros canales.
+   - La app se crea desde el manifiesto que genera Hermes (opción A); al cambiar scopes hay que
+     reinstalarla.
+7. ~~Hermes: STT local.~~ RESUELTO 2026-12-28 (`user-guide/features/tts.md` + imagen).
+   - `stt.provider: "local"`, `stt.local.model: base|small`, `stt.language: "es"` (sin idioma,
+     hereda `"en"`). `stt_enabled: true` transcribe solas las notas de voz de Slack.
+   - **`faster-whisper`, `ctranslate2`, `slack_bolt` y `ffmpeg` ya vienen en la imagen**
+     (comprobado). No hace falta imagen propia para esto.
+   - El **modelo** de Whisper se descarga en el primer uso (Hugging Face): o se permite esa
+     salida una vez, o se baja antes al volumen (pendiente 20). RAM por modelo: pendiente 20.
+   - Una clave de API (Groq, OpenAI…) **nunca** activa sola un proveedor de pago; hay que
+     elegirlo explícitamente.
+8. ~~Hermes: aislamiento de salida de red.~~ RESUELTO 2026-12-28
+   (`user-guide/egress/network-isolation.md`). Patrón recomendado: red `internal`
+   (`internal: true`, sin internet) para el agente + un **proxy squid** en una red `egress`
+   con lista de dominios permitidos (`HTTP(S)_PROXY` en el contenedor). Lista inicial:
+   `api.anthropic.com`, `slack.com`, `*.slack.com` (incluye el WebSocket de Socket Mode y
+   `files.slack.com`), Open-Meteo, el buscador web elegido y, solo al instalar, Hugging Face.
+   Límites que reconoce la documentación: la resolución DNS sigue funcionando (aceptable); y
+   el proxy solo sirve si el tráfico lo respeta (pendiente 21).
 9. ~~Hermes: aprobación de comandos/acciones y cómo desactivar por completo el terminal/shell.~~
    RESUELTO 2026-12-18 (docs del 2026-12-18): **sí se puede, con condiciones**.
    - Mecanismo: `agent.disabled_toolsets` en `config.yaml`. Se aplica después de
@@ -69,7 +111,17 @@ Las rutas que se citan abajo son relativas a esa carpeta.
 10. ~~Hermes: formato de memoria (MEMORY.md, USER.md) para la skill de limpieza.~~
     RESUELTO 2026-12-12: entradas separadas por `§`, límites de 2.200 y 1.375 caracteres,
     sesiones en `state.db`. Detalle y fuentes en [07-memoria.md](07-memoria.md).
-11. Fuente de festivos (Málaga/Andalucía/España) y de previsión del tiempo (sin clave si es posible).
+11. ~~Fuente de festivos y de previsión del tiempo.~~ RESUELTO 2026-12-28.
+    - Tiempo: Open-Meteo, sin clave, probado:
+      `https://api.open-meteo.com/v1/forecast?latitude=36.72&longitude=-4.42&daily=precipitation_probability_max,precipitation_sum,weather_code&timezone=Europe%2FMadrid&forecast_days=3`
+    - Festivos: lista fija en [../config/festivos-malaga.json](../config/festivos-malaga.json)
+      (14 días en 2027), no una API en caliente. `date.nager.at/api/v3/PublicHolidays/2027/ES`
+      sirve para contrastar, pero incluye el 15-08-2027 (domingo, pasa al 16) y no trae los
+      locales.
+    - Locales (19-08 y 08-09): nota del Ayuntamiento,
+      https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/179458/COMUNICADO.pdf .
+      Falta contrastarlos con la publicación en BOJA [Probable].
+    - Revisar cada diciembre para el año siguiente.
 12. Hindsight: RAM real; si los embeddings (`hs-embed-1`) van dentro de la imagen; versión
     concreta de la imagen y si es fiable su origen (`images.hindsight.ai`); nombre exacto de
     la variable para la URL en modo `local_external`; cómo hacer copia de seguridad de su
@@ -108,6 +160,13 @@ Las rutas que se citan abajo son relativas a esa carpeta.
 18. Hindsight + imagen de Hermes: con las instalaciones en caliente desactivadas, ¿el plugin
     de Hindsight trae su SDK o hay que construir una imagen propia
     (`FROM nousresearch/hermes-agent@sha256:…` + `pip install`)? Afecta a T7.
+    Avance 2026-12-28: la imagen **no** trae `hindsight` ni `hindsight_client` (comprobado), así
+    que con Hindsight harán falta una imagen propia y un `Dockerfile` en el repo [Probable].
 19. Hermes: aviso `[stage2] default plugins not settled` al arrancar sin red
     [Suposición: no llega al catálogo]. Comprobar si desaparece con red y qué plugins
     "por defecto" intenta instalar.
+20. Whisper: RAM real de `base` y `small` en el i5-8500, segundos por nota de 30 s, y cómo
+    dejar el modelo descargado en `./data` para que no necesite salir a Hugging Face.
+21. Slack Socket Mode a través del proxy squid: ¿`slack_sdk` respeta `HTTPS_PROXY` para el
+    WebSocket? Si no, Slack necesita salida directa (y el proxy solo cubre el resto). Probar en
+    la fase 1.
