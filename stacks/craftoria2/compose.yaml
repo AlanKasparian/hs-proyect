@@ -11,7 +11,7 @@ services:
       TS_USERSPACE: "true"
       TS_ACCEPT_DNS: "false"
     volumes:
-      - ./ts-state:/var/lib/tailscale
+      - /opt/appdata/craftoria2/ts-state:/var/lib/tailscale
     networks: [default, gamenet]
     security_opt:
       - no-new-privileges:true
@@ -43,7 +43,7 @@ services:
     environment:
       RCON_PASSWORD: ${RCON_PASSWORD}
     volumes:
-      - ./data:/data
+      - /opt/appdata/craftoria2/data:/data
 
 networks:
   gamenet:

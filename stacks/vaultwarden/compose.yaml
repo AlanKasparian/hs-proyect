@@ -1,0 +1,16 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      DOMAIN: https://home-server.tailb5cbf7.ts.net
+      SIGNUPS_ALLOWED: "false"
+    volumes:
+      - /opt/appdata/vaultwarden/data:/data
+    ports:
+      - 127.0.0.1:8081:80
+networks: {}

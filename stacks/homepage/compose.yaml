@@ -1,0 +1,19 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    ports:
+      - 100.113.74.28:3001:3000
+    volumes:
+      - ./config:/app/config
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.1.25:3001,100.113.74.28:3001
+      # Logs solo a la salida del contenedor: que no escriba archivos dentro del repo
+      LOG_TARGETS: stdout
+networks: {}
+x-dockge:
+  urls: []

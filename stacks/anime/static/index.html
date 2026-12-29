@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%237b9cff'/%3E%3Cpath d='M6 4.5v7l5.5-3.5z' fill='%231e2229'/%3E%3C/svg%3E">
+<style>
+:root{
+  --slate:#1e2229; --deep:#262b34; --raised:#2d333d; --edge:#39404c; --log:#171a1f;
+  --parch:#ebe6d6; --ash:#8e97a4; --emerald:#46c98b; --redstone:#e5584b; --gold:#e8b64a; --lapis:#7b9cff;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  --mono:"Cascadia Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--slate);color:var(--parch);font:15px/1.5 var(--sans)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+a{color:var(--lapis)}
+[hidden]{display:none!important}
+
+.wrap{max-width:1180px;margin:0 auto;padding:28px 32px 56px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 32px}
+header.top h1{margin:0;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;font-weight:650;letter-spacing:-.015em}
+.status{display:flex;flex-wrap:wrap;gap:8px 20px;margin:6px 0 0;color:var(--ash);font-size:14px}
+.status b{color:var(--parch);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--ash);vertical-align:1px}
+.dot.ok{background:var(--emerald)} .dot.warn{background:var(--gold)} .dot.bad{background:var(--redstone)}
+
+.btn{min-height:38px;padding:6px 14px;border:1px solid var(--edge);border-radius:6px;background:var(--raised);cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--ash)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--lapis);border-color:var(--lapis);color:#0f1730;font-weight:600}
+.btn.danger{background:var(--redstone);border-color:var(--redstone);color:#2a0b08;font-weight:600}
+.btn.small{min-height:30px;padding:2px 10px;font-size:13.5px}
+.linkish{background:none;border:0;padding:2px 4px;color:var(--ash);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13.5px}
+.linkish:hover{color:var(--parch)}
+.linkish.bad:hover{color:var(--redstone)}
+
+/* trabajo en curso */
+.now{margin:24px 0 0;padding:14px 18px;border:1px solid var(--edge);border-left:3px solid var(--gold);border-radius:6px;background:var(--deep);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.now p{margin:0;flex:1 1 300px}
+.bar{height:6px;margin-top:8px;border-radius:3px;background:var(--edge);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.bar.indet i{width:30%;animation:indet 1.6s ease-in-out infinite}
+@keyframes indet{0%{margin-left:-30%}100%{margin-left:100%}}
+@media (prefers-reduced-motion:reduce){.bar.indet i{animation:none;width:100%;opacity:.4}}
+
+/* pestañas */
+nav.tabs{display:flex;gap:4px;margin:28px 0 0;border-bottom:1px solid var(--edge);overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--ash);cursor:pointer;font-weight:600;white-space:nowrap}
+nav.tabs button:hover{color:var(--parch)}
+nav.tabs button[aria-selected="true"]{color:var(--parch);border-bottom-color:var(--lapis)}
+.badge{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--redstone);color:#2a0b08;font-size:12px;line-height:20px;text-align:center}
+section.panel{padding:24px 0 0}
+.section-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.section-head h2{margin:0;font-size:18px;font-weight:650}
+.muted{color:var(--ash)}
+.empty{padding:28px 0;color:var(--ash)}
+
+/* formularios */
+form.grid{display:grid;grid-template-columns:2fr 2fr 110px 120px auto;gap:12px;align-items:end;padding:16px 18px;border:1px solid var(--edge);border-radius:6px;background:var(--deep);margin:0 0 22px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ash)}
+input[type=text],input[type=number],select{min-height:38px;padding:6px 10px;border:1px solid var(--edge);border-radius:6px;background:var(--slate);color:var(--parch)}
+input:focus{border-color:var(--lapis)}
+label.check{flex-direction:row;align-items:center;gap:8px;color:var(--parch);font-size:14px}
+.form-extra{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:13px;color:var(--ash)}
+.form-extra code{font:12.5px var(--mono);color:var(--parch)}
+@media (max-width:860px){form.grid{grid-template-columns:1fr 1fr}}
+
+/* tablas */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ash);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--edge);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--edge);vertical-align:top}
+tr.off td{opacity:.55}
+td.num{font-family:var(--mono);white-space:nowrap}
+td .sub{display:block;font-size:12.5px;color:var(--ash);font-family:var(--mono);word-break:break-all}
+td.actions{white-space:nowrap;text-align:right}
+td.actions .linkish{margin-left:6px}
+.state{display:inline-block;padding:0 8px;border-radius:4px;font-size:12.5px;font-weight:600;line-height:22px;white-space:nowrap;background:var(--raised);color:var(--ash)}
+.state.ok{background:rgba(70,201,139,.16);color:var(--emerald)}
+.state.aldia{background:rgba(142,151,164,.14);color:var(--ash)}
+.state.error{background:rgba(229,88,75,.16);color:var(--redstone)}
+.state.curso{background:rgba(232,182,74,.16);color:var(--gold)}
+.state.pend{background:rgba(123,156,255,.14);color:var(--lapis)}
+.msg{color:var(--ash);font-size:13.5px}
+.msg.error{color:var(--redstone)}
+
+/* interruptor */
+.switch{position:relative;display:inline-block;width:40px;height:22px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;border-radius:11px;background:var(--edge);transition:background .2s;pointer-events:none}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:3px;background:var(--parch);transition:transform .2s}
+.switch input:checked+span{background:var(--emerald)}
+.switch input:checked+span::after{transform:translateX(18px)}
+.switch input:focus-visible+span{outline:2px solid var(--lapis);outline-offset:2px}
+
+/* diálogos */
+dialog{border:1px solid var(--edge);border-radius:8px;background:var(--deep);color:var(--parch);padding:0;width:min(920px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(10,12,15,.65)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--edge)}
+.dlg-head h3{margin:0;font-size:16px}
+.dlg-body{padding:16px 18px}
+pre.log{margin:0;padding:14px;background:var(--log);border-radius:6px;font:12.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;max-height:64vh;overflow:auto}
+.dlg-body form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlg-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;border-top:1px solid var(--edge)}
+
+/* ajustes */
+.settings{display:grid;gap:18px;max-width:640px}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 18px;border:1px solid var(--edge);border-radius:6px;background:var(--deep)}
+.setting p{margin:2px 0 0;font-size:13px;color:var(--ash)}
+.setting input[type=number]{width:90px}
+
+/* avisos */
+#toast{position:fixed;right:20px;bottom:20px;max-width:420px;padding:12px 16px;border-radius:6px;background:var(--raised);border:1px solid var(--edge);border-left:3px solid var(--emerald);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:10}
+#toast.bad{border-left-color:var(--redstone)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Anime</h1>
+      <div class="status" id="status"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="btn-pause"></button>
+      <button class="btn primary" id="btn-all">Comprobar todo ahora</button>
+    </div>
+  </header>
+
+  <div class="now" id="now" hidden>
+    <p><b id="now-title"></b><br><span class="muted" id="now-sub"></span>
+      <span class="bar" id="now-bar" style="display:block"><i></i></span></p>
+    <div><button class="btn small" id="now-log">Ver log</button> <button class="btn small" id="now-cancel">Cancelar</button></div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="series" aria-selected="true">Series</button>
+    <button role="tab" data-tab="actividad">Actividad<span class="badge" id="badge-cola" hidden style="background:var(--lapis);color:#0f1730"></span></button>
+    <button role="tab" data-tab="anadidos">Añadidos</button>
+    <button role="tab" data-tab="errores">Errores<span class="badge" id="badge-err" hidden></span></button>
+    <button role="tab" data-tab="ajustes">Ajustes</button>
+  </nav>
+
+  <!-- SERIES -->
+  <section class="panel" data-panel="series">
+    <form class="grid" id="form-add" autocomplete="off">
+      <label>URL o nombre en jkanime
+        <input type="text" name="slug" required placeholder="https://jkanime.net/beyblade-x/"></label>
+      <label>Carpeta en la biblioteca
+        <input type="text" name="carpeta" required list="carpetas" placeholder="Beyblade X"></label>
+      <label>Temporada
+        <input type="number" name="temporada" min="1" max="99" placeholder="—"></label>
+      <label>Primer capítulo
+        <input type="number" name="desde" min="1" value="1" required></label>
+      <button class="btn primary" type="submit">Añadir serie</button>
+      <div class="form-extra">
+        <label class="check"><input type="checkbox" name="comprobar_ya" checked> Comprobar al añadir</label>
+        <span>Destino: <code id="add-preview">—</code></span>
+      </div>
+    </form>
+    <datalist id="carpetas"></datalist>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Activa</th><th>Serie</th><th>Siguiente</th><th>Descargados</th><th>Última comprobación</th><th></th></tr></thead>
+      <tbody id="tb-series"></tbody>
+    </table></div>
+    <p class="empty" id="series-empty" hidden>Aún no hay series. Añade la primera con el formulario de arriba.</p>
+  </section>
+
+  <!-- ACTIVIDAD -->
+  <section class="panel" data-panel="actividad" hidden>
+    <div class="section-head"><h2>Cola</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Trabajo</th><th>Origen</th><th>Encolado</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="tb-cola"></tbody>
+    </table></div>
+    <p class="empty" id="cola-empty">La cola está vacía.</p>
+
+    <div class="section-head" style="margin-top:28px"><h2>Historial de trabajos</h2>
+      <button class="btn small" id="btn-clean">Limpiar terminados</button></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Trabajo</th><th>Terminó</th><th>Resultado</th><th></th></tr></thead>
+      <tbody id="tb-hist"></tbody>
+    </table></div>
+    <p class="empty" id="hist-empty" hidden>Sin trabajos terminados.</p>
+  </section>
+
+  <!-- AÑADIDOS -->
+  <section class="panel" data-panel="anadidos" hidden>
+    <div class="section-head"><h2>Episodios añadidos a la biblioteca</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Fecha</th><th>Serie</th><th>Ep</th><th>Archivo</th><th>Tamaño</th><th></th></tr></thead>
+      <tbody id="tb-eps"></tbody>
+    </table></div>
+    <p class="empty" id="eps-empty" hidden>Todavía no se ha añadido ningún episodio.</p>
+  </section>
+
+  <!-- ERRORES -->
+  <section class="panel" data-panel="errores" hidden>
+    <div class="section-head"><h2>Errores</h2>
+      <button class="btn small" id="btn-clean-err">Borrar errores</button></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Cuándo</th><th>Trabajo</th><th>Error</th><th></th></tr></thead>
+      <tbody id="tb-err"></tbody>
+    </table></div>
+    <p class="empty" id="err-empty" hidden>Sin errores. 🎉</p>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="panel" data-panel="ajustes" hidden>
+    <div class="settings">
+      <div class="setting"><div><b>Comprobar cada</b><p>Horas entre comprobaciones automáticas de todas las series activas.</p></div>
+        <div><input type="number" id="set-int" min="1" max="168"> h</div></div>
+      <div class="setting"><div><b>Máximo por serie y comprobación</b><p>Para que una serie nueva con muchos capítulos no acapare la cola.</p></div>
+        <input type="number" id="set-max" min="1" max="200"></div>
+      <div class="setting"><div><b>Biblioteca</b><p id="set-bib"></p></div></div>
+      <div class="setting"><div><b>Avisar a Jellyfin</b><p id="set-jf"></p></div></div>
+      <div><button class="btn primary" id="btn-save">Guardar ajustes</button></div>
+    </div>
+  </section>
+</div>
+
+<dialog id="dlg-log">
+  <div class="dlg-head"><h3 id="log-title"></h3><button class="btn small" data-close>Cerrar</button></div>
+  <div class="dlg-body"><pre class="log" id="log-body"></pre></div>
+</dialog>
+
+<dialog id="dlg-edit">
+  <div class="dlg-head"><h3>Editar serie</h3><button class="btn small" data-close>Cerrar</button></div>
+  <div class="dlg-body"><form id="form-edit" autocomplete="off">
+    <label>Nombre en jkanime <input type="text" name="slug" required></label>
+    <label>Carpeta en la biblioteca <input type="text" name="carpeta" required list="carpetas"></label>
+    <label>Temporada (vacío = sin carpeta de temporada) <input type="number" name="temporada" min="1" max="99"></label>
+    <label>Primer capítulo (si el destino está vacío) <input type="number" name="desde" min="1" required></label>
+  </form></div>
+  <div class="dlg-foot"><button class="btn" data-close>Cancelar</button><button class="btn primary" id="edit-save">Guardar</button></div>
+</dialog>
+
+<dialog id="dlg-caps">
+  <div class="dlg-head"><h3 id="caps-title">Descargar capítulos</h3><button class="btn small" data-close>Cerrar</button></div>
+  <div class="dlg-body">
+    <p class="muted" style="margin:0 0 14px">Encola capítulos concretos (por ejemplo, uno que falte). Los que ya estén en la biblioteca se saltan.</p>
+    <form id="form-caps" style="grid-template-columns:1fr 1fr">
+      <label>Desde el capítulo <input type="number" name="desde" min="1" required></label>
+      <label>Hasta el capítulo (opcional) <input type="number" name="hasta" min="1"></label>
+    </form>
+  </div>
+  <div class="dlg-foot"><button class="btn" data-close>Cancelar</button><button class="btn primary" id="caps-go">Encolar</button></div>
+</dialog>
+
+<div id="toast" hidden role="status"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+let ESTADO = null, TAB = "series", LOG_ID = null, EDIT_ID = null, CAPS_ID = null;
+
+/* ------------------------------------------------------------------ utilidades */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k));
+  return el;
+}
+async function api(path, body) {
+  const opt = body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json", "X-Panel-Request": "1"}, body: JSON.stringify(body)};
+  const r = await fetch(path, opt);
+  let data = {};
+  try { data = await r.json(); } catch {}
+  if (!r.ok) throw new Error(data.error || `Error ${r.status}`);
+  return data;
+}
+let toastT;
+function toast(msg, bad) {
+  const t = $("#toast"); t.textContent = msg; t.className = bad ? "bad" : ""; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, bad ? 7000 : 3500);
+}
+async function act(fn, okMsg) {
+  try { const r = await fn(); if (okMsg) toast(typeof okMsg === "function" ? okMsg(r) : okMsg); await refrescar(); return r; }
+  catch (e) { toast(e.message, true); }
+}
+function fecha(s) {
+  if (!s) return "—";
+  const d = new Date(s.replace(" ", "T")), hoy = new Date();
+  const hm = d.toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
+  if (d.toDateString() === hoy.toDateString()) return `hoy ${hm}`;
+  const ayer = new Date(hoy); ayer.setDate(hoy.getDate() - 1);
+  if (d.toDateString() === ayer.toDateString()) return `ayer ${hm}`;
+  return d.toLocaleDateString("es-ES", {day: "numeric", month: "short"}) + " " + hm;
+}
+function dentroDe(s) {
+  const min = Math.round((new Date(s.replace(" ", "T")) - new Date()) / 60000);
+  if (min <= 0) return "ahora";
+  return min < 60 ? `en ${min} min` : `en ${Math.floor(min / 60)} h ${min % 60} min`;
+}
+function tam(b) { return b == null ? "—" : b > 1e9 ? (b / 1e9).toFixed(2) + " GB" : Math.round(b / 1e6) + " MB"; }
+function estadoTag(e) {
+  const cls = {"ok": "ok", "al día": "aldia", "error": "error", "en curso": "curso", "pendiente": "pend"}[e] || "";
+  return h("span", {class: "state " + cls}, e);
+}
+function trabajoTxt(t) { return t.tipo === "capitulo" ? `${t.serie} · Ep ${t.cap}` : `${t.serie} · comprobar nuevos`; }
+function destino(carpeta, temp) { return `${ESTADO ? ESTADO.biblioteca : ""}/${carpeta || "…"}${temp ? "/Temporada " + temp : ""}/Ep N.mp4`; }
+function slugDe(v) { v = (v || "").trim(); try { if (/^https?:/.test(v)) v = new URL(v).pathname.split("/").filter(Boolean)[0] || ""; } catch {} return v.toLowerCase(); }
+
+/* ------------------------------------------------------------------ estado general */
+async function refrescar() {
+  try { ESTADO = await api("/api/estado"); } catch (e) { $("#status").textContent = "Sin conexión con el servidor: " + e.message; return; }
+  pintarCabecera(); pintarSeries(); pintarCola();
+  if (TAB === "ajustes" && !document.activeElement.closest(".settings")) pintarAjustes();
+}
+
+function pintarCabecera() {
+  const e = ESTADO, a = e.ajustes, st = $("#status"); st.replaceChildren();
+  st.append(h("span", {}, h("i", {class: "dot " + (e.biblioteca_ok ? "ok" : "bad")}),
+    e.biblioteca_ok ? "Biblioteca OK" : "Biblioteca NO disponible"));
+  st.append(h("span", {}, h("i", {class: "dot " + (a.pausado === "1" ? "warn" : "ok")}),
+    a.pausado === "1" ? "Programador en pausa" : ["Próxima comprobación ", h("b", {}, a.proxima ? dentroDe(a.proxima) : "—"), ` · cada ${a.intervalo_horas} h`]));
+  st.append(h("span", {}, `${e.series.filter(s => s.activa).length} series activas`));
+  $("#btn-pause").textContent = a.pausado === "1" ? "Reanudar programador" : "Pausar programador";
+
+  const err = $("#badge-err"); err.hidden = !e.errores_24h; err.textContent = e.errores_24h; err.title = "Errores en las últimas 24 h";
+  const pend = e.cola.length, bc = $("#badge-cola"); bc.hidden = !pend; bc.textContent = pend;
+
+  const cur = e.cola.find(t => t.estado === "en curso");
+  $("#now").hidden = !cur;
+  if (cur) {
+    $("#now-title").textContent = trabajoTxt(cur);
+    const p = e.actual.progreso, cap = e.actual.cap;
+    $("#now-sub").textContent = (cap ? `Ep ${cap} · ` : "") + (p != null ? `descargando ${Math.round(p * 100)} %` : "trabajando…") + ` · desde ${fecha(cur.inicio)}`;
+    const bar = $("#now-bar"); bar.classList.toggle("indet", p == null); bar.firstElementChild.style.width = p != null ? (p * 100) + "%" : "";
+    $("#now-log").onclick = () => abrirLog(cur.id);
+    $("#now-cancel").onclick = () => confirm("¿Cancelar el trabajo en curso?") && act(() => api(`/api/trabajos/${cur.id}/cancelar`, {}), "Cancelando…");
+  }
+}
+
+function pintarSeries() {
+  const tb = $("#tb-series"); tb.replaceChildren();
+  $("#series-empty").hidden = ESTADO.series.length > 0;
+  for (const s of ESTADO.series) {
+    const sw = h("label", {class: "switch", title: s.activa ? "Activa: se comprueba sola" : "Pausada: no se comprueba sola"},
+      h("input", {type: "checkbox", checked: !!s.activa, "aria-label": `Comprobar ${s.carpeta} automáticamente`,
+        onchange: ev => act(() => api(`/api/series/${s.id}`, {activa: ev.target.checked}), ev.target.checked ? "Serie activada" : "Serie pausada")}),
+      h("span"));
+    const res = s.ultimo_resultado || "";
+    tb.append(h("tr", {class: s.activa ? "" : "off"},
+      h("td", {}, sw),
+      h("td", {}, h("b", {}, s.carpeta), s.temporada ? ` · Temporada ${s.temporada}` : "",
+        h("span", {class: "sub"}, h("a", {href: `https://jkanime.net/${s.slug}/`, target: "_blank", rel: "noopener noreferrer"}, s.slug)),
+        h("span", {class: "sub"}, s.destino)),
+      h("td", {class: "num"}, `Ep ${s.siguiente}`),
+      h("td", {class: "num"}, s.descargados),
+      h("td", {}, s.en_cola ? estadoTag("pendiente") : fecha(s.ultima_comprobacion),
+        res ? h("span", {class: "sub msg" + (res.startsWith("error") ? " error" : "")}, res) : ""),
+      h("td", {class: "actions"},
+        h("button", {class: "btn small", disabled: s.en_cola, onclick: () => act(() => api(`/api/series/${s.id}/comprobar`, {}), "Comprobación encolada")}, "Comprobar"),
+        h("button", {class: "linkish", onclick: () => abrirCaps(s)}, "Capítulos…"),
+        h("button", {class: "linkish", onclick: () => abrirEditar(s)}, "Editar"),
+        h("button", {class: "linkish bad", onclick: () => confirm(`¿Quitar ${s.carpeta}${s.temporada ? " T" + s.temporada : ""} de la lista?\n\nLos episodios ya descargados NO se borran.`) &&
+          act(() => api(`/api/series/${s.id}/borrar`, {}), "Serie quitada")}, "Quitar"))));
+  }
+}
+
+function pintarCola() {
+  const tb = $("#tb-cola"); tb.replaceChildren();
+  $("#cola-empty").hidden = ESTADO.cola.length > 0;
+  for (const t of ESTADO.cola) {
+    tb.append(h("tr", {},
+      h("td", {class: "num"}, t.id), h("td", {}, trabajoTxt(t)), h("td", {class: "muted"}, t.origen),
+      h("td", {}, fecha(t.creado)), h("td", {}, estadoTag(t.estado)),
+      h("td", {class: "actions"},
+        t.estado === "en curso" ? h("button", {class: "linkish", onclick: () => abrirLog(t.id)}, "Ver log") : "",
+        h("button", {class: "linkish bad", onclick: () => act(() => api(`/api/trabajos/${t.id}/cancelar`, {}), "Cancelado")}, "Cancelar"))));
+  }
+}
+
+/* ------------------------------------------------------------------ listas por pestaña */
+async function pintarHistorial() {
+  const {trabajos} = await api("/api/trabajos?estado=terminados&limit=150");
+  const tb = $("#tb-hist"); tb.replaceChildren(); $("#hist-empty").hidden = trabajos.length > 0;
+  for (const t of trabajos) tb.append(filaTrabajo(t, false));
+}
+async function pintarErrores() {
+  const {trabajos} = await api("/api/trabajos?estado=error&limit=200");
+  const tb = $("#tb-err"); tb.replaceChildren(); $("#err-empty").hidden = trabajos.length > 0;
+  for (const t of trabajos) tb.append(filaTrabajo(t, true));
+}
+function filaTrabajo(t, esError) {
+  const acciones = h("td", {class: "actions"},
+    h("button", {class: "linkish", onclick: () => abrirLog(t.id)}, "Ver log"),
+    (t.estado === "error" || t.estado === "cancelado") ?
+      h("button", {class: "linkish", onclick: () => act(() => api(`/api/trabajos/${t.id}/reintentar`, {}), "Reintento encolado")}, "Reintentar") : "");
+  if (esError) return h("tr", {}, h("td", {class: "num"}, t.id), h("td", {}, fecha(t.fin)), h("td", {}, trabajoTxt(t)),
+    h("td", {class: "msg error"}, t.mensaje || ""), acciones);
+  return h("tr", {}, h("td", {class: "num"}, t.id),
+    h("td", {}, trabajoTxt(t), h("span", {class: "sub"}, t.origen)), h("td", {}, fecha(t.fin)),
+    h("td", {}, estadoTag(t.estado), " ", h("span", {class: "msg" + (t.estado === "error" ? " error" : "")}, t.mensaje || "")), acciones);
+}
+async function pintarEpisodios() {
+  const {episodios} = await api("/api/episodios?limit=500");
+  const tb = $("#tb-eps"); tb.replaceChildren(); $("#eps-empty").hidden = episodios.length > 0;
+  for (const e of episodios) {
+    tb.append(h("tr", {class: e.borrado ? "off" : ""},
+      h("td", {}, fecha(e.fecha)),
+      h("td", {}, e.carpeta || e.serie, e.temporada ? ` · T${e.temporada}` : ""),
+      h("td", {class: "num"}, e.cap),
+      h("td", {}, h("span", {class: "sub", title: e.ruta}, e.relativa || e.ruta), e.recodificado ? h("span", {class: "sub"}, "recodificado para Jellyfin") : ""),
+      h("td", {class: "num"}, tam(e.bytes)),
+      h("td", {class: "actions"}, e.borrado ? h("span", {class: "muted"}, "borrado " + fecha(e.borrado)) :
+        h("button", {class: "linkish bad", onclick: () => confirm(`¿Borrar el archivo?\n\n${e.relativa || e.ruta}\n\nNo se volverá a descargar solo; si lo quieres de nuevo, usa "Capítulos…" en la serie.`) &&
+          act(() => api(`/api/episodios/${e.id}/borrar`, {}), "Archivo borrado").then(pintarEpisodios)}, "Borrar archivo"))));
+  }
+}
+function pintarAjustes() {
+  const a = ESTADO.ajustes;
+  $("#set-int").value = a.intervalo_horas; $("#set-max").value = a.max_por_serie;
+  $("#set-bib").textContent = `${ESTADO.biblioteca} · ${ESTADO.biblioteca_ok ? "montada y accesible" : "NO disponible: ¿disco sin montar?"}`;
+  $("#set-jf").textContent = ESTADO.jellyfin ? "Activado: tras añadir episodios se pide a Jellyfin que actualice la biblioteca."
+    : "Desactivado. Para activarlo, pon JELLYFIN_URL y JELLYFIN_API_KEY en el .env del contenedor.";
+}
+
+async function cambiarTab(tab) {
+  TAB = tab;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  document.querySelectorAll("section.panel").forEach(p => p.hidden = p.dataset.panel !== tab);
+  try {
+    if (tab === "actividad") await pintarHistorial();
+    if (tab === "anadidos") await pintarEpisodios();
+    if (tab === "errores") await pintarErrores();
+    if (tab === "ajustes") pintarAjustes();
+  } catch (e) { toast(e.message, true); }
+}
+
+/* ------------------------------------------------------------------ diálogos */
+async function abrirLog(id) {
+  LOG_ID = id; const dlg = $("#dlg-log");
+  await cargarLog(true);
+  if (!dlg.open) dlg.showModal();
+}
+async function cargarLog(primera) {
+  if (LOG_ID == null) return;
+  try {
+    const t = await api(`/api/trabajos/${LOG_ID}`), pre = $("#log-body");
+    const abajo = primera || pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 20;
+    $("#log-title").textContent = `#${t.id} · ${trabajoTxt(t)} · ${t.estado}`;
+    pre.textContent = t.log || "(sin log todavía)";
+    if (abajo) pre.scrollTop = pre.scrollHeight;
+  } catch (e) { toast(e.message, true); }
+}
+$("#dlg-log").addEventListener("close", () => LOG_ID = null);
+
+function abrirEditar(s) {
+  EDIT_ID = s.id; const f = $("#form-edit");
+  f.slug.value = s.slug; f.carpeta.value = s.carpeta; f.temporada.value = s.temporada || ""; f.desde.value = s.desde;
+  $("#dlg-edit").showModal();
+}
+$("#edit-save").onclick = async () => {
+  const f = $("#form-edit"); if (!f.reportValidity()) return;
+  const r = await act(() => api(`/api/series/${EDIT_ID}`, {slug: f.slug.value, carpeta: f.carpeta.value, temporada: f.temporada.value, desde: f.desde.value}), "Serie guardada");
+  if (r) $("#dlg-edit").close();
+};
+function abrirCaps(s) {
+  CAPS_ID = s.id; const f = $("#form-caps"); f.reset();
+  $("#caps-title").textContent = `Descargar capítulos · ${s.carpeta}${s.temporada ? " T" + s.temporada : ""}`;
+  $("#dlg-caps").showModal();
+}
+$("#caps-go").onclick = async () => {
+  const f = $("#form-caps"); if (!f.reportValidity()) return;
+  const r = await act(() => api(`/api/series/${CAPS_ID}/capitulos`, {desde: f.desde.value, hasta: f.hasta.value}),
+    r => `Encolados: ${r.encolados.length ? r.encolados.join(", ") : "ninguno"}` + (r.ya_estaban.length ? ` · ya en la biblioteca: ${r.ya_estaban.join(", ")}` : "") + (r.ya_en_cola.length ? ` · ya en cola: ${r.ya_en_cola.join(", ")}` : ""));
+  if (r) $("#dlg-caps").close();
+};
+document.querySelectorAll("dialog [data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+
+/* ------------------------------------------------------------------ formularios y botones */
+const fAdd = $("#form-add");
+function previewAdd() { $("#add-preview").textContent = destino(fAdd.carpeta.value.trim(), fAdd.temporada.value); }
+fAdd.addEventListener("input", previewAdd);
+fAdd.slug.addEventListener("change", () => {
+  fAdd.slug.value = slugDe(fAdd.slug.value);
+  if (!fAdd.carpeta.value && fAdd.slug.value) {  // propuesta de nombre: "beyblade-x" -> "Beyblade X"
+    fAdd.carpeta.value = fAdd.slug.value.split("-").map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(" ");
+    previewAdd();
+  }
+});
+fAdd.addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const r = await act(() => api("/api/series", {slug: fAdd.slug.value, carpeta: fAdd.carpeta.value, temporada: fAdd.temporada.value,
+    desde: fAdd.desde.value, comprobar_ya: fAdd.comprobar_ya.checked}), "Serie añadida");
+  if (r) { fAdd.reset(); fAdd.comprobar_ya.checked = true; previewAdd(); }
+});
+$("#btn-all").onclick = () => act(() => api("/api/comprobar-todo", {}), r => r.encolados ? `${r.encolados} comprobaciones encoladas` : "Nada que encolar (ya estaban en cola o no hay series activas)");
+$("#btn-pause").onclick = () => { const p = ESTADO.ajustes.pausado !== "1"; act(() => api("/api/ajustes", {pausado: p}), p ? "Programador en pausa" : "Programador reanudado"); };
+$("#btn-clean").onclick = () => act(() => api("/api/trabajos/limpiar", {}), "Historial limpio").then(pintarHistorial);
+$("#btn-clean-err").onclick = () => confirm("¿Borrar todos los errores del historial?") && act(() => api("/api/trabajos/limpiar", {errores: true}), "Errores borrados").then(pintarErrores);
+$("#btn-save").onclick = () => act(() => api("/api/ajustes", {intervalo_horas: $("#set-int").value, max_por_serie: $("#set-max").value}), "Ajustes guardados");
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => cambiarTab(b.dataset.tab));
+
+async function cargarCarpetas() {
+  try { const {carpetas} = await api("/api/carpetas"); $("#carpetas").replaceChildren(...carpetas.map(c => h("option", {value: c}))); } catch {}
+}
+
+/* ------------------------------------------------------------------ bucle */
+refrescar().then(previewAdd); cargarCarpetas();
+setInterval(() => { if (!document.hidden) { refrescar(); cargarLog(false); } }, 3000);
+setInterval(() => { if (!document.hidden && (TAB === "actividad" || TAB === "errores")) cambiarTab(TAB); }, 15000);
+</script>
+</body>
+</html>

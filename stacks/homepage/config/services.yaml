@@ -1,0 +1,38 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- Infraestructura:
+    - Dockge:
+        href: http://100.113.74.28:5001
+        description: Gestor de stacks
+        siteMonitor: http://100.113.74.28:5001
+    - AdGuard Home:
+        href: http://100.113.74.28:3003
+        description: DNS y bloqueo de anuncios
+        siteMonitor: http://100.113.74.28:3003
+    - Grafana:
+        href: http://100.113.74.28:3002
+        description: Logs y monitoreo
+        siteMonitor: http://100.113.74.28:3002
+
+- Servicios:
+    - Vaultwarden:
+        href: https://home-server.tailb5cbf7.ts.net
+        description: Gestor de contraseñas
+    - Jellyfin:
+        href: http://100.113.74.28:8096
+        description: Anime
+        siteMonitor: http://192.168.1.25:8096
+    - Descargas de anime:
+        href: http://100.113.74.28:3006
+        description: Series de jkanime a Jellyfin
+        siteMonitor: http://100.113.74.28:3006/healthz
+    - Immich:
+        href: http://100.113.74.28:2283
+        description: Fotos
+        siteMonitor: http://192.168.1.25:2283
+    - Servers Panel:
+        href: http://100.113.74.28:3005/
+        description: Servidores de Minecraft y Zomboid
+        siteMonitor: http://100.113.74.28:3005/

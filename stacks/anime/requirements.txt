@@ -1,0 +1,5 @@
+requests==2.34.2
+beautifulsoup4==4.15.0
+# Sin versión fija a propósito: las webs cambian y yt-dlp se actualiza a menudo.
+# Para actualizarlo: docker compose build --pull --no-cache && docker compose up -d
+yt-dlp

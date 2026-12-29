@@ -1,4 +1,13 @@
 *.zip
 .env
+
+# stacks: los secretos viven en stacks/config/<name>/.env (ignorado por la regla .env de arriba)
+# y cada stack tiene un enlace stacks/<name>/.env -> ../config/<name>/.env (también ignorado).
+# Los datos de los contenedores están fuera del repo, en /opt/appdata/<name>.
+__pycache__/
+stacks/homepage/config/logs/
+# Rutas antiguas de datos (antes de stacks/migrar.sh). Se mantienen por seguridad:
+# si quedara algo ahí, que nunca se suba.
 servers/*/data/
 servers/*/ts-state/
+anime/data/

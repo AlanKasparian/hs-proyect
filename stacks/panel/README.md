@@ -21,5 +21,5 @@ y al final del fichero:
         external: true
 
 ## Despliegue
-    docker network create gamenet
-    cd panel && docker compose up -d --build
+Stack de Dockge (`stacks/panel`). La primera vez: `docker network create gamenet`.
+Tras cambiar el código: en Dockge, *Update*, o `cd /opt/stacks/panel && docker compose up -d --build`.
