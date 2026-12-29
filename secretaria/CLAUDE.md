@@ -19,18 +19,20 @@ Proyecto de Alan: un agente personal autoalojado en su home server, con dos cere
   NVMe 256 GB. Ubuntu Server, zona horaria Europe/Madrid (no UTC).
 - RAM medida el 2026-12-12 con Craftoria APAGADO: ~9,9 GiB disponibles (`free -h`).
   Con Craftoria encendido (mem_limit 8g) quedan ~2-4 GiB [Probable]; medir en T3 de docs/00-plan.md.
-- Docker + Compose. Pilas en /opt/stacks (Dockge) y servidores de juegos en ~/hs-proyect/servers.
-  Este proyecto vive en el repo (~/hs-proyect/secretaria), fuera de Dockge, como el panel.
+- Docker + Compose. Todas las pilas (también panel, anime y servidores de juegos) están en
+  ~/hs-proyect/stacks y se gestionan desde Dockge: /opt/stacks es un enlace a esa carpeta.
+  Secretos en stacks/config/<name>/.env, datos en /opt/appdata/<name> (ver stacks/README.md).
+  Este proyecto vive en el repo (~/hs-proyect/secretaria), fuera de Dockge (decisión de Alan).
 - Tailscale nativo en el host: 100.113.74.28. LAN: 192.168.1.25. Puertos nuevos SIEMPRE
   ligados a 100.113.74.28, nunca a 0.0.0.0 (Docker se salta ufw). Excepciones ya existentes:
   Samba, Immich y Jellyfin también escuchan en 192.168.1.25; Vaultwarden en 127.0.0.1:8081.
 - Puertos ocupados: 53 (AdGuard), 445 (Samba), 2283 (Immich), 3001 (Homepage), 3002 (Grafana),
   3003 (AdGuard web), 3005 (panel de juegos), 5001 (Dockge), 8081 (Vaultwarden, solo localhost),
-  8096 (Jellyfin).
+  8096 (Jellyfin), 3006 (anime).
 - Craftoria 2 (Minecraft) puede usar hasta 8 GiB. El cerebro local debe caber junto a él:
   pon `mem_limit` a todo y comprueba con `free -h` y `docker stats` antes y después.
   Ojo: hoy solo el panel y Craftoria tienen `mem_limit`; el resto de pilas no tiene tope.
-- Panel de juegos: ~/hs-proyect/panel (API en http://game-panel:8080 dentro de la red gamenet;
+- Panel de juegos: ~/hs-proyect/stacks/panel (API en http://game-panel:8080 dentro de la red gamenet;
   POST requiere cabecera `X-Panel-Request: 1`).
 - Repo: ~/hs-proyect (GitHub privado). Este proyecto vive en ~/hs-proyect/secretaria.
 

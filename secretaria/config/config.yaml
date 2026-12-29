@@ -1,0 +1,16 @@
+# Configuración de Hermes (montada :ro). Claves según docs del 2026-12-18.
+model:
+  provider: anthropic
+  default: claude-haiku-5-5          # rutinario y barato
+delegation:
+  provider: anthropic
+  model: claude-sonnet-5-6           # lo pesado (pendiente 4)
+memory:
+  write_approval: true               # las primeras semanas (docs/07)
+stt:
+  provider: local                    # explícito: nunca un proveedor de pago
+  language: es
+  local:
+    model: small                     # medir RAM y tiempo (pendiente 20)
+slack:
+  unauthorized_dm_behavior: ignore   # a desconocidos ni se les contesta

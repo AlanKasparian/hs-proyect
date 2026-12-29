@@ -5,7 +5,7 @@ Documento vivo: es lo primero que se lee y se actualiza al cerrar cada tarea.
 
 ## Estado
 - **Fase 0** (decisiones y mediciones). No hay código, compose ni nada desplegado.
-- El proyecto está en `~/hs-proyect/secretaria` (repo Git), fuera de Dockge, igual que el panel.
+- El proyecto está en `~/hs-proyect/secretaria` (repo Git), fuera de Dockge. (El panel pasó a Dockge en dic. 2026: `stacks/panel`.)
 
 ## Decisiones tomadas
 | Fecha | Decisión | Dónde se detalla |
@@ -21,7 +21,7 @@ Disponibles con Craftoria apagado: **~9,9 GiB** (`free -h`, 2026-12-12).
 
 | Componente | Craftoria apagado | Craftoria encendido | Fuente |
 |---|---|---|---|
-| Craftoria 2 | 0 | hasta 8 GiB (`mem_limit`) | `servers/craftoria2/compose.yaml` |
+| Craftoria 2 | 0 | hasta 8 GiB (`mem_limit`) | `stacks/craftoria2/compose.yaml` |
 | Hermes Agent (en reposo, medido 2026-12-18) | ~0,42 GiB | ~0,42 GiB | prueba de arranque (pendiente 2) |
 | Whisper (`base`/`small`) | ? | ? | T1 |
 | Navegador (Chromium del toolset `browser`) | ? | ? | T1 (pendiente 16) |
@@ -114,6 +114,24 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
 - **Depende de:** T1 (Hermes viable), T2 (clave) y T3 (RAM).
 - **Hecho cuando:** decisión "Hindsight sí", "Hindsight no → plugin propio (plan B)" o
   "posponer", anotada en la tabla de decisiones.
+
+## Fase 1: esqueleto (EN CURSO desde 2026-12-28)
+- Escritos: `compose.yaml`, `config/config.yaml`, `config/managed/config.yaml`,
+  `config/squid/secretaria.conf` y `.env.example`. `docker compose config` los da por válidos.
+- **Proxy comprobado** (2026-12-28): desde la red interna, `api.anthropic.com` y `slack.com`
+  pasan; `example.com` → 403; HTTP plano → 403; sin proxy ni siquiera se resuelve el DNS
+  (mejor que lo que dice la documentación). Squid corre sin root con `cap_drop: [ALL]` y sin
+  `cap_add`.
+- Hallazgos:
+  - el tag de squid de la documentación de Hermes (`6.10-24.04_edge`) ya no existe; se usa
+    `7.2-26.04_stable` por digest;
+  - **el `debian.conf` de la imagen trae `http_access allow localnet`**, que dejaría salir a
+    cualquier sitio. Por eso se monta `conf.d` entero con solo nuestro archivo.
+- Falta para arrancar Hermes:
+  1. crear la app de Slack (manifiesto de Hermes) y guardar `SLACK_*` en `.env`;
+  2. `sudo install -d -o 10000 -g 10000 -m 700 data`;
+  3. primer arranque y comprobaciones de 03 (regla 6): `hermes tools list`, permisos, logs;
+  4. pendientes 14, 15, 19, 20, 21 y 22.
 
 ## Después de la fase 0
 Las fases están en [05-fases.md](05-fases.md). Cambios respecto a ese documento:

@@ -1,0 +1,12 @@
+# Managed scope (/etc/hermes, :ro): gana sobre config.yaml y ni el agente ni
+# `hermes tools enable` pueden cambiarlo. Ver docs/03 "Endurecimiento de Hermes".
+agent:
+  disabled_toolsets:
+    - terminal
+    - code_execution
+    - computer_use
+    - discord
+    - discord_admin
+    - x_search
+auth:
+  adopt_external_logins: false   # no usar logins prestados (Claude Code, etc.)

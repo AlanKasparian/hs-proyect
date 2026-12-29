@@ -1,0 +1,56 @@
+# Secretaria: Hermes Agent endurecido. Ver docs/03-accesos-y-seguridad.md
+# Antes del primer arranque: sudo install -d -o 10000 -g 10000 -m 700 data
+name: secretaria
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  hermes:
+    <<: *hardening
+    # :stable del 2026-12-18 (pendiente 2). Actualizar = cambiar digest a propósito.
+    image: nousresearch/hermes-agent@sha256:23c880e74ba785f7a6a39455a712bf2a1d4c798d63aa29034919a1464383c68f
+    container_name: secretaria
+    command: ["gateway", "run"]
+    # Sin init: true (rompe s6) y sin user: (el arranque baja a UID 10000).
+    cap_add: [CHOWN, SETUID, SETGID, KILL]        # mínimo medido (pendiente 17)
+    mem_limit: 2g                                 # provisional hasta T3/pendiente 20
+    pids_limit: 512
+    env_file: .env                                # ANTHROPIC_API_KEY, SLACK_*
+    environment:
+      HTTP_PROXY: http://egress-proxy:3128
+      HTTPS_PROXY: http://egress-proxy:3128
+      NO_PROXY: localhost,127.0.0.1
+      HERMES_WRITE_SAFE_ROOT: /opt/data/workspace # no /opt/data entero (pendiente 2)
+      TZ: Europe/Madrid
+    volumes:
+      - ./data:/opt/data                                   # escritura: memorias, state.db, logs
+      - ./config/config.yaml:/opt/data/config.yaml:ro
+      - ./config/SOUL.md:/opt/data/SOUL.md:ro
+      - ./config/empty:/opt/data/hooks:ro                  # no se pueden plantar hooks
+      - ./config/plugins:/opt/data/plugins:ro              # solo plugins revisados
+      - ./config/managed:/etc/hermes:ro                    # managed scope: gana al config.yaml
+    networks: [internal]
+    depends_on: [egress-proxy]
+    # Sin ports: Slack va por Socket Mode (conexión saliente).
+
+  egress-proxy:
+    <<: *hardening
+    image: ubuntu/squid@sha256:d7071432c0d1966bbae3ca2663a26392acbd98d7472a3fbc6147d9da5e5e652f  # 7.2-26.04_stable
+    container_name: secretaria-proxy
+    mem_limit: 128m
+    pids_limit: 64
+    volumes:
+      # Sustituye conf.d entero: el debian.conf de la imagen trae "http_access allow localnet".
+      - ./config/squid:/etc/squid/conf.d:ro
+    networks: [internal, egress]
+
+networks:
+  internal:
+    internal: true      # sin ruta a internet: solo se sale por el proxy
+  egress: {}

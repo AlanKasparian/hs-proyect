@@ -4,7 +4,9 @@ Fuente principal: documentación actual de Hermes Agent y de Anthropic.
 Copia local de la documentación de Hermes (Markdown, fechada): `~/ref/hermes-docs/<fecha>/`.
 Las rutas que se citan abajo son relativas a esa carpeta.
 
-1. Claude, PLAN A: comprobar en la cuenta de Alan si existe el crédito del Agent SDK de Pro y
+1. ~~Claude, PLAN A:~~ RESUELTO 2026-12-28: **descartado**. `integrations/providers.md`: "Claude Pro
+   subscribers cannot use the OAuth path" (solo Max con extra usage). Se usa el PLAN B (clave de
+   API, T2 hecha). Texto original: comprobar en la cuenta de Alan si existe el crédito del Agent SDK de Pro y
    CÓMO lo usa una herramienta de terceros (¿clave API vinculada? ¿OAuth?). Usar solo vías que
    la documentación oficial de Anthropic permita; nunca el OAuth de la suscripción si los
    términos lo prohíben. Confirmar que "extra usage" está desactivado.
@@ -170,3 +172,5 @@ Las rutas que se citan abajo son relativas a esa carpeta.
 21. Slack Socket Mode a través del proxy squid: ¿`slack_sdk` respeta `HTTPS_PROXY` para el
     WebSocket? Si no, Slack necesita salida directa (y el proxy solo cubre el resto). Probar en
     la fase 1.
+22. Búsqueda web: qué backend usa el toolset `web` de Hermes y qué dominio hay que añadir a
+    `config/squid/secretaria.conf`. Sin eso, `web_search` fallará contra el proxy.
