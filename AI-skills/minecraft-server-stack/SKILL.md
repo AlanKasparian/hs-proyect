@@ -44,6 +44,7 @@ services:
       TS_ACCEPT_DNS: "false"
     volumes:
       - /opt/appdata/NOMBRE/ts-state:/var/lib/tailscale
+    networks: [default, gamenet]   # gamenet: el panel llega al RCON
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
@@ -59,7 +60,10 @@ services:
     stop_grace_period: 120s
     mem_limit: 8g
     labels:
-      gameserver: "true"
+      gameserver: "true"              # el panel lo detecta por esta etiqueta
+      panel.title: "TITULO"
+      panel.rcon.host: "NOMBRE-ts"
+      panel.cmd.01-guardar: "Guardar mundo|save-all"   # opcional: botones "Texto|comando"
     security_opt:
       - no-new-privileges:true
     cap_drop: [ALL]
@@ -73,9 +77,24 @@ networks:
   gamenet:
     external: true
 ```
-El servicio tailscale también lleva `networks: [default, gamenet]` para que el panel llegue al RCON.
 
 ## Plantilla mc.env
+Copiada de Craftoria 2, que funciona:
+
+```env
+EULA=TRUE
+TYPE=AUTO_CURSEFORGE
+CF_SLUG=SLUG
+CF_FILE_ID=ID_DE_ARCHIVO
+CF_EXCLUDE_MODS=ID1,ID2
+MEMORY=5G
+INIT_MEMORY=3G
+USE_AIKAR_FLAGS=true
+ONLINE_MODE=true
+ENFORCE_WHITELIST=false
+OPS=USUARIO
+ENABLE_RCON=true
+```
 
 CF_EXCLUDE_MODS lleva los IDs de ignoreProject del pack.
 

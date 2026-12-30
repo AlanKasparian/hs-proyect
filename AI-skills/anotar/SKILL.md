@@ -9,9 +9,11 @@ Otra sesión sin este chat debe saber dónde quedamos.
 
 | Qué pasó | Dónde va |
 |---|---|
-| Tarea hecha, nueva o decisión | `~/hs-proyect/TODO.md` |
+| Tarea hecha o nueva | `~/hs-proyect/TODO.md` |
 | Stack o puerto nuevo | `stacks/README.md` y `stacks/NOMBRE/README.md` |
 | Hallazgo o excepción de seguridad | `~/seguridad/notas-seguridad.md` |
+| Algo aprendido que sirva fuera de esta tarea | `~/hs-proyect/wiki/` (formato en su `README.md`) y `tools/wiki.py indice` |
+| Diseño o decisión de un proyecto | la documentación de ese proyecto |
 | Script nuevo | `tools/README.md` |
 
 - Marca `[x]` solo lo comprobado, con la fecha. Lo que dice Alan sin comprobar: "según Alan".

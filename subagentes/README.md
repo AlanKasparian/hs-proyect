@@ -6,4 +6,4 @@ Agentes de Claude Code con su propio contexto. Cada `.md` se enlaza en `~/.claud
 
 | Agente | Modelo | Para qué | Herramientas |
 |---|---|---|---|
-| `investigador` | haiku | Investigar en la web y devolver un resumen | buscador y MCP `navegador`, sin terminal ni escritura |
+| `investigador` | haiku | Investigar en la web y devolver un resumen | buscador, WebFetch y MCP `navegador`, sin terminal ni archivos |
