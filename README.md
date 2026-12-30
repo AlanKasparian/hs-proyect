@@ -20,6 +20,8 @@
 | `worst-seller/` | Libros infantiles en Amazon KDP (especificación) |
 | `wiki/` | Lo que hemos investigado, con fuentes y fecha. Empieza por `wiki/INDICE.md` |
 | `AI-skills/` | Skills y reglas globales de Claude |
+| `claude/` | Hooks y servidores MCP de Claude Code, sin secretos |
+| `seguridad/` | Vulnerabilidades aceptadas y notas de exposición |
 | `subagentes/` | Agentes de Claude con contexto propio |
 | `tools/` | Scripts de consulta y mantenimiento |
 | `TODO.md` | Proyectos presentes y futuros |

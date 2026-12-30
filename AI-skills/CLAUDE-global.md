@@ -2,6 +2,23 @@
 
 Este archivo vive en `~/hs-proyect/AI-skills/` y `~/.claude/CLAUDE.md` es un enlace a él.
 
+## Todo lo que se pueda, en código
+1. Lo que sea repetitivo, tarde más de 90 segundos o no necesite criterio (de Claude o de Alan) se
+   hace con un script. La primera vez vale un comando normal; a partir de la segunda, decide si
+   merece script y dilo.
+2. Everything as Code: nada se configura a mano sin dejarlo en `~/hs-proyect` (compose, cron, hooks,
+   ajustes, enlaces). Si no se puede, anota en el `TODO.md` qué queda fuera. Los secretos nunca
+   entran en Git: solo sus nombres en un `.env.example`.
+3. Los scripts van en `~/hs-proyect/tools/` con pruebas y su fila en `tools/README.md`. Explican el
+   porqué en comentarios, porque Alan quiere aprender. Los que borran o cambian algo enseñan antes
+   qué van a hacer.
+
+## Trabajo complejo: preguntar por las rondas
+Antes de programar o investigar algo que toque varios archivos con lógica, scripts con varias
+funciones, datos que se puedan perder, seguridad o dinero, **pregunta a Alan** (AskUserQuestion) si
+va directo o por rondas dev-test, con tu recomendación. Si elige rondas, sigue la skill `rondas`;
+lanzar sus subagentes queda autorizado. En lo demás, ve directo sin preguntar.
+
 ## Wiki
 `~/hs-proyect/wiki/` guarda lo que ya hemos investigado o aprendido. Vale para todos los chats.
 

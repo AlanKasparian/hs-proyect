@@ -47,7 +47,19 @@ Plan: `hs-proyect/secretaria/docs/`. Fase 1 en curso. Primera versión: calendar
 - [ ] Elegir calendario
 - [ ] Fases 1 a 7 (`05-fases.md`)
 
+## En curso: todo como código (EaC)
+Regla en `AI-skills/CLAUDE-global.md`. `tools/instalar.sh` deja una máquina nueva igual que esta.
+- [x] Trivy, cron y configuración de Claude en el repo: `tools/trivy.sh` y `tools/instalar.sh` (30-dic, 3 rondas; escaneo real correcto)
+- [ ] Comprobar que el cron del domingo 3-ene funciona y después borrar `~/antes-eac/` (scripts y crontab anteriores)
+- [ ] Fijar versión de los contenedores que usan `:latest` (13 en marcha el 30-dic)
+- [ ] Montajes de `/etc/fstab` (cambiarán con el RAID)
+- [ ] Paquetes instalados con apt y ajustes del sistema (candidato: Ansible)
+- [ ] Política de acceso (ACL) de Tailscale, paneles de Grafana y configuración de AdGuard
+- [ ] Pruebas automáticas de `panel` y `anime`
+- [ ] CI/CD: elegir plataforma. Primero comprobar (compose, secretos, pruebas, wiki); desplegar solo, después. Relacionado: Forgejo → k3s → Argo CD
+
 ## En curso: herramientas de Claude
+- [x] Skill `rondas` con `desarrollador` y `probador` (30-dic, estrenada con `trivy.sh` e `instalar.sh`)
 - [x] `investigador`: lee páginas con WebFetch y navegador, probado en sesión nueva (30-dic). Los chats abiertos antes de registrar el MCP no tienen navegador
 - [x] Contenedores del MCP `navegador` encendidos: es normal, hay uno por cada chat abierto y se borran al cerrarlo (30-dic)
 - [x] Wiki con índice, `tools/wiki.py` y regla global (30-dic)
@@ -57,7 +69,7 @@ Plan: `hs-proyect/secretaria/docs/`. Fase 1 en curso. Primera versión: calendar
 - [ ] Immich: de momento se usa la clave de `import-seagate` (permisos `all`, admin). Cambiarla por una de solo lectura tras la migración
 - [x] Toshiba: comparación por SHA-1 hecha (resultado abajo)
 - [x] Skill `seguridad` (adaptada de txRandria, CC BY 4.0) y `tools/exposicion.sh`
-- [ ] Seguridad: `immich-postgres` da SCAN ERROR en el informe del 27-dic (sale con 0 críticos sin escanearse)
+- [ ] Seguridad: `immich-postgres` dio SCAN ERROR el 13, 20 y 27-dic. El 30-dic a mano escaneó bien (20 CRITICAL, los ya conocidos). Causa sin saber: si se repite, el motivo estará en `~/reportes/errores-FECHA.txt`
 - [ ] Skills de terceros `grill-me` y Trail of Bits (`semgrep`, `codeql`, `sarif-parsing`): copiadas (`AI-skills/TERCEROS.md`), faltan probar e instalar Semgrep
 - [ ] Skill `almacenamiento` propia (no encontré ninguna de RAID, SMART o Immich)
 - [x] Skill `investigacion` activa
@@ -80,7 +92,7 @@ Plan: `hs-proyect/secretaria/docs/`. Fase 1 en curso. Primera versión: calendar
 - [ ] Comparar el digest de `immich-postgres` con el del compose oficial
 - [ ] `docker compose pull` y recrear Samba
 - [ ] Completar `trivy-ignore.yaml` con motivo y caducidad
-- [ ] Anotar el `sed` de Postgres en `~/seguridad/notas-seguridad.md`
+- [ ] Anotar el `sed` de Postgres en `seguridad/notas-seguridad.md`
 - [ ] Prueba del proxy de acciones: `POST /containers/create` debe dar 403
 - [ ] Alerta en Grafana si AdGuard cae
 - [ ] Vaultwarden: probar la app móvil
