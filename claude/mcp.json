@@ -1,0 +1,35 @@
+{
+  "grafana": {
+    "type": "stdio",
+    "command": "docker",
+    "args": [
+      "run",
+      "--rm",
+      "-i",
+      "--network",
+      "monitoring_default",
+      "--env-file",
+      "/home/alan/.config/mcp-grafana.env",
+      "grafana/mcp-grafana",
+      "-t",
+      "stdio",
+      "--disable-write"
+    ],
+    "env": {}
+  },
+  "navegador": {
+    "type": "stdio",
+    "command": "docker",
+    "args": [
+      "compose",
+      "-f",
+      "/opt/stacks/navegador/compose.yaml",
+      "run",
+      "--rm",
+      "-i",
+      "-T",
+      "navegador"
+    ],
+    "env": {}
+  }
+}

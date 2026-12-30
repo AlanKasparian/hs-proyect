@@ -13,10 +13,13 @@ Auditar es observar. No cambies nada mientras recoges datos. Las correcciones va
 una a una, con la aprobación de Alan, y Alan quiere ejecutarlas él para aprender.
 
 ## Dónde está cada cosa
-- Escaneo semanal: `~/bin/trivy-scan` (cron, domingo 04:00 UTC). Solo HIGH/CRITICAL con parche.
-- Informes: `~/reportes/resumen-FECHA.txt`, `vulns-FECHA.txt`, `cron.log`.
-- Solo críticos, al momento: `~/bin/trivy-criticos [patrón]`.
-- Aceptados y contexto: `~/seguridad/notas-seguridad.md` y `trivy-ignore.yaml` (con caducidad).
+- Escaneo semanal: `~/hs-proyect/tools/trivy.sh escanear` (cron, domingo 04:00 hora de Madrid). Solo
+  HIGH/CRITICAL con parche.
+- Informes: `~/reportes/resumen-FECHA.txt`, `vulns-FECHA.txt` y `errores-FECHA.txt` si algo falló.
+  Solo se guardan los 2 últimos escaneos: lo que haga falta recordar va a las notas.
+- Solo críticos, al momento: `~/hs-proyect/tools/trivy.sh criticos [patrón]`.
+- Aceptados y contexto: `~/hs-proyect/seguridad/notas-seguridad.md` y `trivy-ignore.yaml` (con
+  caducidad). Su historial está en Git.
 - Puertos: `~/hs-proyect/tools/exposicion.sh`.
 
 ## Revisar un informe

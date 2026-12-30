@@ -1,0 +1,2 @@
+# Domingo 04:00: escaneo de Trivy. El registro se sobrescribe (>) para que no crezca.
+0 4 * * 0 mkdir -p "$HOME/reportes" && "$HOME/hs-proyect/tools/trivy.sh" escanear > "$HOME/reportes/cron.log" 2>&1

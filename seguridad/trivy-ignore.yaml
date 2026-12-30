@@ -1,0 +1,7 @@
+vulnerabilities:
+  - id: CVE-2026-44172
+    statement: "vaultwarden/server: la imagen solo trae librerias CLIENTE de MariaDB (libmariadb3, mariadb-common). No hay servidor MariaDB y se usa SQLite. Revisado 2026-12-06."
+    expired_at: 2027-03-06
+  - id: CVE-2026-49261
+    statement: "vaultwarden/server: igual que CVE-2026-44172, fallo del servidor MariaDB que no esta instalado. Revisado 2026-12-06."
+    expired_at: 2027-03-06
