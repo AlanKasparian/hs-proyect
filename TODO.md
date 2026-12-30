@@ -39,7 +39,7 @@ Plan: `hs-proyect/secretaria/docs/`. Fase 0 (decisiones y mediciones).
 - [x] Activar `home-server-stack` y `minecraft-server-stack` (enlaces en `~/.claude/skills/`)
 - [x] MCP de Grafana en solo lectura (30-dic; falta fijar la versión de la imagen)
 - [ ] Immich: de momento se usa la clave de `import-seagate` (permisos `all`, admin). Cambiarla por una de solo lectura tras la migración
-- [ ] Toshiba: comparar fotos por SHA-1 con Immich antes de borrar nada (el import dio errores de archivos vacíos)
+- [x] Toshiba: comparación por SHA-1 hecha (resultado abajo)
 - [x] Skill `seguridad` (adaptada de txRandria, CC BY 4.0) y `tools/exposicion.sh`
 - [ ] Seguridad: `immich-postgres` da SCAN ERROR en el informe del 27-dic (sale con 0 críticos sin escanearse)
 - [ ] Skill `almacenamiento` propia (no encontré ninguna de RAID, SMART o Immich)
@@ -47,7 +47,12 @@ Plan: `hs-proyect/secretaria/docs/`. Fase 0 (decisiones y mediciones).
 - [x] MCP `navegador` (`stacks/navegador`, bajo demanda), probado por Alan en sesión nueva
 - [x] Regla global de investigación (`AI-skills/CLAUDE-global.md`)
 - [x] `tools/estado.sh`, skill `anotar`, filtro de secretos (gitleaks) y confirmación de `git push` (30-dic)
-- [ ] Toshiba: comparación con Immich en marcha desde la sesión del 30-dic (salida en el scratchpad de esa sesión, `dups.log`)
+- [x] Subagente `investigador` (haiku, `subagentes/`), probado en sesión nueva (30-dic)
+- [x] Toshiba comparada con Immich (30-dic, solo la biblioteca de Alan). Detalle: `~/reportes/toshiba-vs-immich-2026-12-30.json`
+  - `fotos`, `pen plateado` y `fotos comunion juli` (raíz y `seagate/`): todas sus fotos y vídeos están en Immich
+  - **`seagate/Celu Brenda`: 6.076 archivos (49,5 GB) NO están en la biblioteca de Alan. No borrar**
+- [ ] Toshiba: decidir si `Celu Brenda` se importa al usuario de Brenda
+- [ ] Toshiba: borrar copias solo cuando Immich tenga RAID y copia de seguridad; antes revisar lo que no sea foto o vídeo
 
 ## To do: mantenimiento (tareas cortas)
 
