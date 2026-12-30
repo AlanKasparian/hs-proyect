@@ -1,0 +1,21 @@
+# Navegador sin pantalla (Playwright MCP) para que Claude lea paginas web al investigar.
+# Bajo demanda: lo arranca el cliente MCP y se borra al cerrar la sesion. Sin puertos ni datos.
+# No usar "up": el perfil evita que Dockge o compose lo dejen encendido.
+services:
+  navegador:
+    image: mcr.microsoft.com/playwright/mcp@sha256:e2b408bd18452f9fcdbdda0d00c8377c430aaa6525cdc647e06557e4ec240fd3
+    profiles: [bajo-demanda]
+    restart: "no"
+    command: ["--isolated"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+      - /home/node:size=256m,mode=1777
+    shm_size: 512m
+    mem_limit: 1g
+    pids_limit: 300
+    environment:
+      TZ: Europe/Madrid
+      HOME: /home/node

@@ -33,6 +33,7 @@ juntos en `stacks/config/`, fáciles de copiar a un sitio seguro.
 | monitoring | volúmenes de Docker (`monitoring_*`) | — | Grafana :3002 |
 | anime | `anime` (base de datos y descargas a medias) | Jellyfin (opcional) | :3006 |
 | panel | — | — | :3005 |
+| navegador | — | — | sin puerto; bajo demanda (MCP de Claude) |
 | craftoria2 | `craftoria2/{data,ts-state}` | `TS_AUTHKEY`, `RCON_PASSWORD` | por Tailscale |
 | (dockge) | `dockge` | — | :5001 |
 

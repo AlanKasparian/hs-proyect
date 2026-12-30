@@ -1,0 +1,100 @@
+# TODO: proyectos presentes y futuros
+
+Última revisión: 2026-12-30. Sustituye como lista viva a `~/PENDIENTES.md` (12-dic).
+
+**Cómo se usa:** nada tiene fecha límite. Cada proyecto está en "Lo próximo", "En investigación" o "To do".
+Al terminar algo se marca `[x]` en el mismo momento. El detalle vive en los documentos de cada proyecto.
+
+## Lo próximo: RAID (bahía y discos llegan el 9-ene-2027)
+- [x] Discos actuales (`lsblk`, 30-dic):
+  - `sda` 1,8T Seagate Expansion, USB, ext4, `/mnt/fotos` (Immich), 14 % usado
+  - `sdb` 1,8T Toshiba MQ03UBB200, USB, **NTFS**, `/mnt/media` (anime), 94 % usado
+  - `nvme0n1` 238,5G Samsung, sistema en `p5` (ext4); `p3` y `p4` son NTFS
+- [x] Discos pedidos: 2 x 4 TB (RAID 1 = 4 TB útiles). El anime se queda en la Toshiba
+- [x] Bahía: ORICO 9858RU3 (5 bahías, USB 3.0 5 Gbps, RAID por hardware y modo CLEAR)
+- [x] Discos: 2 x Seagate IronWolf 4 TB (ST4000VNZ06), 3,5", gama NAS
+- [ ] Al llegar: modo CLEAR (un disco por unidad), comprobar SMART y una copia larga sin cortes
+- [ ] Antes: inventariar puertos SATA y alimentación libres
+- [x] Decidido: al RAID va Immich; el Seagate Expansion queda libre para otros proyectos
+- [ ] Antes: decidir cómo se migra Immich (fotos y base de datos)
+- [ ] Instalar bahía y discos, comprobar su estado (SMART)
+- [ ] Montar RAID 1
+- [ ] Después: backups 3-2-1 (Immich y su base, Craftoria, secretaria, Vaultwarden, configuración). RAID no es copia de seguridad.
+- [ ] Después: liberar `/mnt/media` (94 %)
+
+## En investigación
+
+### Escaparate (vídeos para negocios locales)
+Plan: `~/escaparate.md`. Sin empezar. Las fechas que trae el plan son orientativas.
+- [ ] Revisar el plan y decidir si se hace
+- [ ] Si se hace: tareas M01-M09 y fases 0 a 6
+
+### Secretaria IA
+Plan: `hs-proyect/secretaria/docs/`. Fase 0 (decisiones y mediciones).
+- [x] Claude: plan A descartado, plan B con clave de API (28-dic)
+- [ ] Pendientes 12-16 y 18-22 de `06-pendientes.md`
+- [ ] Fases 1 a 6 (`05-fases.md`)
+
+## En curso: herramientas de Claude
+- [x] Activar `home-server-stack` y `minecraft-server-stack` (enlaces en `~/.claude/skills/`)
+- [x] MCP de Grafana en solo lectura (30-dic; falta fijar la versión de la imagen)
+- [ ] Immich: de momento se usa la clave de `import-seagate` (permisos `all`, admin). Cambiarla por una de solo lectura tras la migración
+- [ ] Toshiba: comparar fotos por SHA-1 con Immich antes de borrar nada (el import dio errores de archivos vacíos)
+- [x] Skill `seguridad` (adaptada de txRandria, CC BY 4.0) y `tools/exposicion.sh`
+- [ ] Seguridad: `immich-postgres` da SCAN ERROR en el informe del 27-dic (sale con 0 críticos sin escanearse)
+- [ ] Skill `almacenamiento` propia (no encontré ninguna de RAID, SMART o Immich)
+- [x] Skill `investigacion` activa
+- [x] MCP `navegador` (`stacks/navegador`, bajo demanda), probado por Alan en sesión nueva
+- [x] Regla global de investigación (`AI-skills/CLAUDE-global.md`)
+- [x] `tools/estado.sh`, skill `anotar`, filtro de secretos (gitleaks) y confirmación de `git push` (30-dic)
+- [ ] Toshiba: comparación con Immich en marcha desde la sesión del 30-dic (salida en el scratchpad de esa sesión, `dups.log`)
+
+## To do: mantenimiento (tareas cortas)
+
+### Seguridad
+- [ ] Revisar los CRITICAL aceptados
+- [ ] Sustituir `dockge:1` (imagen estancada, 20 CRITICAL)
+- [ ] cAdvisor 0.55.1 → 0.56.2
+- [ ] Comparar el digest de `immich-postgres` con el del compose oficial
+- [ ] `docker compose pull` y recrear Samba
+- [ ] Completar `trivy-ignore.yaml` con motivo y caducidad
+- [ ] Anotar el `sed` de Postgres en `~/seguridad/notas-seguridad.md`
+- [ ] Prueba del proxy de acciones: `POST /containers/create` debe dar 403
+- [ ] Alerta en Grafana si AdGuard cae
+- [ ] Vaultwarden: probar la app móvil
+
+### Juegos y panel
+- [ ] Skill `minecraft-server-stack`: añadir los dos proxies y la prueba del 403
+- [ ] Panel: comprobar apagar, encender, reiniciar y la lista de jugadores
+- [ ] Craftoria 2 para amigos: compartir nodo, `docs/guia-amigos.md`, probar juego y voz
+
+### Familia, Immich y AdGuard
+- [ ] Comprobar la migración de plantillas y el informe de integridad de Immich
+- [ ] Carpetas UUID y archivos sin rastrear (aparcado)
+- [ ] Probar la política de Tailscale y AdGuard en móviles de la familia
+
+### Limpieza
+- [ ] Revisar y borrar `~/secretaria.tar.gz`
+
+## To do: futuros
+- [ ] Project Zomboid (medir RAM junto a Craftoria)
+- [ ] Cifrar secretos con SOPS + age
+- [ ] Forgejo → k3s → Argo CD (aprendizaje)
+- [ ] Escáner de CVEs con informes de IA (posible tarea de la secretaria)
+- [ ] Panel: botón de copia del mundo (después del RAID) e historial persistente
+- [ ] Steam Link · temas de Jellyfin · personalizar Homepage
+- [ ] Canal sobre el servidor casero (solo con 2 clientes en Escaparate)
+
+## Bloqueado por hardware
+- [ ] RAM a 32 GB (para servidores de 8-12 GB)
+  - 2026-12-30: EliteDesk 800 G5 SFF con 1×16 GB (DIMM1, SK hynix HMA82GU6DJR8N-XN, a 2667 MT/s) y 3 ranuras libres. Basta 1 módulo DDR4 UDIMM non-ECC 1,2 V de 16 GB, en el otro canal (DIMM3). Candidato: Goodram GR3200D464L22/16G, 76,16 € + 15 € envío (amazon.es, B09979ZLN7). Sin comprar.
+
+## Hecho
+- [x] Panel v3 y memoria de Craftoria 2 en Git, subidos a `origin/main`
+- [x] Skill `minecraft-server-stack`, `secretaria/` y todos los stacks en el repo
+- [x] Restos `.bak` y `panel.tar.gz` borrados
+- [x] Panel y AdGuard en Homepage
+- [x] Informes de Trivy generándose (6, 13, 20 y 27-dic)
+- [x] Firmware sin actualizaciones pendientes
+- [x] Stack `whoami` ya no está
+- [x] Regla de Tailscale para los amigos (12-dic)

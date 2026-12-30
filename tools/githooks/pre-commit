@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Bloquea el commit si gitleaks encuentra secretos en lo preparado.
+# Activar en cada clon: git config core.hooksPath tools/githooks
+set -euo pipefail
+raiz=$(git rev-parse --show-toplevel)
+exec docker run --rm --network none --user "$(id -u):$(id -g)" -v "$raiz:/repo:ro" \
+  zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --pre-commit --staged --redact --no-banner /repo
