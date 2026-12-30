@@ -1,7 +1,8 @@
 # Secretaria IA: instrucciones para Claude Code
 
-Proyecto de Alan: un agente personal autoalojado en su home server, con dos cerebros
-(uno local que reacciona y Claude en la nube que procesa). Lee primero `docs/` en orden.
+Proyecto de Alan: un agente personal autoalojado en su home server que le organiza el día
+(calendario, recordatorios, tareas). Funciona con Claude por API, sin modelo local
+(2026-12-30). No ayuda con código: para eso está Claude Code. Lee primero `docs/` en orden.
 
 ## Cómo trabajar con Alan
 - Responde en español, conciso. La primera frase de cada respuesta cuestiona una suposición
@@ -29,11 +30,12 @@ Proyecto de Alan: un agente personal autoalojado en su home server, con dos cere
 - Puertos ocupados: 53 (AdGuard), 445 (Samba), 2283 (Immich), 3001 (Homepage), 3002 (Grafana),
   3003 (AdGuard web), 3005 (panel de juegos), 5001 (Dockge), 8081 (Vaultwarden, solo localhost),
   8096 (Jellyfin), 3006 (anime).
-- Craftoria 2 (Minecraft) puede usar hasta 8 GiB. El cerebro local debe caber junto a él:
+- Craftoria 2 (Minecraft) puede usar hasta 8 GiB. La secretaria debe caber junto a él:
   pon `mem_limit` a todo y comprueba con `free -h` y `docker stats` antes y después.
   Ojo: hoy solo el panel y Craftoria tienen `mem_limit`; el resto de pilas no tiene tope.
 - Panel de juegos: ~/hs-proyect/stacks/panel (API en http://game-panel:8080 dentro de la red gamenet;
   POST requiere cabecera `X-Panel-Request: 1`).
+  El `compose.yaml` de la secretaria todavía no está en `gamenet`: se añade en la fase 5.
 - Repo: ~/hs-proyect (GitHub privado). Este proyecto vive en ~/hs-proyect/secretaria.
 
 ## Reglas de seguridad (no negociables)

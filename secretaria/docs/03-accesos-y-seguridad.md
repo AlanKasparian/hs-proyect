@@ -3,9 +3,9 @@
 ## Niveles de permiso
 | Nivel | Qué incluye | Cómo |
 |---|---|---|
-| Libre | Buscar en la web, tiempo, leer calendario, leer correo (metadatos y resumen), estado de los servidores de juegos | Herramienta disponible sin preguntar |
+| Libre | Buscar en la web, tiempo, leer calendario, leer correo (metadatos y resumen), estado de los servidores de juegos y de los bots, pausar un bot | Herramienta disponible sin preguntar |
 | Con confirmación | Encender/apagar/reiniciar un servidor de juegos, crear/mover eventos, enviar un correo, reservar, acciones de Home Assistant | El agente propone, Alan responde "sí" en el mismo hilo, se ejecuta y se informa |
-| Prohibido | Shell en el host, docker.sock, borrar archivos, pagos, tocar Tailscale/ACL, instalar skills de terceros, hablar con terceros en nombre de Alan | La herramienta no existe en el contenedor |
+| Prohibido | Shell en el host, docker.sock, borrar archivos, pagos, tocar Tailscale/ACL, instalar skills de terceros, hablar con terceros en nombre de Alan, publicar, aprobar o gastar en nombre de un bot | La herramienta no existe en el contenedor |
 
 ## Quién puede hablarle
 - Solo Alan: lista de usuarios permitidos en Slack (ID de usuario, no nombre).
@@ -14,7 +14,7 @@
 ## Contenedor
 - Usuario sin privilegios, `cap_drop: [ALL]`, `no-new-privileges`, `read_only` si el framework
   lo permite, `mem_limit`.
-- Red `secretaria` interna con Ollama; acceso a `gamenet` solo para llamar al panel.
+- Red interna sin salida salvo por el proxy; acceso a `gamenet` solo para llamar al panel (fase 5).
 - Restringir salida a internet a los dominios necesarios (Anthropic, Slack, búsqueda, tiempo)
   si se usa el aislamiento de red de Hermes (verificar en 06).
 - Secretos en `.env` (clave de Anthropic, tokens de Slack), fuera de Git; plan futuro: SOPS+age.

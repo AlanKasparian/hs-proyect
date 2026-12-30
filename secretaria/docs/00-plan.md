@@ -1,10 +1,11 @@
 # 0. Plan maestro
 
 Documento vivo: es lo primero que se lee y se actualiza al cerrar cada tarea.
-Última revisión: 2026-12-12.
+Última revisión: 2026-12-30.
 
 ## Estado
-- **Fase 0** (decisiones y mediciones). No hay código, compose ni nada desplegado.
+- **Fase 0** casi cerrada: quedan T3 (RAM) y T7 (memoria en grafo); T6 es opcional.
+- **Fase 1** en curso: compose y configuración escritos y proxy probado. Hermes sin arrancar.
 - El proyecto está en `~/hs-proyect/secretaria` (repo Git), fuera de Dockge. (El panel pasó a Dockge en dic. 2026: `stacks/panel`.)
 
 ## Decisiones tomadas
@@ -13,8 +14,10 @@ Documento vivo: es lo primero que se lee y se actualiza al cerrar cada tarea.
 | 2026-12-12 | El proyecto vive en el repo, no en `/opt/stacks` | este documento |
 | — | En Slack se responde siempre en texto | [02-arquitectura.md](02-arquitectura.md) |
 | 2026-12-12 | La memoria a largo plazo va en un grafo (candidato: Hindsight) | [07-memoria.md](07-memoria.md) |
-| 2026-12-12 | No se programa nada hasta cerrar la fase 0 | este documento |
+| 2026-12-12 | No se programa nada hasta cerrar la fase 0 (superada el 28-dic: la fase 1 empezó con T3 y T7 abiertas) | este documento |
 | 2026-12-28 | **Sin cerebro local**: todo con Claude (Haiku para lo rutinario, Sonnet en la delegación). Sin Ollama. T4 queda aparcada | pendiente 5 de [06-pendientes.md](06-pendientes.md) |
+| 2026-12-30 | La primera versión organiza el día: calendario, recordatorios y tareas. Sin ayuda con código | [05-fases.md](05-fases.md) |
+| 2026-12-30 | Puede ver y pausar los bots de otros proyectos; no publica, aprueba ni gasta. Cada bot es código aparte con su canal de Slack | [03-accesos-y-seguridad.md](03-accesos-y-seguridad.md) |
 
 ## Presupuesto de RAM (rellenar en T3 y T4)
 Disponibles con Craftoria apagado: **~9,9 GiB** (`free -h`, 2026-12-12).
@@ -134,13 +137,12 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
   4. pendientes 14, 15, 19, 20, 21 y 22.
 
 ## Después de la fase 0
-Las fases están en [05-fases.md](05-fases.md). Cambios respecto a ese documento:
+Las fases están en [05-fases.md](05-fases.md).
 - **Fase 1:** si T7 sale bien, Hindsight entra en el `compose.yaml` inicial (red interna, sin
   puertos, `mem_limit`), para que la memoria se llene desde el primer día con etiquetas de
   origen.
-- **Fase 1:** si T4 dice "sin cerebro local", la fase 2 cambia: lo proactivo sigue disparado por
-  reglas y Haiku redacta los avisos.
-- **Fase 4:** la skill `limpieza-memoria` incluye el grafo.
+- Sin cerebro local, lo proactivo lo disparan reglas y Haiku redacta los avisos.
+- La skill `limpieza-memoria` incluye el grafo.
 
 ## Riesgos principales
 | Riesgo | Efecto | Defensa |

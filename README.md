@@ -17,7 +17,12 @@
 | `/opt/appdata/<name>` | Datos de los contenedores. Fuera del repo |
 | `dockge/` | Compose de Dockge (se despliega a mano: no puede gestionarse a sí mismo) |
 | `secretaria/` | Proyecto en desarrollo, fuera de Dockge |
-| `AI-skills/` | Skills de Claude |
+| `worst-seller/` | Libros infantiles en Amazon KDP (especificación) |
+| `wiki/` | Lo que hemos investigado, con fuentes y fecha. Empieza por `wiki/INDICE.md` |
+| `AI-skills/` | Skills y reglas globales de Claude |
+| `subagentes/` | Agentes de Claude con contexto propio |
+| `tools/` | Scripts de consulta y mantenimiento |
+| `TODO.md` | Proyectos presentes y futuros |
 
 ## Acceso de amigos a Minecraft
 

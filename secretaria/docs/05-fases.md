@@ -1,32 +1,37 @@
 # 5. Fases (cada una con criterio de "hecho")
 
-## Fase 0: decisiones y mediciones (sin desplegar nada definitivo)
-- Verificar todo `06-pendientes.md`.
-- Elegir modelo local: probar 2-3 modelos 3-4B en Ollama con Craftoria encendido; medir
-  tokens/s, RAM y si llaman bien a herramientas. Hecho: tabla con resultados y elección.
-- Decidir vía de pago de Claude (crédito Agent SDK o clave API) y fijar límite de gasto.
+La primera versión útil son las fases 1 y 2.
+
+## Fase 0: decisiones y mediciones
+- Verificar `06-pendientes.md`, medir la RAM (T3) y evaluar la memoria en grafo (T7).
+- Pago de Claude: clave de API (hecho).
 
 ## Fase 1: esqueleto
-- `compose.yaml` con Ollama + Hermes, endurecido (03), `mem_limit` en ambos.
+- `compose.yaml` con Hermes y el proxy de salida, endurecido (03), con `mem_limit`.
 - Slack (Socket Mode), solo Alan. Personalidad cargada.
-- Hecho: escenario 2 (código → Claude) y escenario 3 (nota de voz) funcionan.
+- Hecho: responde a un texto y a una nota de voz (escenario 3).
 
-## Fase 2: los dos cerebros
-- Enrutado explícito + delegación del local a Claude.
-- Tareas programadas: lluvia (escenario 5) y festivos.
-- Hecho: escenario 1 completo (festivo → pregunta → Claude propone 3 sitios).
+## Fase 2: organizar el día
+- Tareas y recordatorios.
+- Calendario: lectura; crear y mover con confirmación. Falta decidir qué calendario se usa.
+- Hecho: escenarios 1 y 2.
 
-## Fase 3: correo y calendario
-- Lectura de correo con filtro de "importante" (reglas escritas, no el criterio del modelo).
-- Calendario: lectura; creación con confirmación.
-- Hecho: escenario 4.
+## Fase 3: avisos proactivos
+- Lluvia y festivos, disparados por reglas.
+- Hecho: escenarios 4 y 5.
 
-## Fase 4: servidor y juegos
+## Fase 4: correo
+- Lectura con filtro de "importante" (reglas escritas, no el criterio del modelo).
+- Hecho: escenario 6.
+
+## Fase 5: servidor, juegos y bots
 - Herramienta que llama a la API del panel (estado libre; encender/apagar con confirmación).
+  Requiere añadir `gamenet` al compose.
+- Ver el estado de los bots de otros proyectos y pausarlos, mediante una API limitada de cada bot.
 - Skill `limpieza-memoria` programada semanalmente.
 
-## Fase 5: voz en casa (requiere Home Assistant)
+## Fase 6: voz en casa (requiere Home Assistant)
 - Home Assistant + Wyoming (faster-whisper, Piper) con Hermes como agente de conversación.
 
-## Fase 6: cámaras
-- Requiere GPU/acelerador. Se replanifica entonces.
+## Fase 7: cámaras
+- Requiere GPU o acelerador. Se replanifica entonces.

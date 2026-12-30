@@ -24,29 +24,46 @@ Al terminar algo se marca `[x]` en el mismo momento. El detalle vive en los docu
 
 ## En investigación
 
-### Escaparate (vídeos para negocios locales)
-Plan: `~/escaparate.md`. Sin empezar. Las fechas que trae el plan son orientativas.
-- [ ] Revisar el plan y decidir si se hace
-- [ ] Si se hace: tareas M01-M09 y fases 0 a 6
+### Worst Seller (libros infantiles en Amazon KDP)
+Especificación: `hs-proyect/worst-seller/README.md`. Sustituye a Escaparate.
+- [ ] Hacer a mano el primer libro
+- [ ] Preguntar al gestor las obligaciones antes de la primera venta
+- [x] Verificado en KDP (30-dic): 2 títulos nuevos por formato y semana; lo generado con IA se declara
+- [ ] Después: especificar y programar el bot (canal propio en Slack)
+
+### Videos con IA (Instagram y TikTok, 16-35) — aparcado
+Negocio aparte, sin relación con los libros. Se retoma cuando Worst Seller tenga 10 libros publicados.
+- [ ] Decidir cómo cobra (30-dic, sin verificar: TikTok Creator Rewards no incluye España)
+- [ ] Comprobar cómo publicar solo (apps de TikTok sin auditar solo publican en privado)
+
+### Escaparate (vídeos para negocios locales) — descartado el 30-dic
+Exigía visitas y venta en persona. `~/escaparate.md` se conserva como referencia.
 
 ### Secretaria IA
-Plan: `hs-proyect/secretaria/docs/`. Fase 0 (decisiones y mediciones).
+Plan: `hs-proyect/secretaria/docs/`. Fase 1 en curso. Primera versión: calendario, recordatorios y tareas.
 - [x] Claude: plan A descartado, plan B con clave de API (28-dic)
 - [ ] Pendientes 12-16 y 18-22 de `06-pendientes.md`
-- [ ] Fases 1 a 6 (`05-fases.md`)
+- [ ] T3 (RAM) y T7 (memoria en grafo)
+- [ ] Elegir calendario
+- [ ] Fases 1 a 7 (`05-fases.md`)
 
 ## En curso: herramientas de Claude
+- [x] `investigador`: lee páginas con WebFetch y navegador, probado en sesión nueva (30-dic). Los chats abiertos antes de registrar el MCP no tienen navegador
+- [x] Contenedores del MCP `navegador` encendidos: es normal, hay uno por cada chat abierto y se borran al cerrarlo (30-dic)
+- [x] Wiki con índice, `tools/wiki.py` y regla global (30-dic)
+- [x] Plugin duplicado `minecraft-server-stack` quitado en claude.ai (30-dic, según Alan). Falta ver que desaparece la copia local al abrir otra sesión
 - [x] Activar `home-server-stack` y `minecraft-server-stack` (enlaces en `~/.claude/skills/`)
 - [x] MCP de Grafana en solo lectura (30-dic; falta fijar la versión de la imagen)
 - [ ] Immich: de momento se usa la clave de `import-seagate` (permisos `all`, admin). Cambiarla por una de solo lectura tras la migración
 - [x] Toshiba: comparación por SHA-1 hecha (resultado abajo)
 - [x] Skill `seguridad` (adaptada de txRandria, CC BY 4.0) y `tools/exposicion.sh`
 - [ ] Seguridad: `immich-postgres` da SCAN ERROR en el informe del 27-dic (sale con 0 críticos sin escanearse)
+- [ ] Skills de terceros `grill-me` y Trail of Bits (`semgrep`, `codeql`, `sarif-parsing`): copiadas (`AI-skills/TERCEROS.md`), faltan probar e instalar Semgrep
 - [ ] Skill `almacenamiento` propia (no encontré ninguna de RAID, SMART o Immich)
 - [x] Skill `investigacion` activa
 - [x] MCP `navegador` (`stacks/navegador`, bajo demanda), probado por Alan en sesión nueva
 - [x] Regla global de investigación (`AI-skills/CLAUDE-global.md`)
-- [x] `tools/estado.sh`, skill `anotar`, filtro de secretos (gitleaks) y confirmación de `git push` (30-dic)
+- [x] `tools/estado.sh`, skill `anotar`, filtro de secretos (gitleaks) y confirmación de `git push` (30-dic; el push pide confirmación, según Alan)
 - [x] Subagente `investigador` (haiku, `subagentes/`), probado en sesión nueva (30-dic)
 - [x] Toshiba comparada con Immich (30-dic, solo la biblioteca de Alan). Detalle: `~/reportes/toshiba-vs-immich-2026-12-30.json`
   - `fotos`, `pen plateado` y `fotos comunion juli` (raíz y `seagate/`): todas sus fotos y vídeos están en Immich
@@ -88,7 +105,8 @@ Plan: `hs-proyect/secretaria/docs/`. Fase 0 (decisiones y mediciones).
 - [ ] Escáner de CVEs con informes de IA (posible tarea de la secretaria)
 - [ ] Panel: botón de copia del mundo (después del RAID) e historial persistente
 - [ ] Steam Link · temas de Jellyfin · personalizar Homepage
-- [ ] Canal sobre el servidor casero (solo con 2 clientes en Escaparate)
+- [ ] Canal sobre el servidor casero
+- [ ] Rack con GPU (cuando los proyectos den ingresos)
 
 ## Bloqueado por hardware
 - [ ] RAM a 32 GB (para servidores de 8-12 GB)
