@@ -2,7 +2,6 @@
 titulo: Instagram y TikTok (cobrar y publicar en automático)
 resumen: Casi no pagan por vistas desde España; una app propia de TikTok sin auditar solo publica en privado
 estado: parcial
-fecha: 2026-12-30
 revisar: 2027-02-28
 ---
 
@@ -35,9 +34,9 @@ Los ingresos tendrían que venir de fuera de la plataforma (afiliados, producto 
 Generar vídeo exige GPU: [[gpu-en-la-nube]].
 
 ## Fuentes
-[1] https://developers.tiktok.com/doc/content-sharing-guidelines (actualizada el 30-nov-2026)
-[2] https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/
-[3] https://www.tiktok.com/support/faq_detail?id=7581821550694013452
-[4] https://www.tiktok.com/support/faq_detail?id=7636670084747893268
+- [1] https://developers.tiktok.com/doc/content-sharing-guidelines (actualizada: 2026-11-30)
+- [2] https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/ (actualizada: 2026-12-02)
+- [3] https://www.tiktok.com/support/faq_detail?id=7581821550694013452 (sin fecha)
+- [4] https://www.tiktok.com/support/faq_detail?id=7636670084747893268 (sin fecha)
 
 [3] y [4] necesitan JavaScript: se leen con el MCP `navegador`, recargando y esperando unos segundos.

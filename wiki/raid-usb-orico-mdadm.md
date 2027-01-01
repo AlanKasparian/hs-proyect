@@ -2,7 +2,6 @@
 titulo: RAID por USB con ORICO 9858RU3 y mdadm
 resumen: Bahía en modo CLEAR y espejo con mdadm; elegir el modo antes de meter datos porque cambiarlo puede borrarlos
 estado: parcial
-fecha: 2026-12-30
 revisar: 2027-01-31
 ---
 
@@ -28,5 +27,5 @@ bahía podría hacer falta otra igual.
 RAID no es copia de seguridad. Pasos y estado: [TODO](../TODO.md).
 
 ## Fuentes
-[1] https://device.report/orico/9858ru3
-[2] https://www.pccasegear.com/products/70996/orico-raid-das-solution-5-bay-hard-drive-enclosure
+- [1] https://device.report/orico/9858ru3 (sin fecha)
+- [2] https://www.pccasegear.com/products/70996/orico-raid-das-solution-5-bay-hard-drive-enclosure (sin fecha)

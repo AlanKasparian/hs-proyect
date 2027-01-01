@@ -2,7 +2,6 @@
 titulo: GPU en la nube (Colab y alquiler)
 resumen: Colab gratis no vale como servidor; para tandas de imágenes o vídeo, alquilar GPU por horas
 estado: parcial
-fecha: 2026-12-30
 revisar: 2027-03-31
 ---
 
@@ -19,9 +18,9 @@ revisar: 2027-03-31
 **Conclusión:** no sirve como modelo siempre encendido.
 
 ## Alquiler por horas
-RTX 4090 a 0,34-0,69 $/h; A100 80 GB a 0,40-1,09 $/h; H100 a 1,80-2,90 $/h. [Probable, comparadores]
+RTX 4090 a 0,34-0,69 $/h; A100 80 GB a 0,40-1,09 $/h; H100 a 1,80-2,90 $/h. [Suposición: el
+comparador consultado ya no está en línea; mirar precios antes de decidir]
 Encaja con generar imágenes para [[amazon-kdp]] o vídeos para [[instagram-tiktok]] en tandas.
 
 ## Fuentes
-[1] https://research.google.com/colaboratory/faq.html
-[2] https://dev.to/lanternworks/gpu-rental-prices-compared-h100-a100-rtx-4090-and-more-oct-2026-eha
+- [1] https://research.google.com/colaboratory/faq.html (actualizada: 2026-12-21)

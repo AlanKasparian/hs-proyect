@@ -11,6 +11,9 @@ Fuentes (leídas el 2026-12-12; Hermes cambia rápido, vuelve a comprobarlas ant
 - https://hermesagent.com/docs/developer-guide/memory-provider-plugin
 - https://github.com/vectorize-io/hindsight
 
+> **2027-01-01:** en T7 se compara Hindsight con `claude-mem` ([wiki](../../wiki/claude-mem.md)) antes
+> de decidir. Lo de abajo describe la opción Hindsight.
+
 ## 1. Qué guarda Hermes de serie [Seguro según docs]
 | Qué | Dónde (dentro de `HERMES_HOME`) | Notas |
 |---|---|---|

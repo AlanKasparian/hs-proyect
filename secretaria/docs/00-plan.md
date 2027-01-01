@@ -110,12 +110,17 @@ Orden recomendado: T1 → T2 → T3 → T7 → T4 → T5. T6 va aparte.
   azar cuando la memoria se agote.
 - **Hecho cuando:** `docker stats` no muestra ningún contenedor con "/ 14.89GiB".
 
-### T7. Evaluar la memoria en grafo (Hindsight)
+### T7. Elegir la memoria externa: Hindsight (grafo) o claude-mem
 - **Quién:** Alan lee el código del plugin y la imagen (regla 5); Claude prepara la prueba.
 - **Cómo:** con los criterios de [07-memoria.md](07-memoria.md#5-evaluación-t7-criterios-de-sirve):
   RAM, coste por turno, calidad de recuerdo y si se pueden listar y borrar recuerdos.
 - **Depende de:** T1 (Hermes viable), T2 (clave) y T3 (RAM).
-- **Hecho cuando:** decisión "Hindsight sí", "Hindsight no → plugin propio (plan B)" o
+- **Candidato añadido el 2027-01-01:** `claude-mem` ([wiki](../../wiki/claude-mem.md)), solo con clave
+  de API, nunca con el token de la suscripción. Hermes solo
+  admite una memoria externa a la vez: se prueban los dos con los mismos criterios. Hasta entonces,
+  la secretaria usa la memoria propia de Hermes. Siempre separada de la de Claude Code: un correo
+  malicioso no debe llegar a un agente con terminal.
+- **Hecho cuando:** decisión "Hindsight sí", "claude-mem sí", "Hindsight no → plugin propio (plan B)" o
   "posponer", anotada en la tabla de decisiones.
 
 ## Fase 1: esqueleto (EN CURSO desde 2026-12-28)

@@ -19,14 +19,16 @@ Un tema por archivo, `wiki/nombre-en-minusculas.md`:
     titulo: Nombre legible
     resumen: La conclusión en una frase (es lo que sale en el índice)
     estado: verificado | parcial | sin-verificar
-    fecha: 2026-12-30        # última comprobación
     revisar: 2027-06-30      # cuándo deja de ser fiable
     ---
 
 - Primero la conclusión, luego los datos con [Seguro], [Probable] o [Suposición], y las fuentes.
 - `verificado` solo si lo importante se leyó en la fuente oficial.
+- En `## Fuentes`, una por línea y con la fecha en que **la web** la actualizó, no la del día en que
+  la consultamos: `- [1] https://... (actualizada: 2026-11-30)` o `(sin fecha)` si no la publica.
+  El índice enseña la más antigua. Con más de un año, el dato es como mucho [Probable].
 - Enlaza las notas relacionadas con `[[nombre-del-archivo]]`.
-- Si algo cambia, se corrige la nota y su fecha; no se añade otra versión debajo.
+- Si algo cambia, se corrige la nota y la fecha de la fuente; no se añade otra versión debajo.
 - Sin secretos ni datos personales.
 
 ## Mantenimiento

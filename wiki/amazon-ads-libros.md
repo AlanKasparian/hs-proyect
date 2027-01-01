@@ -2,7 +2,6 @@
 titulo: Amazon Ads para libros
 resumen: Con 30 € al mes la expectativa es perder o empatar; sirve para saber qué libro se vende
 estado: parcial
-fecha: 2026-12-30
 revisar: 2027-03-31
 ---
 
@@ -31,7 +30,7 @@ Subasta por clic: se paga cuando alguien pulsa el anuncio. Con poco presupuesto,
 3. Pausar un término tras unos 30 clics sin venta.
 
 ## Automatizar
-La API admite anunciantes directos con solicitud previa. [Seguro] [4] Sin confirmar que acepte
+La API admite anunciantes directos con solicitud previa. [Probable: la guía es de 2021] [4] Sin confirmar que acepte
 cuentas de autor KDP.
 
 ## Sin datos
@@ -39,7 +38,7 @@ Puja mínima, cifras de España, IVA de la factura para un particular, y reglas 
 libros hechos con IA.
 
 ## Fuentes
-[1] https://kdp.amazon.com/en_US/help/topic/G201499010
-[2] https://advertising.amazon.com/resources/faq
-[3] https://advertising.amazon.com/library/guides/standard-asin-strategy
-[4] https://m.media-amazon.com/images/G/01/decassets/Amazon_Ads_API_onboarding_guide.pdf
+- [1] https://kdp.amazon.com/en_US/help/topic/G201499010 (sin fecha)
+- [2] https://advertising.amazon.com/resources/faq (sin fecha)
+- [3] https://advertising.amazon.com/library/guides/standard-asin-strategy (actualizada: 2026-10-09)
+- [4] https://m.media-amazon.com/images/G/01/decassets/Amazon_Ads_API_onboarding_guide.pdf (actualizada: 2021-12-21)

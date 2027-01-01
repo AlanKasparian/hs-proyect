@@ -1,6 +1,6 @@
 # TODO: proyectos presentes y futuros
 
-Última revisión: 2026-12-30. Sustituye como lista viva a `~/PENDIENTES.md` (12-dic).
+Última revisión: 2027-01-01. Sustituye como lista viva a `~/PENDIENTES.md` (12-dic).
 
 **Cómo se usa:** nada tiene fecha límite. Cada proyecto está en "Lo próximo", "En investigación" o "To do".
 Al terminar algo se marca `[x]` en el mismo momento. El detalle vive en los documentos de cada proyecto.
@@ -26,6 +26,14 @@ Al terminar algo se marca `[x]` en el mismo momento. El detalle vive en los docu
 
 ### Worst Seller (libros infantiles en Amazon KDP)
 Especificación: `hs-proyect/worst-seller/README.md`. Sustituye a Escaparate.
+- [x] Investigado lo legal, los costes y las herramientas de cuentos y pasatiempos (1-ene)
+- [x] Primer libro: sudokus y sopas de letras generados por software, sin IA (Alan, 1-ene)
+- [x] Algoritmos investigados; propuesta: programa propio (1-ene)
+- [x] Generador de sudokus y sopas en `worst-seller/pasatiempos/`: terminado en 6 rondas, 43 pruebas (1-ene; la última la probó Claude, sin probador nuevo)
+- [ ] Alan: elegir título, autor, cantidad y niveles del primer libro de sudokus; después, portada y prueba impresa
+- [ ] Antes de la primera sopa: Alan revisa `prohibidas/propias-es.txt`, y unas 90 listas de 12 palabras por idioma (sin IA con el plan Pro)
+- [ ] Demanda: Alan mira los más vendidos de Amazon
+- [ ] Antes de publicar: preguntar a KDP por la dirección (GPSR) y mirar la marca "Sudoku" en TMview
 - [ ] Hacer a mano el primer libro
 - [ ] Preguntar al gestor las obligaciones antes de la primera venta
 - [x] Verificado en KDP (30-dic): 2 títulos nuevos por formato y semana; lo generado con IA se declara
@@ -43,7 +51,7 @@ Exigía visitas y venta en persona. `~/escaparate.md` se conserva como referenci
 Plan: `hs-proyect/secretaria/docs/`. Fase 1 en curso. Primera versión: calendario, recordatorios y tareas.
 - [x] Claude: plan A descartado, plan B con clave de API (28-dic)
 - [ ] Pendientes 12-16 y 18-22 de `06-pendientes.md`
-- [ ] T3 (RAM) y T7 (memoria en grafo)
+- [ ] T3 (RAM) y T7 (memoria externa: comparar Hindsight y `claude-mem`)
 - [ ] Elegir calendario
 - [ ] Fases 1 a 7 (`05-fases.md`)
 
@@ -59,6 +67,15 @@ Regla en `AI-skills/CLAUDE-global.md`. `tools/instalar.sh` deja una máquina nue
 - [ ] CI/CD: elegir plataforma. Primero comprobar (compose, secretos, pruebas, wiki); desplegar solo, después. Relacionado: Forgejo → k3s → Argo CD
 
 ## En curso: herramientas de Claude
+- [x] SkillSpector: `tools/revisar-skill.sh`, en Docker sin red ni IA; 186 y 57 pruebas correctas (1-ene)
+- [x] Comando `claude` en la terminal: `tools/claude`, enlazado con `tools/instalar.sh enlaces` (1-ene)
+- [ ] `tools/revisar-skill.sh`: si se mata el script, el contenedor sigue hasta 10 min; que lo pare al salir
+- [ ] Renovar el login de Claude antes del 29-ene-2027, 04:12 (renovado el 1-ene)
+- [x] `claude-mem` descartado para Claude Code (1-ene): usa el token de la suscripción y Anthropic no parece permitirlo. Seguimos con la memoria propia, la wiki y este archivo
+- [x] Regla global: las tareas las hacen siempre subagentes (1-ene)
+- [x] Skill `ponytail` en `desarrollador`, que escribe todo el código; comprobado en sesión nueva (1-ene)
+- [x] Las fuentes de la wiki llevan la fecha en que la web actualizó la página (1-ene)
+- [ ] Buscar otra fuente para los precios de GPU por horas (la anterior ya no está en línea)
 - [x] Skill `rondas` con `desarrollador` y `probador` (30-dic, estrenada con `trivy.sh` e `instalar.sh`)
 - [x] `investigador`: lee páginas con WebFetch y navegador, probado en sesión nueva (30-dic). Los chats abiertos antes de registrar el MCP no tienen navegador
 - [x] Contenedores del MCP `navegador` encendidos: es normal, hay uno por cada chat abierto y se borran al cerrarlo (30-dic)
@@ -82,6 +99,19 @@ Regla en `AI-skills/CLAUDE-global.md`. `tools/instalar.sh` deja una máquina nue
   - **`seagate/Celu Brenda`: 6.076 archivos (49,5 GB) NO están en la biblioteca de Alan. No borrar**
 - [ ] Toshiba: decidir si `Celu Brenda` se importa al usuario de Brenda
 - [ ] Toshiba: borrar copias solo cuando Immich tenga RAID y copia de seguridad; antes revisar lo que no sea foto o vídeo
+
+## En curso: aspecto de las páginas (aprobado por Alan, 1-ene)
+Solo cambia el aspecto, no el funcionamiento. Sin descargar nada de internet al abrirlas.
+- [x] Skill `frontend-design` (Anthropic), escaneada, leída e instalada con ajustes propios (1-ene)
+- [x] Homepage: propuesta A aplicada, imagen fijada en v2.9.1; copia en `~/backups/2027-01-01_2018-homepage` (1-ene)
+- [x] Homepage: versión para pantallas anchas aplicada (3 columnas desde 1280 px; el móvil no cambia); copia en `~/backups/2027-01-01_2032-homepage-ancho` (1-ene)
+- [x] Homepage: Alan da el visto bueno a la versión ancha (1-ene)
+- [x] Homepage: borrada `stacks/homepage/propuestas/`; copia, con la propuesta B, en `~/backups/2027-01-01_2304-homepage-propuestas` (1-ene)
+- [x] Regla global: copia antes de cualquier cambio (1-ene)
+- [x] Colores, letra y botones comunes, sacados de la propuesta elegida (1-ene)
+- [x] Panel de servidores: rediseño aplicado; copia en `~/backups/2027-01-01_2049-panel-anime` e imagen `panel-panel:antes-rediseno` (1-ene)
+- [x] Descargas de anime: rediseño aplicado; misma copia e imagen `anime-anime:antes-rediseno` (1-ene)
+- [ ] Anime: `log_message` de `app.py` falla (TypeError en el registro) si llega un método no admitido, como HEAD; no afecta a la página y es anterior al rediseño (visto 1-ene)
 
 ## To do: mantenimiento (tareas cortas)
 
