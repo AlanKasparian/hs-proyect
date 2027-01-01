@@ -13,10 +13,33 @@ Este archivo vive en `~/hs-proyect/AI-skills/` y `~/.claude/CLAUDE.md` es un enl
    porqué en comentarios, porque Alan quiere aprender. Los que borran o cambian algo enseñan antes
    qué van a hacer.
 
+## Copia antes de cambiar
+Antes de cambiar, mover o borrar algo que ya existe (configuración, datos, contenedores, sistema), haz
+una copia y comprueba que se puede leer. Sin copia no se toca.
+1. Archivos del repo sin cambios pendientes: la copia es el último commit. Con cambios sin commit, o
+   fuera del repo: copia en `~/backups/AAAA-MM-DD_HHMM-nombre/`, con permisos 700 y fuera de Git.
+2. Contenedores: su compose, su configuración y la versión exacta de la imagen. Datos de
+   `/opt/appdata`: también, con el contenedor parado o con el volcado propio de la base de datos.
+3. Si la copia no cabe, necesita `sudo` o no se puede hacer, para y díselo a Alan.
+4. Al acabar, di dónde está la copia y cómo volver atrás. Las copias solo se borran si Alan lo pide.
+5. Pásale esta regla a los subagentes que vayan a cambiar algo.
+
+## Las tareas, a subagentes
+Alan quiere que las tareas las hagan siempre subagentes, y lo autoriza. El chat principal habla con
+él, escribe el encargo, revisa el resultado y lo anota (wiki, `TODO.md`, documentación). Elige el
+subagente de `subagentes/` que encaje; si no hay ninguno, usa uno general y proponle crear uno.
+Responder dudas o mirar un dato suelto no es una tarea. Comprueba siempre lo que te devuelvan.
+
+## Programar: siempre con `desarrollador`
+Todo código lo escribe el subagente `desarrollador` (lleva la skill `ponytail`); usarlo queda
+autorizado. Dale una especificación corta y comprobable, y revisa tú el resultado y sus pruebas.
+Las notas y los ajustes de configuración sin lógica los haces tú.
+
 ## Trabajo complejo: preguntar por las rondas
 Antes de programar o investigar algo que toque varios archivos con lógica, scripts con varias
 funciones, datos que se puedan perder, seguridad o dinero, **pregunta a Alan** (AskUserQuestion) si
-va directo o por rondas dev-test, con tu recomendación. Si elige rondas, sigue la skill `rondas`;
+va directo (un `desarrollador` y tu revisión) o por rondas dev-test (además, un `probador`), con tu
+recomendación. Si elige rondas, sigue la skill `rondas`;
 lanzar sus subagentes queda autorizado. En lo demás, ve directo sin preguntar.
 
 ## Wiki

@@ -6,7 +6,7 @@ import re
 import sys
 
 WIKI = pathlib.Path(__file__).resolve().parent.parent / "wiki"
-CAMPOS = ("titulo", "resumen", "estado", "fecha", "revisar")
+CAMPOS = ("titulo", "resumen", "estado", "revisar")
 ESTADOS = ("verificado", "parcial", "sin-verificar")
 
 
@@ -21,11 +21,39 @@ def leer(ruta):
     return datos, texto
 
 
+def fuentes(texto):
+    """Devuelve las fuentes de `## Fuentes` como (línea, fecha, válida); None si no hay sección."""
+    m = re.search(r"^## Fuentes[ \t]*$(.*?)(?=^## |\Z)", texto, re.M | re.S)
+    if not m:
+        return None
+    lista = []
+    for linea in m.group(1).splitlines():
+        # Solo las líneas de lista son fuentes; el resto son aclaraciones de la nota.
+        if not linea.startswith("- "):
+            continue
+        linea = linea.rstrip()
+        f = re.search(r"\((?:actualizada: (\d{4}-\d{2}-\d{2})|sin fecha)\)$", linea)
+        dia, valida = None, bool(f)
+        if f and f.group(1):
+            try:
+                dia = datetime.date.fromisoformat(f.group(1))
+            except ValueError:
+                valida = False
+            # Una web no puede haberse actualizado mañana: sería una errata.
+            if dia and dia > datetime.date.today():
+                dia, valida = None, False
+        lista.append((linea, dia, valida))
+    return lista
+
+
 def indice(notas):
     lineas = ["# Índice de la wiki", "", "Generado con `tools/wiki.py indice`. No editar a mano.", ""]
-    for nombre, (d, _) in sorted(notas.items()):
+    for nombre, (d, texto) in sorted(notas.items()):
+        # La más antigua, porque es la que marca cuánto fiarse de la nota.
+        fechas = [dia for _, dia, _ in fuentes(texto) or [] if dia]
+        antigua = f"fuente más antigua {min(fechas)}" if fechas else "fuentes sin fecha"
         lineas.append(f"- [{d.get('titulo', nombre)}]({nombre}.md): {d.get('resumen', '')} "
-                      f"({d.get('estado', '?')}, revisar {d.get('revisar', '?')})")
+                      f"({d.get('estado', '?')}, {antigua}, revisar {d.get('revisar', '?')})")
     return "\n".join(lineas) + "\n"
 
 
@@ -45,14 +73,29 @@ def main():
             avisos.append(f"{nombre}: faltan campos: {', '.join(faltan)}")
         if d.get("estado") and d["estado"] not in ESTADOS:
             avisos.append(f"{nombre}: estado desconocido: {d['estado']}")
-        for campo in ("fecha", "revisar"):
-            try:
-                dia = datetime.date.fromisoformat(d.get(campo) or "2999-01-01")
-            except ValueError:
-                avisos.append(f"{nombre}: {campo} no es AAAA-MM-DD")
-                continue
-            if campo == "revisar" and dia < hoy:
+        if "fecha" in d:
+            avisos.append(f"{nombre}: el campo fecha sobra: la fecha va en cada fuente")
+        try:
+            dia = datetime.date.fromisoformat(d.get("revisar") or "2999-01-01")
+        except ValueError:
+            avisos.append(f"{nombre}: revisar no es AAAA-MM-DD")
+        else:
+            if dia < hoy:
                 avisos.append(f"{nombre}: caducada desde {dia}")
+        lista = fuentes(texto)
+        if lista is None:
+            avisos.append(f"{nombre}: falta la sección ## Fuentes")
+        elif not lista:
+            avisos.append(f"{nombre}: ## Fuentes no tiene ninguna fuente")
+        for linea, publicada, valida in lista or []:
+            if not valida:
+                avisos.append(f"{nombre}: fuente sin (actualizada: AAAA-MM-DD) válida "
+                              f"ni (sin fecha): {linea}")
+            # Solo sugerencia: una web vieja puede seguir siendo la única que hay.
+            elif publicada and (hoy - publicada).days > 365:
+                url = re.search(r"https?://\S+", linea)
+                print(f"Sugerencia: {nombre} usa una fuente de hace más de un año "
+                      f"({publicada}): {url.group() if url else linea}")
         for destino in re.findall(r"\[\[([^\]|#]+)", texto):
             if destino not in notas:
                 avisos.append(f"{nombre}: enlace roto [[{destino}]]")

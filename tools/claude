@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Lanza el claude que trae la extensión de VS Code, para poder escribir "claude" en cualquier
+# terminal. instalar.sh enlaza ~/.local/bin/claude aquí.
+# Se busca en cada arranque porque cada actualización de la extensión cambia el nombre de la carpeta.
+ultimo_claude() {
+  local f ultimo=''
+  # sort -V: 2.1.10 es más reciente que 2.1.9.
+  while IFS= read -r f; do
+    [ -x "$f" ] && ultimo=$f
+  done < <(printf '%s\n' "$HOME"/.vscode-server/extensions/anthropic.claude-code-*/resources/native-binary/claude | sort -V)
+  [ -n "$ultimo" ] && echo "$ultimo"
+}
+
+# instalar.sh carga este archivo con "source" para reutilizar la búsqueda; solo se lanza claude
+# cuando se ejecuta.
+[ "${BASH_SOURCE[0]}" = "$0" ] || return 0
+
+bin=$(ultimo_claude) || {
+  echo "claude: no encuentro el binario de la extensión en $HOME/.vscode-server/extensions (¿está instalada Claude Code en VS Code?)" >&2
+  exit 127
+}
+# exec: claude sustituye a este script y recibe tal cual las señales y el código de salida.
+exec "$bin" "$@"

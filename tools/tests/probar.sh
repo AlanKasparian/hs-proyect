@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pruebas de trivy.sh e instalar.sh con HOME y repo temporales y órdenes falsas.
+# Pruebas de trivy.sh, instalar.sh y el lanzador claude con HOME y repo temporales y órdenes falsas.
 # No tocan docker, crontab ni ~/.claude reales.
 set -uo pipefail
 ORIG=$(dirname "$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")")
@@ -77,7 +77,7 @@ export PATH="$F:$PATH" DOCKER_LOG="$T/docker.log" CRONTAB_F="$T/crontab"
 # --- repo falso ---
 R="$T/repo"
 mkdir -p "$R/tools/cron" "$R/seguridad" "$R/claude" "$R/subagentes" "$R/AI-skills/uno" "$R/AI-skills/sin"
-cp "$ORIG/tools/trivy.sh" "$ORIG/tools/instalar.sh" "$R/tools/"
+cp "$ORIG/tools/trivy.sh" "$ORIG/tools/instalar.sh" "$ORIG/tools/claude" "$R/tools/"
 cp "$ORIG/tools/cron/alan.crontab" "$R/tools/cron/"
 cp "$ORIG/claude/settings.json" "$R/claude/"
 echo 'vulnerabilities: []' >"$R/seguridad/trivy-ignore.yaml"
@@ -262,6 +262,7 @@ ok "agente enlazado" test -L "$HOME/.claude/agents/dev.md"
 no "README no es agente" test -e "$HOME/.claude/agents/README.md"
 ok "CLAUDE.md" test "$(readlink "$HOME/.claude/CLAUDE.md")" = "$R/AI-skills/CLAUDE-global.md"
 ok "seguridad" test -L "$HOME/seguridad"
+ok "lanzador claude" test "$(readlink "$HOME/.local/bin/claude")" = "$R/tools/claude"
 S="$HOME/.claude/settings.json"
 ok "conserva model" jq -e '.model=="m"' "$S"
 ok "conserva otro hook y añade el del repo" jq -e '.hooks.PreToolUse|length==1 and (.[0].hooks|length==2)' "$S"
@@ -361,7 +362,39 @@ ok "y no escribe" test "$antes" = "$(foto "$HOME")"
 export HOME="$T/h7"; mkdir -p "$HOME"; echo x >"$HOME/.claude"; echo x >"$HOME/seguridad"
 ok ".claude es un archivo: 1" sale 1 "$IN" claude
 no "no anuncia la fusión" dice "haría: fusionar"
-ok "seguridad es un archivo: 1" sale 1 "$IN" seguridad
+ok "seguridad es un archivo: 1" sale 1 "$IN" enlaces
+ok "el nombre antiguo ya no vale" sale 2 "$IN" seguridad
+
+# Lanzador: ~/.local/bin/claude no pisa nada.
+export HOME="$T/h9"; mkdir -p "$HOME/.local/bin"; echo mio >"$HOME/.local/bin/claude"
+ok "claude propio: 1" sale 1 "$IN" enlaces --aplicar
+ok "no pisa el claude que hubiera" test "$(cat "$HOME/.local/bin/claude")" = mio
+ok "y enlaza lo demás" test -L "$HOME/seguridad"
+
+# tools/claude: el binario más reciente, con sus argumentos y su código de salida.
+export HOME="$T/h10"; ext="$HOME/.vscode-server/extensions"
+ok "sin binario: 127" sale 127 "$R/tools/claude" --version
+ok "y lo explica" dice "no encuentro el binario"
+for v in 2.1.9 2.1.10 2.1.11; do
+  mkdir -p "$ext/anthropic.claude-code-$v-linux-x64/resources/native-binary"
+  printf '#!/bin/sh\necho %s\nprintf "<%%s>" "$@"\nexit 7\n' "$v" >"$ext/anthropic.claude-code-$v-linux-x64/resources/native-binary/claude"
+  chmod +x "$ext/anthropic.claude-code-$v-linux-x64/resources/native-binary/claude"
+done
+# El más nuevo sin permiso de ejecución (actualización a medias) no cuenta.
+chmod -x "$ext/anthropic.claude-code-2.1.11-linux-x64/resources/native-binary/claude"
+"$IN" enlaces --aplicar >/dev/null
+ok "devuelve el código del binario" sale 7 "$HOME/.local/bin/claude" "a b" "" --x
+ok "la versión más reciente" dice "^2\.1\.10$"
+ok "pasa los argumentos intactos" dice "^<a b><><--x>$"
+
+# Con el lanzador en el PATH, instalar.sh sigue encontrando (o echando en falta) el binario real.
+export HOME="$T/h11"; mkdir -p "$HOME"; "$IN" enlaces --aplicar >/dev/null
+PATH="$HOME/.local/bin:$F:/usr/bin:/bin" sale 1 "$IN" claude --aplicar
+ok "lanzador sin binario detrás: lo dice" dice "no encuentro el binario claude"
+ext="$HOME/.vscode-server/extensions/anthropic.claude-code-3.0.0/resources/native-binary"
+mkdir -p "$ext"; printf '#!/bin/sh\necho "$*" >>"%s/mcp.log"\n' "$T" >"$ext/claude"; chmod +x "$ext/claude"
+PATH="$HOME/.local/bin:$F:/usr/bin:/bin" sale 0 "$IN" claude --aplicar
+ok "registra los MCP con el binario de la extensión" grep -q "add-json --scope user s1" "$T/mcp.log"
 
 # F4: marcadores con CRLF.
 export HOME="$T/h8"; mkdir -p "$HOME"

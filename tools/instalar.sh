@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deja el sistema como dice el repo (configuración como código).
 # Sin --aplicar solo enseña qué cambiaría.
-#   instalar.sh claude|cron|seguridad|todo [--aplicar]
+#   instalar.sh claude|cron|enlaces|todo [--aplicar]
 set -uo pipefail
 : "${HOME:?HOME no está definido}"
 
@@ -9,13 +9,15 @@ REPO=$(dirname "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")")
 APLICAR=0
 CAMBIOS=0
 AVISOS=0
+# Aporta ultimo_claude.
+. "$REPO/tools/claude" || exit 1
 
 ayuda() {
   cat >&2 <<'FIN'
-Uso: instalar.sh claude|cron|seguridad|todo [--aplicar]
+Uso: instalar.sh claude|cron|enlaces|todo [--aplicar]
   claude     skills, subagentes, CLAUDE.md, hooks y servidores MCP
   cron       tareas programadas de tools/cron/alan.crontab
-  seguridad  enlace ~/seguridad
+  enlaces    enlaces ~/seguridad y ~/.local/bin/claude
   todo       los tres
 Sin --aplicar no se escribe nada.
 FIN
@@ -142,13 +144,11 @@ PY
 }
 
 buscar_claude() {
-  command -v claude && return 0
-  local f ultimo=''
-  # sort -V: 2.1.10 es más reciente que 2.1.9.
-  while IFS= read -r f; do
-    [ -x "$f" ] && ultimo=$f
-  done < <(printf '%s\n' "$HOME"/.vscode-server/extensions/anthropic.claude-code-*/resources/native-binary/claude | sort -V)
-  [ -n "$ultimo" ] && echo "$ultimo"
+  local f
+  # El claude del PATH puede ser nuestro propio lanzador, que existe aunque no haya binario detrás:
+  # en ese caso se busca el binario de verdad.
+  f=$(command -v claude) && [ "$(readlink -f -- "$f")" != "$REPO/tools/claude" ] && { echo "$f"; return 0; }
+  ultimo_claude
 }
 
 registrar_mcp() {
@@ -275,20 +275,21 @@ instalar_cron() {
   return "$estado"
 }
 
-instalar_seguridad() {
+instalar_enlaces() {
   local fallo=0
   enlazar "$REPO/seguridad" "$HOME/seguridad" || fallo=1
+  enlazar "$REPO/tools/claude" "$HOME/.local/bin/claude" || fallo=1
   return "$fallo"
 }
 
 [ $# -ge 1 ] && [ $# -le 2 ] || ayuda
-case $1 in claude|cron|seguridad|todo) ;; *) ayuda ;; esac
+case $1 in claude|cron|enlaces|todo) ;; *) ayuda ;; esac
 if [ $# -eq 2 ]; then
   [ "$2" = --aplicar ] || ayuda
   APLICAR=1
 fi
 
-if [ "$1" = todo ]; then partes=(claude cron seguridad); else partes=("$1"); fi
+if [ "$1" = todo ]; then partes=(claude cron enlaces); else partes=("$1"); fi
 final=0
 for parte in "${partes[@]}"; do
   echo "== $parte"

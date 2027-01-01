@@ -19,6 +19,11 @@ description: Investiga en la web con información actual y fuentes verificadas. 
 - Lee la página con WebFetch; si sale vacía o necesita JavaScript, con el navegador.
 - Lee la página antes de darla por buena: el extracto del buscador no basta para una compra
   o un cambio que pueda borrar datos.
+- **Fecha de cada fuente: la última actualización de la página**, nunca el día en que la consultas.
+  Búscala en el texto ("Last updated"), en `dateModified` o `datePublished` del HTML o en la URL. Si
+  no aparece, escribe "sin fecha"; no la deduzcas ni pongas la de hoy. `document.lastModified` no
+  vale: devuelve la hora actual cuando la web no da fecha.
+- Un dato de una página de hace más de un año es como mucho [Probable], aunque sea oficial.
 - Comprueba que el modelo coincide carácter por carácter (una letra cambia el producto).
 
 ## Enlaces de Amazon y otras tiendas
@@ -32,7 +37,7 @@ description: Investiga en la web con información actual y fuentes verificadas. 
 - Marca cada dato: [Seguro] fuente oficial leída, [Probable] fuente secundaria o extracto,
   [Suposición] sin comprobar.
 - Di qué no encontraste y en qué se contradicen las fuentes.
-- Enlaza las fuentes usadas.
+- Enlaza las fuentes usadas, cada una con `(actualizada: AAAA-MM-DD)` o `(sin fecha)`.
 
 ## Guardar (si puedes escribir archivos)
 - Lo reutilizable va a la wiki en el mismo turno: corrige la nota que exista o crea una con el
