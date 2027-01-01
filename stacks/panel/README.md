@@ -23,3 +23,7 @@ y al final del fichero:
 ## Despliegue
 Stack de Dockge (`stacks/panel`). La primera vez: `docker network create gamenet`.
 Tras cambiar el código: en Dockge, *Update*, o `cd /opt/stacks/panel && docker compose up -d --build`.
+
+## Aspecto
+Mismo estilo que Homepage (paleta y motivos en `stacks/homepage/README.md`). La letra, IBM Plex Sans Condensed
+(OFL), va incrustada en `static/index.html`: por eso la CSP lleva `font-src data:`. No se descarga nada de internet.

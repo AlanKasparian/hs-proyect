@@ -1,7 +1,16 @@
----
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/settings/
-
-providers:
-  openweathermap: openweathermapapikey
-  weatherapi: weatherapiapikey
+# Aspecto: herramienta de administración, sobria y densa. Motivos, letra y licencias en ../README.md
+title: Servidor
+language: es
+theme: dark
+color: slate
+headerStyle: clean
+# Texto "Activos"/"Inactivo" en vez de milisegundos; custom.css lo cambia por "Bien"/"Caído"
+statusStyle: basic
+disableCollapse: true
+# La versión y el aviso de actualización consultan GitHub y aquí no aportan nada
+hideVersion: true
+disableUpdateCheck: true
+layout:
+  - Servicios:
+  - Infraestructura:
+  - Enlaces:

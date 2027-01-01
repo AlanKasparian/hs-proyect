@@ -1,38 +1,45 @@
----
-# For configuration options and examples, please see:
-# https://gethomepage.dev/configs/services/
+# Mismos servicios, enlaces y comprobaciones que config/services.yaml; solo cambian orden,
+# textos e iconos (locales, para no pedir nada a un CDN).
+
+- Servicios:
+    - Jellyfin:
+        icon: /icons/jellyfin.svg
+        href: http://100.113.74.28:8096
+        description: Ver anime
+        siteMonitor: http://192.168.1.25:8096
+    - Immich:
+        icon: /icons/immich.svg
+        href: http://100.113.74.28:2283
+        description: Fotos y vídeos
+        siteMonitor: http://192.168.1.25:2283
+    - Vaultwarden:
+        icon: /icons/vaultwarden.svg
+        href: https://home-server.tailb5cbf7.ts.net
+        description: Contraseñas
+    - Descargas de anime:
+        icon: /icons/descargas.svg
+        href: http://100.113.74.28:3006
+        description: Traer series de jkanime a Jellyfin
+        siteMonitor: http://100.113.74.28:3006/healthz
+    - Servers Panel:
+        icon: /icons/servidores.svg
+        href: http://100.113.74.28:3005/
+        description: Servidores de Minecraft y Zomboid
+        siteMonitor: http://100.113.74.28:3005/
 
 - Infraestructura:
     - Dockge:
+        icon: /icons/dockge.svg
         href: http://100.113.74.28:5001
-        description: Gestor de stacks
+        description: Arrancar y parar stacks
         siteMonitor: http://100.113.74.28:5001
     - AdGuard Home:
+        icon: /icons/adguard-home.svg
         href: http://100.113.74.28:3003
         description: DNS y bloqueo de anuncios
         siteMonitor: http://100.113.74.28:3003
     - Grafana:
+        icon: /icons/grafana.svg
         href: http://100.113.74.28:3002
-        description: Logs y monitoreo
+        description: Registros y métricas
         siteMonitor: http://100.113.74.28:3002
-
-- Servicios:
-    - Vaultwarden:
-        href: https://home-server.tailb5cbf7.ts.net
-        description: Gestor de contraseñas
-    - Jellyfin:
-        href: http://100.113.74.28:8096
-        description: Anime
-        siteMonitor: http://192.168.1.25:8096
-    - Descargas de anime:
-        href: http://100.113.74.28:3006
-        description: Series de jkanime a Jellyfin
-        siteMonitor: http://100.113.74.28:3006/healthz
-    - Immich:
-        href: http://100.113.74.28:2283
-        description: Fotos
-        siteMonitor: http://192.168.1.25:2283
-    - Servers Panel:
-        href: http://100.113.74.28:3005/
-        description: Servidores de Minecraft y Zomboid
-        siteMonitor: http://100.113.74.28:3005/

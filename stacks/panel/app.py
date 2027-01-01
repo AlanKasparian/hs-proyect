@@ -267,9 +267,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "no-referrer")
+        # font-src data: la letra va incrustada en el HTML; sigue sin poder pedirse nada a internet
         self.send_header("Content-Security-Policy",
                          "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
-                         "connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'")
+                         "connect-src 'self'; img-src 'self' data:; font-src data:; base-uri 'none'; form-action 'none'")
         self.end_headers()
 
     def _json(self, status, payload):

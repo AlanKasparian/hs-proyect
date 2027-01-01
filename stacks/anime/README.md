@@ -83,3 +83,7 @@ Datos en `/opt/appdata/anime` (`anime.db` y `staging/`, las descargas a medias),
 Actualizar yt-dlp (si jkanime cambia y deja de descargar):
 
     docker compose build --pull --no-cache && docker compose up -d
+
+## Aspecto
+Mismo estilo que Homepage (paleta y motivos en `stacks/homepage/README.md`). La letra, IBM Plex Sans Condensed
+(OFL), va incrustada en `static/index.html`: por eso la CSP lleva `font-src data:`. No se descarga nada de internet.
