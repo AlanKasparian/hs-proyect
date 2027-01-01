@@ -1,0 +1,10 @@
+tipo = "sudoku"
+idioma = "es"
+titulo = "Sudokus en letra grande"
+autor = "Autor de prueba"
+semilla = 2027
+
+[cantidad]
+facil = 32
+medio = 32
+dificil = 32

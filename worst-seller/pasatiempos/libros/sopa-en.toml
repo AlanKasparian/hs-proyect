@@ -1,0 +1,12 @@
+# PRUEBA: libro pequeño de ejemplo, no publicar.
+tipo = "sopa"
+idioma = "en"
+titulo = "Word searches (TEST, do not publish)"
+autor = "Autor de prueba"
+semilla = 2027
+temas = "../temas/prueba-en.toml"
+
+[cantidad]
+facil = 6
+medio = 6
+dificil = 6

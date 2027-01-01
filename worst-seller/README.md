@@ -3,6 +3,11 @@
 Libros infantiles (hasta 12 años: colorear y actividades) hechos con IA, revisados por Alan y
 publicados en Amazon KDP, que imprime y envía. Acordado el 2026-12-30.
 
+## Nichos (Alan, 1-ene-2027)
+Además de colorear y actividades infantiles: **cuentos ilustrados** y **pasatiempos para adultos**
+(crucigramas, sopas de letras y sudokus).
+Criterio: la opción legalmente más segura, aunque sea más lenta o cueste más.
+
 ## Reglas
 - Idiomas: inglés y español. Después se evalúan al menos 3 más, para los libros que vendan.
 - Primera tanda: 10 libros de nichos distintos.
@@ -35,7 +40,31 @@ publicados en Amazon KDP, que imprime y envía. Acordado el 2026-12-30.
 - Coste por clic rentable: 0,16-0,32 $ (con conversión del 5-10 %, supuesta).
 - 7 palabras clave, 3 categorías y franja de edad (0-2, 3-5, 6-8, 9-12).
 
+## Plazos y seguimiento (1-ene)
+- Revisión de Amazon de 3-4 semanas y cobro unos 60 días tras fin de mes: los anuncios se pagan
+  meses antes de cobrar.
+- Propuesta, sin aprobar: registro por libro (fecha, nicho, idioma, coste, horas) y por mes (ventas,
+  regalías, anuncios, cobrado), con un script que resuma. Alan descarga el informe de KDP.
+
+## Coste por tipo (amazon.es, 9,99 €, regalía del 60 %, antes de impuestos)
+- Pasatiempos en blanco y negro, 8,5x11, 110-120 páginas: 3,32-3,48 €.
+- Cuento en color premium, tamaño normal, 24-40 páginas: unos 3,14 €.
+- Cuento en color estándar, tamaño grande, 72 páginas: unos 2,72 €.
+- **Decidido (Alan, 1-ene):** el primer libro es de sudokus y sopas de letras, generados por software y
+  sin IA. Un programa comprueba las soluciones y no necesitan depósito legal. Cuentos y crucigramas, después.
+
+## Reglas legales ([detalle](../wiki/libros-legal.md))
+- **Claude Pro no vale para producir lo que se vende** (sus condiciones en la UE lo prohíben): clave de
+  API con límite de gasto, o sin IA. Imágenes, solo con [herramientas revisadas](../wiki/ia-uso-comercial.md).
+- Pasatiempos: sin depósito legal. Cuentos: pedir el número antes de distribuir.
+- Nada para menores de 4 años.
+- Sin estilos de artistas vivos, personajes ni marcas. Definiciones de crucigrama propias.
+- Solo tipografías con licencia que permita venderlas impresas.
+
 ## Por verificar
+- [ ] **Antes de publicar:** preguntar a KDP por escrito quién es el fabricante según el GPSR y si se
+      mostrará la dirección del autor.
+- [ ] Demanda: Alan mira los más vendidos de Amazon (la lectura automática está bloqueada).
 - [x] Límite de publicación: 2 títulos nuevos por formato y semana (página oficial, 30-dic). Los 10
       libros en un solo formato son al menos 5 semanas.
 - [ ] Coste por clic y conversión reales (las cifras vienen de blogs).

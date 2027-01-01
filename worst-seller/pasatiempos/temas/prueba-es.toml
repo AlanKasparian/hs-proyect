@@ -1,0 +1,25 @@
+# PRUEBA: temas de relleno para probar el programa. NO PUBLICAR.
+
+[[tema]]
+titulo = "PRUEBA: Animales de la granja"
+palabras = ["vaca", "caballo", "gallina", "oveja", "cabra", "conejo", "burro", "pavo", "cerdo", "ganso", "potro", "ternero"]
+
+[[tema]]
+titulo = "PRUEBA: Frutas de temporada"
+palabras = ["manzana", "naranja", "plátano", "cereza", "sandía", "melón", "fresa", "ciruela", "higo chumbo", "piña", "limón", "granada"]
+
+[[tema]]
+titulo = "PRUEBA: En la cocina"
+palabras = ["sartén", "cuchara", "tenedor", "cuchillo", "olla", "batidora", "horno", "nevera", "colador", "espumadera", "mortero", "vaso"]
+
+[[tema]]
+titulo = "PRUEBA: El cuerpo humano"
+palabras = ["corazón", "pulmón", "hígado", "riñón", "cerebro", "estómago", "rodilla", "tobillo", "muñeca", "codo", "hombro", "pestaña"]
+
+[[tema]]
+titulo = "PRUEBA: Instrumentos musicales"
+palabras = ["guitarra", "violín", "trompeta", "tambor", "flauta", "piano", "arpa", "acordeón", "clarinete", "pandereta", "maracas"]
+
+[[tema]]
+titulo = "PRUEBA: Paisajes de España"
+palabras = ["montaña", "sierra", "valle", "playa", "bosque", "pradera", "acantilado", "desfiladero", "marisma", "dehesa", "cañón", "laguna"]

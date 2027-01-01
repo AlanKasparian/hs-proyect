@@ -11,3 +11,7 @@ stacks/homepage/config/logs/
 servers/*/data/
 servers/*/ts-state/
 anime/data/
+
+# Worst Seller: entorno de Python y libros generados.
+worst-seller/pasatiempos/.venv/
+worst-seller/pasatiempos/salida/

@@ -1,0 +1,12 @@
+# PRUEBA: libro pequeño de ejemplo, no publicar.
+tipo = "sopa"
+idioma = "es"
+titulo = "Sopas de letras (PRUEBA, no publicar)"
+autor = "Autor de prueba"
+semilla = 2027
+temas = "../temas/prueba-es.toml"
+
+[cantidad]
+facil = 6
+medio = 6
+dificil = 6

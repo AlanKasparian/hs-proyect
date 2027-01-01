@@ -1,0 +1,25 @@
+# PRUEBA: temas de relleno para probar el programa. NO PUBLICAR.
+
+[[tema]]
+titulo = "PRUEBA: Farm animals"
+palabras = ["horse", "goose", "chicken", "sheep", "rabbit", "donkey", "turkey", "piglet", "goat", "calf", "rooster", "duckling"]
+
+[[tema]]
+titulo = "PRUEBA: Fruit bowl"
+palabras = ["apple", "orange", "banana", "cherry", "water melon", "peach", "strawberry", "plum", "grape", "lemon", "papaya", "mango"]
+
+[[tema]]
+titulo = "PRUEBA: In the kitchen"
+palabras = ["spoon", "fork", "knife", "kettle", "blender", "oven", "fridge", "strainer", "ladle", "mortar", "teapot", "skillet"]
+
+[[tema]]
+titulo = "PRUEBA: The human body"
+palabras = ["heart", "lung", "liver", "kidney", "brain", "stomach", "knee", "ankle", "wrist", "elbow", "shoulder", "eyelash"]
+
+[[tema]]
+titulo = "PRUEBA: Musical instruments"
+palabras = ["guitar", "violin", "trumpet", "drum", "flute", "piano", "harp", "accordion", "clarinet", "tambourine", "maracas"]
+
+[[tema]]
+titulo = "PRUEBA: Outdoors"
+palabras = ["mountain", "river", "valley", "beach", "forest", "meadow", "cliff", "canyon", "marsh", "lagoon", "glacier", "waterfall"]
