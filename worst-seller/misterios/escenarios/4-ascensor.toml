@@ -1,0 +1,67 @@
+titulo = "Para en todos los pisos"
+nivel = "medio"
+intro = "Alguien ha pulsado todos los botones del ascensor y se ha bajado tan a gusto. La del séptimo ha tardado nueve minutos en subir con el congelado en la mano. Se convoca reunión de vecinos, que es peor que la cárcel."
+desenlace = "{culpable} sostiene que fue «sin querer, con el codo, siete veces». La reunión lo aprueba en acta y pasa a discutir el felpudo."
+
+verbo_lugar = ["estaba {x}", "andaba {x}", "se había quedado {x}"]
+verbo_objeto = ["llevaba {x}", "iba con {x}", "cargaba con {x}"]
+
+[[sospechosos]]
+nombre = "Amparo"
+genero = "f"
+retrato = "Preside la comunidad porque faltó a la reunión."
+
+[[sospechosos]]
+nombre = "Ginés"
+genero = "m"
+retrato = "Tiene una bici estática. Cuelga camisas en ella."
+
+[[sospechosos]]
+nombre = "Loli"
+genero = "f"
+retrato = "Vive en el bajo y opina mucho del ascensor."
+
+[[sospechosos]]
+nombre = "Óscar"
+genero = "m"
+retrato = "Es nuevo. Todavía saluda a todo el mundo."
+
+[[lugares]]
+x = "en el portal"
+corto = "Portal"
+prueba = "El cartel de «no funciona» del portal apareció justo después: quien pulsó los botones estaba en el portal."
+
+[[lugares]]
+x = "en el rellano del tercero"
+corto = "Tercero"
+prueba = "El viaje empezó en el tercero, que lo dice la lucecita: quien pulsó los botones estaba en el rellano del tercero."
+
+[[lugares]]
+x = "en la azotea"
+corto = "Azotea"
+prueba = "Dentro del ascensor había una pinza de tender: quien pulsó los botones estaba en la azotea."
+
+[[lugares]]
+x = "en el cuarto de contadores"
+corto = "Contadores"
+prueba = "El botón del sótano tiene polvo de contador: quien pulsó los botones estaba en el cuarto de contadores."
+
+[[objetos]]
+x = "la bolsa de basura"
+corto = "Basura"
+prueba = "El ascensor huele a raspas desde entonces: quien pulsó los botones llevaba la bolsa de basura."
+
+[[objetos]]
+x = "el carro de la compra"
+corto = "Carro"
+prueba = "Hay un puerro abandonado junto a la botonera: quien pulsó los botones llevaba el carro de la compra."
+
+[[objetos]]
+x = "la correa del perro"
+corto = "Correa"
+prueba = "Alguien olisqueó los botones de abajo y dejó la marca del hocico: quien pulsó los botones llevaba la correa del perro."
+
+[[objetos]]
+x = "la caja de la pizza"
+corto = "Pizza"
+prueba = "El botón del ático brilla de aceite y orégano: quien pulsó los botones llevaba la caja de la pizza."

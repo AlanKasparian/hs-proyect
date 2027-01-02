@@ -1,0 +1,84 @@
+titulo = "Crucigrama a bolígrafo"
+nivel = "dificil"
+intro = "En el bar de Fede el crucigrama se hace a lápiz y entre todos. Hoy ha aparecido terminado, a bolígrafo y con una falta en el siete vertical. Cada sospechoso pasó a una hora distinta, de nueve a doce."
+desenlace = "{culpable} defiende que «caballo» con uve también se entiende. Fede ha guardado el periódico bajo llave, al lado del jamón."
+
+verbo_lugar = ["estaba {x}", "se puso {x}", "echó el rato {x}"]
+verbo_objeto = ["llevaba {x}", "iba con {x}", "cargaba con {x}"]
+verbo_hora = ["pasó por el bar {x}", "entró {x}", "se dejó caer {x}"]
+
+[[sospechosos]]
+nombre = "Paquita"
+genero = "f"
+retrato = "Pide un descafeinado y se queda hasta el cierre."
+
+[[sospechosos]]
+nombre = "Manolo"
+genero = "m"
+retrato = "Sabe arreglar el país y lo explica gratis."
+
+[[sospechosos]]
+nombre = "Charo"
+genero = "f"
+retrato = "La del estanco. Suma en voz alta."
+
+[[sospechosos]]
+nombre = "Evaristo"
+genero = "m"
+retrato = "Lee las esquelas primero, por si acaso."
+
+[[lugares]]
+x = "en la barra"
+corto = "Barra"
+prueba = "El periódico tiene un cerco de café con leche de barra: quien lo rellenó estaba en la barra."
+
+[[lugares]]
+x = "en la terraza"
+corto = "Terraza"
+prueba = "Entre las páginas hay una hoja del árbol de la puerta: quien lo rellenó estaba en la terraza."
+
+[[lugares]]
+x = "en la mesa del fondo"
+corto = "Fondo"
+prueba = "En el margen pone «aquí no se ve nada», y solo hay un rincón sin luz: quien lo rellenó estaba en la mesa del fondo."
+
+[[lugares]]
+x = "junto a la tragaperras"
+corto = "Máquina"
+prueba = "La tinta hace un garabato justo donde la máquina canta premio: quien lo rellenó estaba junto a la tragaperras."
+
+[[objetos]]
+x = "el paraguas"
+corto = "Paraguas"
+prueba = "La página quedó salpicada de gotas, y hoy no llueve dentro: quien lo rellenó llevaba el paraguas."
+
+[[objetos]]
+x = "la barra de pan"
+corto = "Pan"
+prueba = "Hay migas crujientes en la doblez: quien lo rellenó llevaba la barra de pan."
+
+[[objetos]]
+x = "el casco de la moto"
+corto = "Casco"
+prueba = "Alguien usó un casco de mesa y dejó la hoja abombada: quien lo rellenó llevaba el casco de la moto."
+
+[[objetos]]
+x = "las gafas de cerca"
+corto = "Gafas"
+prueba = "La letra es diminuta y muy recta, de persona bien graduada: quien lo rellenó llevaba las gafas de cerca."
+
+[[horas]]
+x = "a las nueve"
+corto = "9 h"
+
+[[horas]]
+x = "a las diez"
+corto = "10 h"
+
+[[horas]]
+x = "a las once"
+corto = "11 h"
+
+[[horas]]
+x = "a las doce"
+corto = "12 h"

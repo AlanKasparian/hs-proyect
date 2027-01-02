@@ -1,0 +1,52 @@
+titulo = "Manos fuera del dial"
+nivel = "facil"
+intro = "En el taller de costura se cose con copla desde 1987. Esta tarde, de repente, ha sonado una tertulia de fútbol a todo volumen. Se han clavado tres alfileres del susto."
+desenlace = "{culpable} alega que solo quería oír el tiempo. Le han caído quince días enhebrando agujas para todo el taller."
+
+verbo_lugar = ["estaba {x}", "andaba {x}", "se había instalado {x}"]
+verbo_objeto = ["llevaba {x}", "iba con {x}", "andaba con {x} a cuestas"]
+
+[[sospechosos]]
+nombre = "Maruja"
+genero = "f"
+retrato = "Cuarenta años cogiendo bajos y ni dos iguales."
+
+[[sospechosos]]
+nombre = "Toñi"
+genero = "f"
+retrato = "Canta los anuncios haciendo la segunda voz."
+
+[[sospechosos]]
+nombre = "Basilio"
+genero = "m"
+retrato = "Vino en marzo a por un botón y aquí sigue."
+
+[[lugares]]
+x = "junto a la ventana"
+corto = "Ventana"
+prueba = "La antena de la radio apunta ahora hacia la calle: quien cambió la emisora estaba junto a la ventana."
+
+[[lugares]]
+x = "en el probador"
+corto = "Probador"
+prueba = "Alguien gritó «¡gol!» detrás de una cortina: quien cambió la emisora estaba en el probador."
+
+[[lugares]]
+x = "en la mesa de corte"
+corto = "Mesa"
+prueba = "La rueda de la radio tiene tiza de marcar, y la tiza no sale de la mesa: quien cambió la emisora estaba en la mesa de corte."
+
+[[objetos]]
+x = "la cinta métrica"
+corto = "Cinta"
+prueba = "La radio ha aparecido medida de arriba abajo: quien cambió la emisora llevaba la cinta métrica."
+
+[[objetos]]
+x = "el acerico"
+corto = "Acerico"
+prueba = "Hay un alfiler clavado justo en el botón de las emisoras: quien cambió la emisora llevaba el acerico."
+
+[[objetos]]
+x = "las tijeras grandes"
+corto = "Tijeras"
+prueba = "Al cable le falta un flequillo de plástico: quien cambió la emisora llevaba las tijeras grandes."

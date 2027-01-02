@@ -1,0 +1,67 @@
+titulo = "La sombrilla de las seis"
+nivel = "medio"
+intro = "Primera línea de playa, centro exacto, seis de la mañana: alguien ha clavado una sombrilla y se ha esfumado. Son las doce y debajo no hay nadie. Alrededor, treinta personas con la toalla en la mano y ganas de hablar."
+desenlace = "{culpable} asegura que solo estaba «guardando el sitio». La sombrilla ha sido indultada; su hora de levantarse, no."
+
+verbo_lugar = ["estaba {x}", "andaba {x}", "hacía guardia {x}"]
+verbo_objeto = ["llevaba {x}", "iba con {x}", "cargaba con {x}"]
+
+[[sospechosos]]
+nombre = "Encarni"
+genero = "f"
+retrato = "Baja a la playa con la rebeca puesta."
+
+[[sospechosos]]
+nombre = "Julián"
+genero = "m"
+retrato = "Cartero jubilado. Clava palos como quien sella."
+
+[[sospechosos]]
+nombre = "Vanesa"
+genero = "f"
+retrato = "Vino a descansar y ya ha montado dos torneos."
+
+[[sospechosos]]
+nombre = "Fermín"
+genero = "m"
+retrato = "Duerme con el bañador puesto, por adelantar."
+
+[[lugares]]
+x = "en el chiringuito"
+corto = "Chiringuito"
+prueba = "Atado al palo hay un sobre de azúcar del chiringuito: quien plantó la sombrilla estaba en el chiringuito."
+
+[[lugares]]
+x = "junto a las duchas"
+corto = "Duchas"
+prueba = "Las huellas llegan mojadas desde las duchas: quien plantó la sombrilla estaba junto a las duchas."
+
+[[lugares]]
+x = "en el paseo"
+corto = "Paseo"
+prueba = "El barrendero oyó unas chanclas bajar del paseo con mucha prisa: quien plantó la sombrilla estaba en el paseo."
+
+[[lugares]]
+x = "en la torre del socorrista"
+corto = "Torre"
+prueba = "Desde arriba se eligió el centro con precisión militar: quien plantó la sombrilla estaba en la torre del socorrista."
+
+[[objetos]]
+x = "la nevera portátil"
+corto = "Nevera"
+prueba = "En la arena queda el cuadrado perfecto de una nevera: quien plantó la sombrilla llevaba la nevera portátil."
+
+[[objetos]]
+x = "las palas"
+corto = "Palas"
+prueba = "El palo está hundido a golpe de pala de playa: quien plantó la sombrilla llevaba las palas."
+
+[[objetos]]
+x = "el flotador de flamenco"
+corto = "Flamenco"
+prueba = "En una varilla ha quedado enganchada una etiqueta rosa: quien plantó la sombrilla llevaba el flotador de flamenco."
+
+[[objetos]]
+x = "la silla plegable"
+corto = "Silla"
+prueba = "Hay cuatro marcas de patas a la sombra: quien plantó la sombrilla llevaba la silla plegable."

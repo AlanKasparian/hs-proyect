@@ -1,0 +1,54 @@
+titulo = "La última croqueta"
+nivel = "facil"
+intro = "En la fuente quedaba una croqueta. La de la vergüenza: nadie la cogía y todos la miraban. Ha sonado el timbre, cada uno ha tirado para un lado y ahora solo queda el aceite."
+desenlace = "{culpable} confiesa entre migas que la croqueta «estaba muy sola y daba pena». El domingo que viene se cuentan antes de sentarse."
+
+# «verbo_*» son las maneras de decir lo mismo dentro de una pista. Todas deben admitir un «no» delante.
+verbo_lugar = ["estaba {x}", "andaba {x}", "se había plantado {x}"]
+verbo_objeto = ["llevaba {x}", "iba con {x}", "cargaba con {x}"]
+
+[[sospechosos]]
+nombre = "Rafa"
+genero = "m"
+retrato = "El cuñado. Las habría hecho mejor en freidora de aire."
+
+[[sospechosos]]
+nombre = "Puri"
+genero = "f"
+retrato = "Empezó el régimen el lunes. Otro lunes."
+
+[[sospechosos]]
+nombre = "Lolo"
+genero = "m"
+retrato = "El abuelo. Oye fatal, salvo cuando suena la sartén."
+
+# «x» es el texto que va detrás del verbo; «corto», el rótulo de la tabla; «prueba», la frase que delata.
+[[lugares]]
+x = "en la cocina"
+corto = "Cocina"
+prueba = "En la fuente hay un dedo marcado en harina, y harina solo hay en un sitio: quien se la comió estaba en la cocina."
+
+[[lugares]]
+x = "en el sofá"
+corto = "Sofá"
+prueba = "Ha aparecido una miga todavía tibia entre dos cojines: quien se la comió estaba en el sofá."
+
+[[lugares]]
+x = "en el balcón"
+corto = "Balcón"
+prueba = "El gato del vecino mira al balcón con rencor: quien se la comió estaba en el balcón."
+
+[[objetos]]
+x = "el abanico"
+corto = "Abanico"
+prueba = "Alguien abanicó la croqueta para no quemarse: quien se la comió llevaba el abanico."
+
+[[objetos]]
+x = "la servilleta"
+corto = "Servilleta"
+prueba = "Se oyó un «mmm» ahogado en tela: quien se la comió llevaba la servilleta."
+
+[[objetos]]
+x = "el mando de la tele"
+corto = "Mando"
+prueba = "La tele subió de golpe para tapar el crujido: quien se la comió llevaba el mando de la tele."
