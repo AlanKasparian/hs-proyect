@@ -15,7 +15,13 @@ entre 25 y 40 ventas. No hay datos fiables de cuánto se vende de verdad.
   reinicia el domingo a las 00:00 UTC. [Seguro] [1]
 - Hay que declarar texto, imágenes o traducciones **generados** con IA, aunque luego se editen.
   Lo **asistido** por IA no se declara. [Seguro] [2]
-- Colorear y actividades no pueden formar serie. [Seguro] [5]
+- Colorear y actividades no pueden formar serie. [Seguro] [5] La colección se hace con título y diseño
+  comunes, no con la función de series. Duda: hay libros de pasatiempos en serie
+  en Amazon ("Pasatiempos para llevar", 3 libros), así que quizá KDP los admita. Preguntarlo.
+- Lo generado con IA incluye **la portada**. Usar IA solo para sacar ideas y crear uno mismo el texto o la
+  imagen cuenta como asistido y no se declara. [Seguro] [2]
+- Lo declarado va solo a Amazon: no sale ningún aviso en la ficha ni en la portada. [Probable: lo dicen varios
+  blogs de 2026; la ayuda de KDP no lo aclara]
 - Reseñas: se pueden regalar ejemplares, sin exigir ni compensar la reseña. [Seguro] [6]
 - No conocemos una API oficial para publicar: la subida es manual. [Suposición]
 
@@ -29,6 +35,13 @@ entre 25 y 40 ventas. No hay datos fiables de cuánto se vende de verdad.
 | amazon.com | 3,69 $ | 3,15 $ |
 | amazon.es | 3,94 € | 3,51 € |
 
+- Coste en amazon.es, tinta negra, tamaño normal: 2,05 € fijos hasta 110 páginas; desde ahí, 0,75 € +
+  0,012 € por página. Grande: 2,48 €, o 0,75 € + 0,016 €. [Seguro] [4]
+- Grande es más de 6,12" de ancho o más de 9" de alto. [Seguro] [4]
+- **5,5 x 8,5"** vale en tapa blanda como tamaño personalizado (ancho 4-8,5", alto 6-11,69") [Seguro] [14]
+  y por sus medidas paga como normal [Probable: la página no lo cita por su nombre].
+- Márgenes interiores: 0,375" hasta 150 páginas y 0,5" de 151 a 300. Texto en el lomo, solo con más de
+  79 páginas. Si el total es impar, KDP añade una. [Probable, leído por un subagente] (G201857950)
 - En color deja menos: unos 2,10 $ (grande, 72 páginas, amazon.com). [Seguro] [4]
 
 ## Cobros
@@ -63,6 +76,12 @@ entre 25 y 40 ventas. No hay datos fiables de cuánto se vende de verdad.
 - Los temas genéricos (dinosaurios, unicornios) están saturados. [Probable, blogs]
 - Publicidad: [[amazon-ads-libros]].
 
+## Retirar o cambiar un libro
+- Un libro publicado no se puede borrar, solo retirar; la ficha puede seguir visible. Deja de venderse en
+  72 h y se puede volver a publicar, pasando otra vez la revisión. [Seguro] [15]
+- **Cambiar título, autor o más del 10 % de las páginas exige una edición nueva.** [Seguro] [15]
+- No encontramos plazo mínimo publicado ni coste por tenerlo sin ventas.
+
 ## Otras vías en Amazon
 - Vender algo y que otra tienda lo envíe al cliente: prohibido por la política de dropshipping.
   [Probable; la página G201808410 pide iniciar sesión y no se pudo leer]
@@ -87,6 +106,8 @@ Demanda de amazon.es, libros en español y cierres de cuentas en 2026.
 - [11] https://home.treasury.gov/system/files/131/Treaty-Spain-Protocol-TE-6-19-2014.pdf (actualizada: 2014-06-19)
 - [12] https://kdp.amazon.com/en_US/help/topic/GVTTXHKHVPAPBEDQ (sin fecha)
 - [13] https://kdp.amazon.com/en_US/help/topic/GGE5T76TWKA85DJM (sin fecha)
+- [14] https://kdp.amazon.com/en_US/help/topic/G201834180 (sin fecha)
+- [15] https://kdp.amazon.com/en_US/help/topic/G4QJH4ENN4FZRFMP (sin fecha)
 
 La ayuda de KDP no publica cuándo cambia cada página.
 

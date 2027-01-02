@@ -11,7 +11,8 @@ Qué se puede usar para hacer algo que se vende ([[libros-legal]], [[amazon-kdp]
 
 ## Claude
 - **Plan Pro, residente en la UE:** "you will not use our Services for any commercial or business
-  purposes". Los resultados son tuyos solo si cumples las condiciones. [Seguro] [1]
+  purposes". Los resultados son tuyos solo si cumples las condiciones. [Seguro] [1] Releído el 2-ene-2027: sigue igual.
+  No encontramos página oficial que diga si se puede vender lo hecho con Pro, ni si pasar después a la API regulariza lo anterior.
 - **Clave de API:** condiciones comerciales; los resultados son del cliente. [Seguro] [2] Se paga por uso.
 - Programar con Claude Code en el plan Pro algo que va a dar dinero también podría contar como uso
   comercial. [Suposición; preguntar a Anthropic]

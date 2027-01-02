@@ -26,6 +26,8 @@ Para un particular de España que vende con [[amazon-kdp]]. No sustituye a un ab
 - **Duda abierta:** si con KDP lo es Amazon o el autor. No hay página oficial de KDP que lo aclare; en
   su foro creen que Amazon se encarga. [Probable] Un seudónimo podría no bastar para ocultar la
   dirección. Preguntar a KDP por escrito antes de publicar.
+- Buscado otra vez el 2-ene-2027: ni el índice de ayuda de KDP ni la página de datos de la cuenta hablan del GPSR. La cuenta pide
+  nombre legal, dirección, banco y datos fiscales. [Probable, leído por un subagente] No consta qué se hace público.
 
 ## Ley de IA (Reglamento 2024/1689, art. 50)
 - Marcar las imágenes de forma técnica es cosa del proveedor de la IA (50.2). [Seguro] [5]

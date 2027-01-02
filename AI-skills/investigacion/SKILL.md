@@ -27,7 +27,8 @@ description: Investiga en la web con información actual y fuentes verificadas. 
 - Comprueba que el modelo coincide carácter por carácter (una letra cambia el producto).
 
 ## Enlaces de Amazon y otras tiendas
-- Un intento de lectura. Si falla (503, captcha), no insistas ni busques cómo saltarlo.
+- Si la lectura simple da 503, abre la página una vez con el MCP `navegador` (con Amazon funcionó el 2-ene-2027).
+- Si ahí sale un captcha o un bloqueo, no insistas ni busques cómo saltarlo. Pocas páginas por consulta.
 - Busca el número de modelo en el fabricante.
 - Si no sale, pide a Alan el título y la tabla de características pegados, una captura o la
   página guardada en PDF.

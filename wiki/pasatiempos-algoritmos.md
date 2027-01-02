@@ -32,6 +32,12 @@ revisar: 2027-06-30
 - El relleno de las sopas debe imitar la frecuencia de letras del idioma, o K, W y Ñ delatan qué sobra. [Seguro]
 - Una clave TOML con 100.000 puntos gastó 11 GB en `tomllib`: limitar el tamaño antes de leer. [Seguro]
 
+## Cuánto traen los libros publicados (muestra pequeña, 1-ene-2027)
+- Sudokus, 5 fichas leídas por un subagente: cuatro traen unos 200 y una, 160. Con páginas indicadas:
+  168 (15x23 cm), 224 (11x18 cm) y 239 (bolsillo). El único de 5,5x8,5" trae 200 y cuesta 8,60 $. [Probable] [7][8][9]
+- Sopas: solo 2 fichas, 119 páginas (21x26 cm) y 264 (mezcladas con crucigramas). No basta para un rango.
+- Amazon no se deja leer: falta que Alan mire los más vendidos.
+
 ## Sin datos
 Tamaños habituales en libros de letra grande y patentes. No se encontró una norma de
 KDP sobre repetir pasatiempos entre libros.
@@ -43,5 +49,8 @@ KDP sobre repetir pasatiempos entre libros.
 - [4] https://kdp.amazon.com/en_US/help/topic/G201857950 (sin fecha)
 - [5] https://kdp.amazon.com/en_US/help/topic/G201834260 (sin fecha)
 - [6] https://pypi.org/project/reportlab/ (actualizada: 2026-12-22)
+- [7] https://www.barnesandnoble.com/w/sudoku-200-easy-puzzles-with-solutions-carl-sage/1124107553 (sin fecha)
+- [8] https://www.planetadelibros.com/libro-sudokus-el-pais-juegos/419293 (sin fecha)
+- [9] https://www.casadellibro.com/libro-pocket-penguin-sudoku/9780141034928/1181702 (sin fecha)
 
 Lo usa: [Worst Seller](../worst-seller/diseno-pasatiempos.md).

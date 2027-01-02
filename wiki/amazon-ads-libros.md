@@ -15,6 +15,8 @@ Subasta por clic: se paga cuando alguien pulsa el anuncio. Con poco presupuesto,
 - Disponible para autores de [[amazon-kdp]] en EE. UU. y España, entre otros; cada mercado factura
   aparte. Al añadir la tarjeta retienen 50 $ temporalmente. [Seguro] [1]
 - Mínimo: 1 $ al día. [Seguro] [2]
+- Las ventas se atribuyen hasta 14 días después del clic. [Seguro] [1] No encontramos permanencia ni coste
+  por pausar; puede haber cargos 24 h después. [Probable, leído por un subagente]
 - Un libro en español anunciado en amazon.com necesita "(Spanish Edition)" en el título. [Seguro] [1]
 - Pagar no garantiza subir en los resultados normales. [Seguro] [3]
 - Se segmenta a padres y adultos, nunca a niños. [Probable, política de 2017]
@@ -26,8 +28,9 @@ Subasta por clic: se paga cuando alguien pulsa el anuncio. Con poco presupuesto,
 
 ## Estrategia con 30 € al mes (criterio propio)
 1. Campaña automática, 1 $ al día, puja ~0,20 $, "solo bajar".
-2. A las 2 semanas, pasar los términos que venden a una campaña manual y negativizar el resto.
+2. A las 4 semanas (las ventas se cuentan hasta 14 días después del clic), pasar los términos que venden a una campaña manual y negativizar el resto.
 3. Pausar un término tras unos 30 clics sin venta.
+4. A los 2-3 meses, apagar el anuncio si gasta más de lo que deja; el libro sigue publicado.
 
 ## Automatizar
 La API admite anunciantes directos con solicitud previa. [Probable: la guía es de 2021] [4] Sin confirmar que acepte

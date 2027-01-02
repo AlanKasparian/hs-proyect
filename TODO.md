@@ -30,12 +30,50 @@ Especificación: `hs-proyect/worst-seller/README.md`. Sustituye a Escaparate.
 - [x] Primer libro: sudokus y sopas de letras generados por software, sin IA (Alan, 1-ene)
 - [x] Algoritmos investigados; propuesta: programa propio (1-ene)
 - [x] Generador de sudokus y sopas en `worst-seller/pasatiempos/`: terminado en 6 rondas, 43 pruebas (1-ene; la última la probó Claude, sin probador nuevo)
-- [ ] Alan: elegir título, autor, cantidad y niveles del primer libro de sudokus; después, portada y prueba impresa
-- [ ] Antes de la primera sopa: Alan revisa `prohibidas/propias-es.txt`, y unas 90 listas de 12 palabras por idioma (sin IA con el plan Pro)
-- [ ] Demanda: Alan mira los más vendidos de Amazon
+- [x] Formato elegido por Alan: 5,5 x 8,5 pulgadas (1-ene)
+- [x] Generador: formato pequeño programado y dos muestras en `salida/muestra-*` (1-ene)
+- [x] Generador: 2 sudokus por página; muestra de 200 en 136 páginas en `salida/muestra-sudoku-200-es` (2-ene)
+- [x] Probador del formato pequeño y de 2 por página: sin fallos (2-ene)
+- [x] Portadas por código: tres diseños (`recorte`, `ventanilla`, `faltauno`) en `worst-seller/pasatiempos/portada.py` (2-ene)
+- [x] Alan elige `recorte` para sudokus; las otras ideas, para otros juegos de la colección "<JUEGO> para llevar" (2-ene)
+- [x] Retoques de portada, letra Fira Sans (cero sin tachar) y campo `edicion`; "para un rato" cabe bien (2-ene)
+- [x] Probador de portadas, ronda 1: 7 fallos; muestras correctas, pero los títulos con tilde chocaban con la línea de arriba (2-ene)
+- [x] Ronda 2 de portadas: 7 fallos corregidos, autor cambiado y palabras prohibidas ampliadas (2-ene)
+- [x] Probador de portadas, ronda 2: muestras sin fallos; 5 fallos en casos poco comunes (2-ene)
+- [x] Ronda 3 de portadas: 6 arreglos, 25 pruebas; tapas de muestra idénticas (2-ene)
+- [x] Probador, ronda 3: libro de sudokus sin fallos, leído con código independiente; listo para el visor de KDP (2-ene)
+- [ ] Portadas, detalles sin prisa: rayas de 0,6 puntos en la contraportada (subir a 0,75 si KDP lo pide), filtro de niveles que rechaza frases como
+  "Fácil de llevar" y deja pasar "Tres niveles" falsos, `por_pagina` de `libro.json` sin comparar con el TOML
+- [ ] Probador del libro de sopas de letras
+- [x] "Para llevar" está ocupado: serie "Pasatiempos para llevar" en Amazon (3 libros, 2024) y otro libro igual (2-ene)
+- [x] Colección "<JUEGO> para un rato" (Alan, 2-ene)
+- [x] TMview, capturas de Alan (2-ene): "WS Studio" registrada solo en China (clases 14, 18, 35 y 41) y Brasil (44) en lo que se ve; "para un rato", sin marca igual en las 7 primeras filas de 509
+- [x] TMview filtrado, exportado por Alan (2-ene): 15 parecidas a "WS Studio" y ninguna igual; en España, clase 41: "WS WordStudio" (N0481708), "WS WessualStudios" (M4203839) y "WS White Visual Studio" (N0462523)
+- [x] Autor: "Worst Seller Studio" (Alan, 2-ene); "worst seller" da 0 filas en TMview y no aparece ningún autor o editorial así en el buscador web
+- [x] Amazon.es: ningún libro "para un rato" ni de "Worst Seller Studio" (2-ene). Sin confirmar: 0 resultados en TMview con filtros
+- [x] Sin ediciones ni volúmenes de momento; se variará con los diseños de tapa (Alan, 2-ene)
+- [x] La portada se declara a KDP como hecha con IA (Alan, 2-ene)
+- [x] Plan Pro: Alan acepta el riesgo de usarlo para los libros (lo peor previsto: que cierren la cuenta). No se pregunta a Anthropic ni se vuelve a plantear (2-ene)
+- [ ] Guía de uso del generador, y quizá una página propia enlazada en Homepage, cuando esté todo montado (Alan, 1-ene)
+- [x] Primer libro: "Sudokus para un rato", 200 sudokus (70 fáciles, 70 medios, 60 difíciles), dos por página (Alan, 2-ene)
+- [x] Sopas de letras: 90, 30 por nivel (propuesta de Claude; Alan pidió más de 18, 2-ene)
+- [x] Lista propia de prohibidas ampliada de 32 a 192 entradas; sopas de muestra regeneradas (2-ene)
+- [x] 90 temas de 12 palabras en español, escritos con IA (se declaran a KDP), en `temas/es.toml` (2-ene)
+- [x] Segundo libro generado: `salida/sopas-para-un-rato` (90 sopas, 137 páginas) (2-ene); falta probador, ficha y aprobación de Alan
+- [ ] Antes de la primera sopa: Alan revisa `prohibidas/propias-es.txt` y los temas
+- [x] Mercado de amazon.es mirado: `wiki/mercado-pasatiempos-amazon-es.md`. Un libro casi igual al nuestro no muestra ventas (2-ene)
+- [ ] Alan: decidir si el primer libro lleva algo que lo diferencie (historia, mensaje oculto...)
+- [x] A Alan le gusta "Misterios para un rato": casos de deducción creados y comprobados por software (2-ene)
+- [x] Prototipo de 5 casos en `worst-seller/misterios/`: 1.000 casos al azar sin fallos (2-ene, probado por el desarrollador; Claude repitió la prueba corta)
+- [ ] Alan: resolver los 5 casos (`misterios/salida/muestra-1.pdf`) y decir si enganchan. Si sí, para el libro: que dos pistas no basten
+  para dar con el culpable, más redacciones de pistas, soluciones mejor explicadas y 60 escenarios
 - [ ] Antes de publicar: preguntar a KDP por la dirección (GPSR) y mirar la marca "Sudoku" en TMview
-- [ ] Hacer a mano el primer libro
-- [ ] Preguntar al gestor las obligaciones antes de la primera venta
+- [x] Primer libro generado: `salida/sudokus-para-un-rato` (200 sudokus, 136 páginas, ninguno igual a los de las muestras) (2-ene)
+- [ ] Alan: revisar y aprobar el primer libro (`pasatiempos.sh aprobar`, que apunta sus sudokus para no repetirlos)
+- [ ] Alan: cuenta de KDP con identidad, banco y entrevista fiscal (no la tiene, 2-ene)
+- [ ] Ficha del primer libro: borrador en `worst-seller/fichas/sudokus-para-un-rato.md` (2-ene); falta que Alan la apruebe, precio y países
+- [ ] Subir interior y portada al visor de KDP, pedir la prueba impresa y revisarla antes de publicar
+- [ ] Preguntar al gestor las obligaciones antes de la primera venta (Alan; no se publica hasta marzo de 2027, a la vuelta de su viaje)
 - [x] Verificado en KDP (30-dic): 2 títulos nuevos por formato y semana; lo generado con IA se declara
 - [ ] Después: especificar y programar el bot (canal propio en Slack)
 
