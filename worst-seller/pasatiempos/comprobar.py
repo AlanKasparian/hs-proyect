@@ -44,6 +44,8 @@ from pypdf.generic import ContentStream, DictionaryObject, StreamObject
 AQUI = Path(__file__).resolve().parent
 NIVELES = ("facil", "medio", "dificil")
 MARGEN_LOMO, MARGEN = 36, 28.8  # puntos
+# Copia propia de cada formato (criterio 14): (ancho, alto, sopas por página de soluciones, columnas de esas sopas).
+FORMATOS = {"grande": (612, 792, 4, 2), "pequeno": (396, 612, 2, 1)}
 # Cuánto puede apartarse una letra del centro de su casilla (criterio 15), en puntos. En libros buenos el error
 # es solo de redondeo al escribir el PDF (medido: menos de 0,001). Por arriba manda el contorno de las soluciones,
 # que deja medio punto libre entre su trazo y las letras: con 0,1 no se llega a tocarlas.
@@ -491,7 +493,9 @@ def leer_fuente(fuente):
     desc = fuente["/FontDescriptor"].get_object() if "/FontDescriptor" in fuente else {}
     nombre = str(fuente["/BaseFont"]).split("+")[-1].lstrip("/")
     ofl = {p.stem for p in (AQUI / "fuentes").glob("*.ttf")}
-    if "/FontFile2" not in desc or nombre not in ofl or not (AQUI / "fuentes" / "OFL.txt").exists():
+    familia = nombre.split("-")[0]  # cada familia con su licencia; la de Atkinson se llama OFL.txt a secas
+    licencia = "OFL.txt" if familia == "AtkinsonHyperlegible" else f"OFL-{familia}.txt"
+    if "/FontFile2" not in desc or nombre not in ofl or not (AQUI / "fuentes" / licencia).exists():
         return None
     mapa = {}
     cmap = fuente["/ToUnicode"].get_object().get_data().decode("latin-1")
@@ -637,10 +641,10 @@ def se_tocan(a, b):
     return min(a[2], b[2]) - max(a[0], b[0]) > .01 and min(a[3], b[3]) - max(a[1], b[1]) > .01
 
 
-def ver_geometria(n, textos, marcos, rayas, marcas, mal):
+def ver_geometria(n, textos, marcos, rayas, marcas, hoja, mal):
     donde = f"página {n}"
     izq = MARGEN_LOMO if n % 2 else MARGEN
-    der = 612 - (MARGEN if n % 2 else MARGEN_LOMO)
+    der = hoja[0] - (MARGEN if n % 2 else MARGEN_LOMO)
     cajas_texto = sorted(((t["x0"], t["y0"], t["x1"], t["y1"]), t["s"]) for t in textos)
     cajas_raya = [caja_raya(r) for r in rayas]
     for m in marcos:
@@ -648,7 +652,7 @@ def ver_geometria(n, textos, marcos, rayas, marcas, mal):
                      ((m["x0"], m["y0"]), (m["x0"], m["y1"])), ((m["x1"], m["y0"]), (m["x1"], m["y1"]))):
             cajas_raya.append(caja_raya((a, b, m["w"])))
     for x0, y0, x1, y1 in [c for c, _ in cajas_texto] + cajas_raya + [caja_contorno(m) for m in marcas]:
-        if x0 < izq - .01 or x1 > der + .01 or y0 < MARGEN - .01 or y1 > 792 - MARGEN + .01:
+        if x0 < izq - .01 or x1 > der + .01 or y0 < MARGEN - .01 or y1 > hoja[1] - MARGEN + .01:
             mal.append(f"{donde}: criterio 15, algo se sale del margen ({x0:.0f},{y0:.0f})-({x1:.0f},{y1:.0f})")
             break
     for i, (a, s) in enumerate(cajas_texto):
@@ -665,7 +669,7 @@ def ver_geometria(n, textos, marcos, rayas, marcas, mal):
 
 
 def ver_rotulos(donde, textos, marcos, mal):
-    """Criterio 15: sobre cada solución, el hueco hasta la cuadrícula de arriba es al menos el doble que el
+    """Criterios 14 y 15: sobre cada cuadrícula que comparte página, el hueco hasta la cuadrícula de arriba es al menos el doble que el
     que separa el rótulo de la suya."""
     for m in marcos:
         def encima(c):
@@ -673,7 +677,7 @@ def ver_rotulos(donde, textos, marcos, mal):
 
         rotulos = [t for t in textos if encima(t) and t["base"] > m["y1"]]
         if not rotulos:
-            mal.append(f"{donde}: criterio 15, una solución sin rótulo encima")
+            mal.append(f"{donde}: criterio 15, una cuadrícula sin rótulo encima")
             continue
         t = min(rotulos, key=lambda t: t["base"])
         arriba = [o["y0"] for o in marcos if encima(o) and o["y0"] > m["y1"]]
@@ -686,10 +690,17 @@ def paginas_esperadas(libro):
     en orden de lectura (de arriba abajo y de izquierda a derecha) y cada ▦ es el sitio de una cuadrícula."""
     t = FIJOS[libro["idioma"]]
     tipo, lista = libro["tipo"], libro["pasatiempos"]
-    por = 6 if tipo == "sudoku" else 4
+    _, _, sopas_por_pagina, columnas_sopa = FORMATOS[libro["formato"]]
+    por, columnas = (6, 2) if tipo == "sudoku" else (sopas_por_pagina, columnas_sopa)
 
     def rotulo(p):
         return f"{t[tipo]} {p['numero']} · {t['niveles'][NIVELES.index(p['nivel'])]}"
+
+    pp = libro["por_pagina"]
+    de_pasatiempos = math.ceil(len(lista) / pp)
+
+    def ver_en(i):
+        return f"{t['pagina']} {3 + de_pasatiempos + i // por}"
 
     def rejilla(p, solucion):
         return {"rotulo": rotulo(p), **dibujo(p, solucion)}
@@ -705,9 +716,14 @@ def paginas_esperadas(libro):
                 marcas.add(frozenset({(f, c), (f + df * largo, c + dc * largo)}))
         return {"n": 15, "filas": p["cuadricula"], "marcas": marcas}
 
-    paginas = [(f"{libro['titulo']} {libro['autor']}", []), (f"{t['como']} {t[tipo + '_ayuda']}", [])]
-    for i, p in enumerate(lista):
-        s = f"{rotulo(p)} {t['pagina']} {3 + len(lista) + i // por}"
+    paginas = [(f"{libro['titulo']} {libro['edicion']} {libro['autor']}", []), (f"{t['como']} {t[tipo + '_ayuda']}", [])]
+    if pp == 2:  # dos por página, en orden: cada uno, su rótulo entero en una línea y debajo su cuadrícula
+        for i in range(0, len(lista), 2):
+            grupo = [{**rejilla(p, False), "rotulo": f"{rotulo(p)} · {ver_en(i + k)}"}
+                     for k, p in enumerate(lista[i:i + 2])]
+            paginas.append((" ".join(f"{g['rotulo']} ▦" for g in grupo), grupo))
+    for i, p in enumerate(lista if pp == 1 else ()):
+        s = f"{rotulo(p)} {ver_en(i)}"
         if tipo == "sopa":
             s += f" {p['tema']} ▦ " + " ".join(p["palabras"])
         else:
@@ -715,7 +731,7 @@ def paginas_esperadas(libro):
         paginas.append((s, [rejilla(p, False)]))
     for i in range(0, len(lista), por):
         grupo = lista[i:i + por]
-        filas = [grupo[k:k + 2] for k in range(0, len(grupo), 2)]  # dos por fila: rótulos y debajo cuadrículas
+        filas = [grupo[k:k + columnas] for k in range(0, len(grupo), columnas)]  # por fila: rótulos y debajo cuadrículas
         s = " ".join([t["soluciones"]] + [x for f in filas for x in [rotulo(p) for p in f] + ["▦"] * len(f)])
         paginas.append((s, [rejilla(p, True) for p in grupo]))
     return [(f"{s} {n}".split(), g) for n, (s, g) in enumerate(paginas, 1)]
@@ -750,7 +766,7 @@ def ver_rejilla(donde, esperada, marco, textos, rayas, marcas, puzzle, mal):
     letras = [t for t in textos if dentro((t["x0"] + t["x1"]) / 2, t["base"])]
     halladas = [[" "] * n for _ in range(n)]
     for t in letras:
-        c, f = (t["x0"] + t["x1"]) / 2 - x0, y1 - (t["base"] + .334 * t["tam"])
+        c, f = (t["x0"] + t["x1"]) / 2 - x0, y1 - (t["base"] + .3445 * t["tam"])
         col, fila = int(c // lado), int(f // lado)
         if puzzle and t["tam"] < 16:
             mal.append(f"{donde}: criterio 16, cuadrícula de pasatiempo a menos de 16 puntos")
@@ -774,11 +790,11 @@ def ver_rejilla(donde, esperada, marco, textos, rayas, marcas, puzzle, mal):
         bien &= all(abs((px - x0) % lado - lado / 2) <= .1 and abs((y1 - py) % lado - lado / 2) <= .1
                     for px, py in forma[:2])
         # Ni sobre sus letras ni sobre las vecinas. Medido en la tipografía de las cuadrículas, en partes del tamaño:
-        # desde el centro de la casilla, la tinta llega a 0,541 (tilde de la Ñ) y, en diagonal, a 0,525 (W); la
+        # desde el centro de la casilla, la tinta llega a 0,566 (tilde de la Ñ) y, en diagonal, a 0,518 (W); la
         # letra de la diagonal de al lado está a lado/√2. Los lados del contorno se meten algo hacia dentro.
         (a, b, radio), medios = forma, [((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) for p, q in zip(puntos, puntos[1:] + puntos[:1])]
-        if min(distancia_a(m, a, b) for m in medios) - ancho / 2 < .541 * tam \
-                or radio + ancho / 2 > lado / math.sqrt(2) - .525 * tam:
+        if min(distancia_a(m, a, b) for m in medios) - ancho / 2 < .566 * tam \
+                or radio + ancho / 2 > lado / math.sqrt(2) - .518 * tam:
             mal.append(f"{donde}: criterio 15, un contorno toca las letras")
         puestas.append(frozenset((int((y1 - py) // lado), int((px - x0) // lado)) for px, py in forma[:2]))
     if not bien or set(puestas) != esperada["marcas"] or len(puestas) != len(esperada["marcas"]):
@@ -798,17 +814,20 @@ def ver_pdf(libro, ruta, mal):
     if "/Outlines" in raiz and "/First" in raiz["/Outlines"]:
         mal.append("criterio 17: el PDF tiene marcadores")
     esperadas = paginas_esperadas(libro)
+    ancho, alto = hoja = FORMATOS[libro["formato"]][:2]
+    medida = "8,5x11" if libro["formato"] == "grande" else "5,5x8,5"
     total = len(lector.pages)
     if not 24 <= total <= 150:
         mal.append(f"criterio 17: {total} páginas, deben ser de 24 a 150")
     if total != len(esperadas):
         mal.append(f"criterios 14 y 17: el PDF tiene {total} páginas y deberían ser {len(esperadas)}")
     blancas = 0
+    de_pasatiempos = math.ceil(len(libro["pasatiempos"]) / libro["por_pagina"])
     for n, pagina in enumerate(lector.pages, 1):
         donde = f"página {n}"
         for caja in (pagina.mediabox, pagina.cropbox, pagina.trimbox, pagina.bleedbox):
-            if [float(v) for v in caja] != [0, 0, 612, 792]:
-                mal.append(f"{donde}: criterio 14, no mide 8,5x11 pulgadas sin sangrado")
+            if [float(v) for v in caja] != [0, 0, ancho, alto]:
+                mal.append(f"{donde}: criterio 14, no mide {medida} pulgadas sin sangrado")
                 break
         if pagina.get("/Rotate", 0) or "/UserUnit" in pagina:
             mal.append(f"{donde}: criterio 14, página girada o escalada")
@@ -820,7 +839,7 @@ def ver_pdf(libro, ruta, mal):
         blancas = blancas + 1 if len(textos) <= 1 and not marcos else 0
         if blancas == 5:
             mal.append(f"{donde}: criterio 17, más de 4 páginas en blanco seguidas")
-        ver_geometria(n, textos, marcos, rayas, marcas, mal)
+        ver_geometria(n, textos, marcos, rayas, marcas, hoja, mal)
         if not textos or textos[-1]["s"] != str(n) or textos[-1]["base"] > 60:
             mal.append(f"{donde}: criterio 17, falta su número de página")
         if n > len(esperadas):
@@ -831,9 +850,9 @@ def ver_pdf(libro, ruta, mal):
         usados = set()
         for esperada, marco in zip(rejillas, marcos):
             letras, suyas, sus_marcas = ver_rejilla(donde, esperada, marco, textos, rayas, marcas,
-                                                    n <= 2 + len(libro["pasatiempos"]), mal)
+                                                    n <= 2 + de_pasatiempos, mal)
             usados.update(map(id, letras + suyas + sus_marcas))
-        if n > 2 + len(libro["pasatiempos"]):
+        if n > 2 + de_pasatiempos or libro["por_pagina"] == 2:  # soluciones, o dos pasatiempos juntos
             ver_rotulos(donde, textos, marcos, mal)
         if any(id(x) not in usados for x in rayas + marcas):
             mal.append(f"{donde}: criterio 19, hay trazos fuera de las cuadrículas")
@@ -843,8 +862,15 @@ def ver_pdf(libro, ruta, mal):
         vistas += [(-round(m["y1"], 1), m["x0"], "▦") for m in marcos]
         vistas = " ".join(s for *_, s in sorted(vistas)).split()
         if n == 1:  # título (en negrita) y autor (sin ella): juntos se leen igual aunque una palabra cambie de sitio
-            for negrita, clave in ((True, "titulo"), (False, "autor")):
-                if " ".join(t["s"] for t in sueltos[:-1] if t["negrita"] == negrita).split() != libro[clave].split():
+            cuerpo = sorted(sueltos[:-1], key=lambda t: -t["base"])
+            finos = [t["s"] for t in cuerpo if not t["negrita"]]
+            # La edición es la primera línea sin negrita, entera y tal cual; debajo, el autor.
+            if libro["edicion"]:
+                if finos[:1] != [libro["edicion"]]:
+                    mal.append(f"{donde}: criterios 19 y 20, la edicion no está en su sitio")
+                finos = finos[1:]
+            for clave, visto in (("titulo", [t["s"] for t in cuerpo if t["negrita"]]), ("autor", finos)):
+                if " ".join(visto).split() != libro[clave].split():
                     mal.append(f"{donde}: criterios 19 y 20, el {clave} no está en su sitio")
         if vistas != palabras:
             dif = next((f"«{a}» por «{b}»" for a, b in zip(vistas, palabras) if a != b), "sobra o falta texto")
@@ -866,18 +892,33 @@ def comprobar(carpeta, registro=AQUI / "registro.txt"):
     sopa = libro["tipo"] == "sopa"
     claves = {"numero", "nivel"} | ({"tema", "palabras", "cuadricula", "solucion"} if sopa else {"pistas", "solucion"})
     if set(libro) != {"nombre", "tipo", "idioma", "titulo", "autor", "semilla", "cantidad", "pasatiempos",
-                      "sha256_pdf"} \
+                      "sha256_pdf", "formato", "por_pagina", "edicion"} \
             or set(libro["cantidad"]) != set(NIVELES) or any(set(p) != claves for p in libro["pasatiempos"]):
         mal.append("libro.json: tiene claves de más o de menos")
     # El nombre decide qué líneas del registro son de este libro.
     if libro["nombre"] != carpeta.resolve().name or not re.fullmatch(r"[\w-]+", libro["nombre"]) or type(libro["semilla"]) is not int:
         mal.append("libro.json: el nombre no es válido o no es el de su carpeta, o la semilla no es un entero")
     tipo, lista, cant = libro["tipo"], libro["pasatiempos"], libro["cantidad"]
+    ed = libro.get("edicion")
+    if not isinstance(ed, str):  # sin saber si la lleva no se sabe cómo debe ser la primera página
+        raise ValueError("libro.json no dice la edicion (vuelve a generar el libro)")
+    if len(ed) > 30 or ed != " ".join(ed.split()):
+        mal.append("libro.json: la edicion pasa de 30 caracteres o lleva espacios de más")
     if tipo not in ("sudoku", "sopa") or libro["idioma"] not in FIJOS:
         raise ValueError("tipo o idioma desconocido en libro.json")
+    # Sin formato no se sabe qué tamaño exigir: no se adivina.
+    if libro.get("formato") not in ("grande", "pequeno"):
+        raise ValueError("libro.json no dice un formato conocido (vuelve a generar el libro)")
     # Antes de construir la lista de niveles: una cantidad enorme escrita a mano agotaría la memoria.
-    if sum(cant.values()) > 150:
-        raise ValueError("libro.json pide más de 150 pasatiempos")
+    if sum(cant.values()) > 240:
+        raise ValueError("libro.json pide más de 240 pasatiempos")
+    # Igual que el formato: sin saber la paginación no se sabe qué páginas exigir.
+    pp = libro.get("por_pagina")
+    if type(pp) is not int or pp not in (1, 2) or pp == 2 and (tipo, libro["formato"]) != ("sudoku", "pequeno"):
+        raise ValueError("libro.json no dice una paginación admitida (vuelve a generar el libro)")
+    por = 6 if tipo == "sudoku" else FORMATOS[libro["formato"]][2]
+    if 2 + math.ceil(sum(cant.values()) / pp) + math.ceil(sum(cant.values()) / por) > 150:
+        raise ValueError("libro.json pide un libro de más de 150 páginas")
     if [p["nivel"] for p in lista] != [n for n in NIVELES for _ in range(cant[n])] \
             or [p["numero"] for p in lista] != list(range(1, len(lista) + 1)):
         mal.append("libro.json: la numeración o las cantidades por nivel no cuadran")

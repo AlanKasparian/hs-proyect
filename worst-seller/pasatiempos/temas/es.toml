@@ -1,0 +1,361 @@
+# Temas de «Sopas de letras para un rato»: 90 temas de 12 palabras, escritos para este libro.
+
+[[tema]]
+titulo = "Todos al tren"
+palabras = ["andén", "vagón", "billete", "revisor", "estación", "locomotora", "maquinista", "raíl", "túnel", "traviesa", "catenaria", "pasajero"]
+
+[[tema]]
+titulo = "Para mojar en el café"
+palabras = ["churro", "magdalena", "galleta", "cruasán", "rosquilla", "bizcocho", "tostada", "sobao", "ensaimada", "picatoste", "melindro", "napolitana"]
+
+[[tema]]
+titulo = "Pájaros de cada mañana"
+palabras = ["gorrión", "jilguero", "mirlo", "petirrojo", "golondrina", "vencejo", "verderón", "ruiseñor", "abubilla", "urraca", "carbonero", "lavandera"]
+
+[[tema]]
+titulo = "Juegos de patio"
+palabras = ["rayuela", "comba", "peonza", "canicas", "escondite", "pillapilla", "chapas", "tabas", "cromos", "pañuelo", "diábolo", "cometa"]
+
+[[tema]]
+titulo = "Un día en la playa"
+palabras = ["sombrilla", "toalla", "bañador", "chanclas", "crema solar", "flotador", "rastrillo", "tumbona", "colchoneta", "chiringuito", "arena", "nevera"]
+
+[[tema]]
+titulo = "La orquesta afina"
+palabras = ["violín", "violonchelo", "contrabajo", "oboe", "clarinete", "flauta", "trompeta", "trombón", "tuba", "arpa", "timbal", "batuta"]
+
+[[tema]]
+titulo = "Ríos de España"
+palabras = ["Ebro", "Duero", "Tajo", "Guadiana", "Guadalquivir", "Júcar", "Segura", "Miño", "Turia", "Genil", "Jarama", "Nervión"]
+
+[[tema]]
+titulo = "Hogar, dulce hogar"
+palabras = ["sofá", "sillón", "estantería", "lámpara", "alfombra", "cortina", "cojín", "cómoda", "vitrina", "taburete", "perchero", "espejo"]
+
+[[tema]]
+titulo = "De tapas"
+palabras = ["croqueta", "tortilla", "aceitunas", "boquerones", "ensaladilla", "banderilla", "montadito", "calamares", "bravas", "mejillones", "champiñones", "empanadilla"]
+
+[[tema]]
+titulo = "Oficios que casi no quedan"
+palabras = ["afilador", "sereno", "herrero", "pregonero", "farolero", "aguador", "lechero", "calderero", "cestero", "alfarero", "barquillero", "limpiabotas"]
+
+[[tema]]
+titulo = "Mirando al cielo"
+palabras = ["Mercurio", "Venus", "Marte", "Júpiter", "Saturno", "Neptuno", "asteroide", "cometa", "galaxia", "telescopio", "eclipse", "nebulosa"]
+
+[[tema]]
+titulo = "Flores para el balcón"
+palabras = ["geranio", "petunia", "clavel", "margarita", "hortensia", "begonia", "pensamiento", "azalea", "jazmín", "buganvilla", "gitanilla", "lavanda"]
+
+[[tema]]
+titulo = "Capitales de Europa"
+palabras = ["Lisboa", "París", "Roma", "Berlín", "Viena", "Atenas", "Dublín", "Varsovia", "Budapest", "Oslo", "Helsinki", "Bruselas"]
+
+[[tema]]
+titulo = "En la sala de espera"
+palabras = ["revista", "butaca", "paciencia", "turno", "silencio", "periódico", "recepción", "reloj", "cita", "conversación", "bostezo", "crucigrama"]
+
+[[tema]]
+titulo = "Sin perder el hilo"
+palabras = ["aguja", "dedal", "alfiler", "bobina", "tijeras", "cremallera", "botón", "dobladillo", "ganchillo", "pespunte", "hilván", "patrón"]
+
+[[tema]]
+titulo = "La huerta al sol"
+palabras = ["lechuga", "pepino", "calabacín", "berenjena", "alcachofa", "zanahoria", "espinaca", "acelga", "puerro", "rábano", "pimiento", "guisante"]
+
+[[tema]]
+titulo = "Una partida más"
+palabras = ["parchís", "dominó", "ajedrez", "damas", "tute", "brisca", "dados", "bingo", "cinquillo", "tablero", "cubilete", "naipes"]
+
+[[tema]]
+titulo = "Hoy, nubes y claros"
+palabras = ["lluvia", "tormenta", "granizo", "niebla", "rayo", "trueno", "relámpago", "arcoíris", "chubasco", "nevada", "escarcha", "bochorno"]
+
+[[tema]]
+titulo = "Vecinos del monte"
+palabras = ["lince", "lobo", "jabalí", "ciervo", "tejón", "nutria", "gineta", "rebeco", "meloncillo", "garduña", "marmota", "liebre"]
+
+[[tema]]
+titulo = "Cafelito de media mañana"
+palabras = ["cortado", "descafeinado", "capuchino", "manchado", "con leche", "taza", "cafetera", "espuma", "azucarillo", "cucharilla", "aroma", "expreso"]
+
+[[tema]]
+titulo = "Toda la familia"
+palabras = ["abuela", "padre", "hermana", "primo", "sobrina", "suegra", "cuñado", "nuera", "yerno", "nieto", "madrina", "bisabuelo"]
+
+[[tema]]
+titulo = "Pueblos con mucho encanto"
+palabras = ["Albarracín", "Ronda", "Cudillero", "Cadaqués", "Peñíscola", "Frigiliana", "Aínsa", "Besalú", "Trujillo", "Chinchón", "Mojácar", "Olite"]
+
+[[tema]]
+titulo = "Zafarrancho de limpieza"
+palabras = ["escoba", "fregona", "cubo", "recogedor", "plumero", "bayeta", "estropajo", "lejía", "aspiradora", "detergente", "trapo", "jabón"]
+
+[[tema]]
+titulo = "Fútbol de domingo"
+palabras = ["portería", "balón", "córner", "penalti", "árbitro", "delantero", "defensa", "silbato", "césped", "grada", "banquillo", "regate"]
+
+[[tema]]
+titulo = "Un cesto de fruta"
+palabras = ["melocotón", "albaricoque", "níspero", "chirimoya", "frambuesa", "mandarina", "membrillo", "papaya", "pomelo", "nectarina", "arándano", "paraguaya"]
+
+[[tema]]
+titulo = "Fiestas de pueblo"
+palabras = ["verbena", "charanga", "pregón", "tómbola", "farolillos", "gigantes", "cabezudos", "cohetes", "feria", "orquesta", "romería", "traca"]
+
+[[tema]]
+titulo = "Árboles con solera"
+palabras = ["encina", "roble", "alcornoque", "chopo", "olmo", "haya", "castaño", "abeto", "fresno", "sauce", "ciprés", "tejo"]
+
+[[tema]]
+titulo = "Antes de internet"
+palabras = ["casete", "disquete", "tocadiscos", "vinilo", "télex", "gramola", "transistor", "diapositiva", "carrete", "telegrama", "cabina", "dial"]
+
+[[tema]]
+titulo = "Vuelta al cole"
+palabras = ["pupitre", "pizarra", "tiza", "estuche", "cuaderno", "recreo", "lapicero", "sacapuntas", "compás", "cartabón", "borrador", "maestra"]
+
+[[tema]]
+titulo = "Bajo el mar"
+palabras = ["pulpo", "medusa", "coral", "delfín", "estrella de mar", "erizo", "anémona", "morena", "tortuga", "ballena", "cachalote", "mantarraya"]
+
+[[tema]]
+titulo = "Cacharros de cocina"
+palabras = ["sartén", "cazuela", "espumadera", "colador", "rallador", "mortero", "batidora", "cucharón", "tostadora", "exprimidor", "abrelatas", "cazo"]
+
+[[tema]]
+titulo = "Islas de España"
+palabras = ["Mallorca", "Menorca", "Ibiza", "Formentera", "Tenerife", "La Palma", "La Gomera", "Lanzarote", "El Hierro", "La Graciosa", "Cabrera", "Tabarca"]
+
+[[tema]]
+titulo = "Que no pare el baile"
+palabras = ["pasodoble", "vals", "tango", "bolero", "chotis", "salsa", "cumbia", "merengue", "rumba", "polca", "mambo", "bachata"]
+
+[[tema]]
+titulo = "Cinco minutos más"
+palabras = ["almohada", "sábana", "manta", "colchón", "camisón", "siesta", "ronquido", "despertador", "edredón", "somier", "cabecero", "bostezo"]
+
+[[tema]]
+titulo = "Bichos pequeños"
+palabras = ["hormiga", "abeja", "libélula", "saltamontes", "escarabajo", "grillo", "mariposa", "avispa", "cigarra", "luciérnaga", "tijereta", "ciempiés"]
+
+[[tema]]
+titulo = "¿Falta mucho?"
+palabras = ["volante", "embrague", "acelerador", "retrovisor", "maletero", "claxon", "guantera", "parabrisas", "intermitente", "capó", "bujía", "neumático"]
+
+[[tema]]
+titulo = "Platos de cuchara"
+palabras = ["fabada", "cocido", "potaje", "gazpacho", "salmorejo", "lentejas", "puchero", "caldereta", "escudella", "marmitako", "purrusalda", "ajoblanco"]
+
+[[tema]]
+titulo = "Caja de herramientas"
+palabras = ["alicates", "llave inglesa", "taladro", "tenazas", "nivel", "lima", "serrucho", "tuerca", "tornillo", "berbiquí", "formón", "cepillo"]
+
+[[tema]]
+titulo = "Qué gran invento"
+palabras = ["bombilla", "imprenta", "rueda", "teléfono", "telégrafo", "radio", "cremallera", "submarino", "autogiro", "paraguas", "telescopio", "ascensor"]
+
+[[tema]]
+titulo = "Un paseo por el bosque"
+palabras = ["helecho", "musgo", "sendero", "ardilla", "bellota", "hojarasca", "arroyo", "tronco", "corzo", "zarza", "búho", "piña"]
+
+[[tema]]
+titulo = "Todos los caminos llevan a Roma"
+palabras = ["legión", "senado", "acueducto", "calzada", "termas", "foro", "emperador", "toga", "cónsul", "anfiteatro", "mosaico", "centurión"]
+
+[[tema]]
+titulo = "Por carta, como antes"
+palabras = ["sobre", "buzón", "cartero", "remite", "postal", "matasellos", "lacre", "destinatario", "posdata", "pluma", "paquete", "tintero"]
+
+[[tema]]
+titulo = "En la panadería"
+palabras = ["hogaza", "mollete", "chapata", "candeal", "panecillo", "harina", "levadura", "corteza", "amasar", "centeno", "obrador", "horno"]
+
+[[tema]]
+titulo = "Medalla de oro"
+palabras = ["natación", "esgrima", "judo", "remo", "tenis", "ciclismo", "atletismo", "gimnasia", "piragüismo", "halterofilia", "hípica", "waterpolo"]
+
+[[tema]]
+titulo = "Cumbres de casa"
+palabras = ["Teide", "Aneto", "Mulhacén", "Moncayo", "Gredos", "Guadarrama", "Pirineos", "Montserrat", "Cazorla", "Picos de Europa", "Peñalara", "Javalambre"]
+
+[[tema]]
+titulo = "El joyero"
+palabras = ["diamante", "rubí", "esmeralda", "zafiro", "topacio", "amatista", "ópalo", "turquesa", "granate", "jade", "cuarzo", "aguamarina"]
+
+[[tema]]
+titulo = "Palomitas, por favor"
+palabras = ["pantalla", "estreno", "tráiler", "guion", "director", "rodaje", "cámara", "montaje", "claqueta", "cartelera", "suspense", "subtítulos"]
+
+[[tema]]
+titulo = "Animales de la sabana"
+palabras = ["león", "jirafa", "cebra", "elefante", "hipopótamo", "rinoceronte", "gacela", "hiena", "guepardo", "leopardo", "avestruz", "impala"]
+
+[[tema]]
+titulo = "Cosas de la abuela"
+palabras = ["brasero", "tapete", "botijo", "costurero", "hule", "candil", "mecedora", "palangana", "molinillo", "fresquera", "aparador", "sifón"]
+
+[[tema]]
+titulo = "El armario de las especias"
+palabras = ["canela", "comino", "azafrán", "pimentón", "albahaca", "tomillo", "romero", "nuez moscada", "jengibre", "cúrcuma", "cardamomo", "estragón"]
+
+[[tema]]
+titulo = "Marineros de agua dulce"
+palabras = ["proa", "popa", "timón", "ancla", "vela", "mástil", "babor", "estribor", "camarote", "brújula", "cubierta", "quilla"]
+
+[[tema]]
+titulo = "Gramática sin miedo"
+palabras = ["verbo", "adjetivo", "adverbio", "pronombre", "sustantivo", "preposición", "conjunción", "sujeto", "predicado", "tilde", "sílaba", "diéresis"]
+
+[[tema]]
+titulo = "Nieve y buen abrigo"
+palabras = ["esquí", "trineo", "telesilla", "bufanda", "guantes", "gorro", "ventisca", "muñeco", "iglú", "copo", "raquetas", "refugio"]
+
+[[tema]]
+titulo = "Quesos de por aquí"
+palabras = ["manchego", "cabrales", "idiazábal", "mahón", "roncal", "zamorano", "torta del Casar", "gamonéu", "majorero", "burgos", "casín", "arzúa"]
+
+[[tema]]
+titulo = "Pasen y vean"
+palabras = ["payaso", "trapecista", "malabarista", "carpa", "acróbata", "equilibrista", "mago", "funambulista", "trampolín", "redoble", "zancos", "aplauso"]
+
+[[tema]]
+titulo = "Países de África"
+palabras = ["Marruecos", "Egipto", "Kenia", "Senegal", "Nigeria", "Angola", "Namibia", "Etiopía", "Ghana", "Tanzania", "Mozambique", "Botsuana"]
+
+[[tema]]
+titulo = "Manos de jardinero"
+palabras = ["regadera", "maceta", "azada", "manguera", "abono", "semilla", "esqueje", "césped", "seto", "carretilla", "injerto", "invernadero"]
+
+[[tema]]
+titulo = "Castillos y caballeros"
+palabras = ["almena", "foso", "torreón", "armadura", "lanza", "yelmo", "estandarte", "mazmorra", "adarve", "torneo", "muralla", "escudero"]
+
+[[tema]]
+titulo = "Rondalla y fiesta"
+palabras = ["gaita", "castañuelas", "bandurria", "laúd", "dulzaina", "pandereta", "zambomba", "chistu", "tamboril", "guitarra", "timple", "rabel"]
+
+[[tema]]
+titulo = "En la pescadería"
+palabras = ["merluza", "sardina", "lubina", "dorada", "bacalao", "rodaballo", "lenguado", "salmonete", "trucha", "caballa", "besugo", "jurel"]
+
+[[tema]]
+titulo = "Con regla y compás"
+palabras = ["triángulo", "cuadrado", "rombo", "esfera", "cubo", "cilindro", "pirámide", "hexágono", "trapecio", "diámetro", "vértice", "óvalo"]
+
+[[tema]]
+titulo = "De la cabeza a los pies"
+palabras = ["frente", "barbilla", "codo", "rodilla", "tobillo", "hombro", "muñeca", "cadera", "pestaña", "pulgar", "espalda", "talón"]
+
+[[tema]]
+titulo = "Aeropuerto, con tiempo"
+palabras = ["maleta", "pasaporte", "embarque", "azafata", "piloto", "despegue", "aterrizaje", "escala", "aduana", "retraso", "terminal", "cabina"]
+
+[[tema]]
+titulo = "De setas con la cesta"
+palabras = ["níscalo", "champiñón", "boletus", "rebozuelo", "colmenilla", "seta de cardo", "seta de chopo", "parasol", "senderuela", "negrilla", "gurumelo", "pie azul"]
+
+[[tema]]
+titulo = "Antes del euro"
+palabras = ["peseta", "duro", "maravedí", "doblón", "escudo", "ducado", "céntimo", "sestercio", "denario", "dracma", "hucha", "calderilla"]
+
+[[tema]]
+titulo = "Palabras que da gusto decir"
+palabras = ["cachivache", "tiquismiquis", "rimbombante", "zascandil", "patidifuso", "birlibirloque", "chiribita", "recoveco", "cuchipanda", "runrún", "zarandaja", "perendengue"]
+
+[[tema]]
+titulo = "Navidad en casa"
+palabras = ["turrón", "villancico", "espumillón", "guirnalda", "aguinaldo", "roscón", "lotería", "cabalgata", "uvas", "campanadas", "abeto", "belén"]
+
+[[tema]]
+titulo = "Según sopla el viento"
+palabras = ["levante", "poniente", "tramontana", "cierzo", "siroco", "alisio", "galerna", "terral", "mistral", "lebeche", "ábrego", "céfiro"]
+
+[[tema]]
+titulo = "Verbos con delantal"
+palabras = ["sofreír", "hervir", "rehogar", "picar", "escurrir", "rebozar", "gratinar", "adobar", "guisar", "pochar", "macerar", "hornear"]
+
+[[tema]]
+titulo = "Postales de España"
+palabras = ["Alhambra", "Giralda", "Mezquita", "Escorial", "Alcázar", "Acueducto", "Aljafería", "Altamira", "Medina Azahara", "Numancia", "Torre del Oro", "Generalife"]
+
+[[tema]]
+titulo = "Silencio, se lee"
+palabras = ["novela", "poesía", "estante", "lector", "préstamo", "cuento", "marcapáginas", "enciclopedia", "prólogo", "índice", "portada", "catálogo"]
+
+[[tema]]
+titulo = "Fondo de armario"
+palabras = ["camisa", "falda", "pantalón", "chaqueta", "abrigo", "jersey", "vestido", "blusa", "calcetines", "corbata", "chaleco", "gabardina"]
+
+[[tema]]
+titulo = "La tabla periódica"
+palabras = ["hierro", "cobre", "oxígeno", "hidrógeno", "helio", "carbono", "nitrógeno", "calcio", "plata", "mercurio", "titanio", "aluminio"]
+
+[[tema]]
+titulo = "Jaleo en el Olimpo"
+palabras = ["Zeus", "Hera", "Atenea", "Apolo", "Poseidón", "Hermes", "Ulises", "Minotauro", "Ícaro", "Perseo", "Ariadna", "Pandora"]
+
+[[tema]]
+titulo = "De camping"
+palabras = ["tienda", "linterna", "mochila", "hamaca", "cantimplora", "hoguera", "esterilla", "piqueta", "hornillo", "parcela", "caravana", "mosquitera"]
+
+[[tema]]
+titulo = "Regalos del árabe"
+palabras = ["aceite", "alcalde", "almohada", "azotea", "alcoba", "aljibe", "azúcar", "arroba", "noria", "acequia", "jarabe", "alcachofa"]
+
+[[tema]]
+titulo = "Heladería en agosto"
+palabras = ["vainilla", "chocolate", "turrón", "stracciatella", "avellana", "cucurucho", "tarrina", "granizado", "sorbete", "barquillo", "horchata", "limón"]
+
+[[tema]]
+titulo = "Formas del paisaje"
+palabras = ["valle", "colina", "meseta", "llanura", "acantilado", "laguna", "cascada", "glaciar", "desierto", "delta", "marisma", "cráter"]
+
+[[tema]]
+titulo = "Con duende"
+palabras = ["bulerías", "soleá", "alegrías", "fandango", "seguiriya", "tientos", "malagueña", "farruca", "granaína", "martinete", "petenera", "guajira"]
+
+[[tema]]
+titulo = "A orillas del Nilo"
+palabras = ["faraón", "papiro", "pirámide", "esfinge", "jeroglífico", "obelisco", "escriba", "dinastía", "Cleopatra", "Luxor", "Karnak", "Menfis"]
+
+[[tema]]
+titulo = "Me quito el sombrero"
+palabras = ["boina", "chistera", "bombín", "gorra", "pamela", "tricornio", "birrete", "turbante", "visera", "barretina", "capucha", "canotier"]
+
+[[tema]]
+titulo = "Faenas del campo"
+palabras = ["siembra", "cosecha", "vendimia", "trilla", "arado", "olivar", "trigo", "cebada", "siega", "barbecho", "girasol", "rebaño"]
+
+[[tema]]
+titulo = "Capitales de provincia"
+palabras = ["Segovia", "Cuenca", "Soria", "Teruel", "Huesca", "Zamora", "Ávila", "Toledo", "Jaén", "Lugo", "Cáceres", "Murcia"]
+
+[[tema]]
+titulo = "Cosas que se sienten"
+palabras = ["alegría", "calma", "nostalgia", "ilusión", "ternura", "entusiasmo", "curiosidad", "gratitud", "asombro", "serenidad", "esperanza", "orgullo"]
+
+[[tema]]
+titulo = "Arriba el telón"
+palabras = ["butaca", "escenario", "camerino", "apuntador", "ensayo", "comedia", "decorado", "entreacto", "taquilla", "bambalinas", "foco", "aplauso"]
+
+[[tema]]
+titulo = "En el laboratorio"
+palabras = ["microscopio", "probeta", "matraz", "bata", "pipeta", "átomo", "fórmula", "imán", "embudo", "experimento", "balanza", "termómetro"]
+
+[[tema]]
+titulo = "Mirando hacia arriba"
+palabras = ["arco", "columna", "cúpula", "capitel", "bóveda", "pilar", "cornisa", "balcón", "claustro", "dintel", "friso", "azotea"]
+
+[[tema]]
+titulo = "Palabras que cruzaron el mar"
+palabras = ["chocolate", "tomate", "puma", "maíz", "canoa", "huracán", "hamaca", "aguacate", "chicle", "iguana", "barbacoa", "cóndor"]
+
+[[tema]]
+titulo = "Maravillas con mucha cola"
+palabras = ["Coliseo", "Partenón", "Petra", "Taj Mahal", "Stonehenge", "Kremlin", "Chichén Itzá", "Torre Eiffel", "Angkor Wat", "Gran Muralla", "Versalles", "Pompeya"]
+
+[[tema]]
+titulo = "El Camino, paso a paso"
+palabras = ["peregrino", "albergue", "credencial", "bordón", "vieira", "flecha", "etapa", "Roncesvalles", "Ponferrada", "Sarria", "Obradoiro", "Astorga"]

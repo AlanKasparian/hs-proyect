@@ -1,0 +1,13 @@
+# MUESTRA del formato pequeño: no publicar.
+tipo = "sopa"
+formato = "pequeno"
+idioma = "es"
+titulo = "Sopas de letras para un rato"
+autor = "Worst Seller Studio"  # nombre provisional
+semilla = 2027
+temas = "../temas/prueba-es.toml"
+
+[cantidad]
+facil = 6
+medio = 6
+dificil = 6

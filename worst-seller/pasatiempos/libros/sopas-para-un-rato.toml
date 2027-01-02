@@ -1,0 +1,14 @@
+# Sopas de letras de la colección "<JUEGO> para un rato". Candidato: falta que Alan lo apruebe.
+# No cambiar la semilla ni los temas después de publicar: con ellos se vuelve a crear exactamente el mismo libro.
+tipo = "sopa"
+formato = "pequeno"
+idioma = "es"
+titulo = "Sopas de letras para un rato"
+autor = "Worst Seller Studio"
+semilla = 20270302
+temas = "../temas/es.toml"
+
+[cantidad]
+facil = 30
+medio = 30
+dificil = 30

@@ -10,7 +10,10 @@ Diseño y motivos: `../diseno-pasatiempos.md`. Todo vive en `worst-seller/pasati
 - `./pasatiempos.sh aprobar salida/X`: comprueba y, solo si pasa, añade sus sudokus a `registro.txt`.
 
 Cada `libros/X.toml`: tipo (`sudoku` o `sopa`), idioma (`es` o `en`), título, autor, semilla, cantidad
-por nivel y, en las sopas, el archivo de temas. Un libro lleva un solo tipo.
+por nivel y, en las sopas, el archivo de temas. Opcional: `formato`, `grande` (8,5x11 pulgadas, el que se
+usa si no se dice nada) o `pequeno` (5,5x8,5). Opcional, solo en sudokus de formato
+pequeño: `por_pagina`, 1 (si no se dice nada) o 2. Opcional: `edicion`, un texto de hasta 30 caracteres que sale
+bajo el título en la primera página. Un libro lleva un solo tipo.
 
 ## Criterios
 **Generales**
@@ -22,11 +25,11 @@ por nivel y, en las sopas, el archivo de temas. Un libro lleva un solo tipo.
    Al regenerar solo se cambian `libro.json` e `interior.pdf`: cualquier otro archivo de esa carpeta se
    conserva. Dos órdenes a la vez sobre el mismo libro o sobre `registro.txt` no pierden ni repiten nada:
    la segunda espera o se niega con un error claro.
-   Un libro pide como mucho 150 pasatiempos (no caben más en 150 páginas). Un archivo desmesurado también da `ERROR:`, sin gastar más de 1 GB de memoria.
+   Un libro pide como mucho 240 pasatiempos y no pasa de 150 páginas (con dos por página, unos 222). Un archivo desmesurado también da `ERROR:`, sin gastar más de 1 GB de memoria.
    El nombre del TOML solo lleva letras, números, guiones y guiones bajos. Si se interrumpe (Ctrl-C o
    `kill`), sale sin traza y no deja procesos vivos; con `kill -9`, los procesos hijos acaban solos en
    menos de 10 segundos.
-4. Un libro de 96 sudokus se genera en menos de 5 minutos, y uno de 90 sopas, en menos de 2.
+4. Un libro de 96 sudokus, o de 200 repartidos entre los tres niveles, se genera en menos de 5 minutos, y uno de 90 sopas, en menos de 2.
 
    Todo texto se pasa a la forma Unicode NFC al leerlo: una tilde pegada desde un Mac puede venir como
    carácter aparte y se imprimiría desplazada. `comprobar` rechaza un `libro.json` que no esté en NFC.
@@ -61,15 +64,17 @@ por nivel y, en las sopas, el archivo de temas. Un libro lleva un solo tipo.
 13. La solución guardada marca las posiciones correctas de todas las palabras.
 
 **PDF**
-14. 8,5x11 pulgadas, blanco y negro, sin sangrado. Un pasatiempo por página. Soluciones al final: 6 sudokus
-    o 4 sopas por página. Cada pasatiempo dice su número, su nivel y la página de su solución.
+14. Tamaño exacto del formato elegido, blanco y negro, sin sangrado. Un pasatiempo por página, o dos con
+    `por_pagina = 2`: uno encima de otro, cada uno con su rótulo, claramente separados. Soluciones
+    al final: 6 sudokus por página; de sopas, 4 en el grande y 2 en el pequeño. Cada pasatiempo dice su número, su nivel y la página de su solución.
+    Un libro sin `formato` sale idéntico, en `interior.pdf`, al que salía antes de existir la opción.
 15. Nada se sale de los márgenes: 0,5 pulgadas por dentro (izquierda en las impares, derecha en las pares)
     y 0,4 en los demás lados. Nada se corta ni se solapa, tampoco con títulos o palabras largas.
     En las soluciones, cada palabra de una sopa se distingue de las que cruza (contorno propio, no una
     mancha gris, ni un solo contorno si comparten línea y letras), y el rótulo de cada solución queda claramente más cerca de su cuadrícula que de la de arriba. Ningún contorno
     toca la tinta de las letras, tampoco la cola de la Q, las esquinas de la W o la tilde de la Ñ.
     Cada letra y cada número están centrados en su casilla, en pasatiempos y soluciones.
-16. Todas las tipografías incrustadas y con licencia OFL incluida en el repo. Nada por debajo de 10 puntos;
+16. Todas las tipografías incrustadas y con licencia OFL incluida en el repo. El cero no va tachado. Nada por debajo de 10 puntos;
     números y letras de las cuadrículas de los pasatiempos, al menos 16.
 17. Páginas numeradas seguidas desde la 1, las impares a la derecha; nunca más de 4 en blanco seguidas.
     Total entre 24 y 150. Sin contraseña, marcadores, anotaciones ni transparencias.

@@ -1,0 +1,13 @@
+# MUESTRA del formato pequeño con dos sudokus por página: no publicar.
+tipo = "sudoku"
+formato = "pequeno"
+por_pagina = 2
+idioma = "es"
+titulo = "Sudokus para un rato"
+autor = "Worst Seller Studio"  # nombre provisional
+semilla = 2027
+
+[cantidad]
+facil = 70
+medio = 70
+dificil = 60

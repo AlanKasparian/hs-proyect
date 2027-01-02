@@ -3,10 +3,16 @@
 Libros infantiles (hasta 12 años: colorear y actividades) hechos con IA, revisados por Alan y
 publicados en Amazon KDP, que imprime y envía. Acordado el 2026-12-30.
 
+## Colección "<JUEGO> para un rato", de Worst Seller Studio (2-ene-2027)
+No se publica nada hasta marzo de 2027. Estado y pendientes, en `TODO.md`.
+- **Sudokus** y **Sopas de letras**: libros generados con `pasatiempos/`. Ficha de KDP en `fichas/`.
+- **Misterios**: prototipo de 5 casos en `misterios/` (`misterios.sh pdf 1`).
+
 ## Nichos (Alan, 1-ene-2027)
 Además de colorear y actividades infantiles: **cuentos ilustrados** y **pasatiempos para adultos**
 (crucigramas, sopas de letras y sudokus).
-Criterio: la opción legalmente más segura, aunque sea más lenta o cueste más.
+Criterio: evitar lo que pueda acabar en delito, multas o deudas serias. Un riesgo menor, como que cierren una
+cuenta, se avisa una vez y no frena el proyecto (Alan, 2-ene-2027).
 
 ## Reglas
 - Idiomas: inglés y español. Después se evalúan al menos 3 más, para los libros que vendan.
@@ -30,8 +36,8 @@ Criterio: la opción legalmente más segura, aunque sea más lenta o cueste más
 ## Anuncios (Sponsored Products)
 - Expectativa al principio: perder o empatar. Sirven para saber qué libro se vende.
 - Anunciar 1 o 2 libros en amazon.com, campaña automática, 1 $/día, puja ~0,20 $, "solo bajar".
-- A las 2 semanas: términos que venden a campaña manual; negativizar el resto. Pausar un término
-  tras unos 30 clics sin venta.
+- A las 4 semanas: términos que venden a campaña manual; negativizar el resto. Pausar un término
+  tras unos 30 clics sin venta. A los 2-3 meses, apagarlo si gasta más de lo que deja (propuesta, 1-ene).
 - Se segmenta a padres y adultos, nunca a niños. Colorear y actividades no pueden formar serie.
 
 ## Cifras de partida (30-dic)
@@ -54,8 +60,8 @@ Criterio: la opción legalmente más segura, aunque sea más lenta o cueste más
   sin IA. Un programa comprueba las soluciones y no necesitan depósito legal. Cuentos y crucigramas, después.
 
 ## Reglas legales ([detalle](../wiki/libros-legal.md))
-- **Claude Pro no vale para producir lo que se vende** (sus condiciones en la UE lo prohíben): clave de
-  API con límite de gasto, o sin IA. Imágenes, solo con [herramientas revisadas](../wiki/ia-uso-comercial.md).
+- **Claude Pro:** sus condiciones en la UE excluyen el uso comercial. Alan acepta ese riesgo (2-ene-2027) y se sigue con Pro.
+  Imágenes de otras herramientas, solo con [las revisadas](../wiki/ia-uso-comercial.md).
 - Pasatiempos: sin depósito legal. Cuentos: pedir el número antes de distribuir.
 - Nada para menores de 4 años.
 - Sin estilos de artistas vivos, personajes ni marcas. Definiciones de crucigrama propias.

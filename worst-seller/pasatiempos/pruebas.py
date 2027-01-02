@@ -217,14 +217,14 @@ class Configuracion(Base):
         (TMP / "libros/enorme.toml").write_text(SUDOKU.replace("= 17", "= 1" + "0" * 400), encoding="utf-8")
         r = orden("generar", "libros/enorme.toml")
         self.assertEqual(r.returncode, 1, r.stderr[-300:])
-        self.assertIn("ERROR: un libro pide como mucho 150", r.stderr)
+        self.assertIn("ERROR: un libro pide como mucho 240", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
         # Y escrita a mano en libro.json: comprobar no puede ponerse a construir una lista de ese tamaño.
         c = self.copia(SU)
         libro = leer(c)
         libro["cantidad"]["facil"] = 10**400
         (c / "libro.json").write_text(json.dumps(libro), encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "más de 150"):
+        with self.assertRaisesRegex(ValueError, "más de 240"):
             comprobar.comprobar(c, TMP / "registro.txt")
 
 
@@ -306,7 +306,93 @@ class Sudokus(Base):
         self.assertEqual(orden("comprobar", str(SU)).returncode, 2)
 
 
-class Sopas(Base):
+class Pequeno:
+    """Formato de 5,5x8,5. No es un TestCase aparte: cada clase corre en su propio proceso y ya son muchos, así
+    que se suma a la de sopas, que es corta."""
+
+    def test_pequeno_con_textos_largos(self):
+        # Lo más ancho que admite cada hueco: título y autor con palabras enormes, tema de dos líneas y 14
+        # palabras de 13 letras de las anchas.
+        largo = "Extraordinariamentesupercalifragilisticoespialidoso " + "palabra " * 12
+        rng = random.Random(1)
+        palabras = ["".join(rng.choice("MWÑOG") for _ in range(13)) for _ in range(14)]
+        (TMP / "temas/largo.toml").write_text(
+            f'[[tema]]\ntitulo = "{"WWWWWWWWW " * 5}"\npalabras = {json.dumps(palabras, ensure_ascii=False)}\n',
+            encoding="utf-8")
+        sopas = (f'tipo = "sopa"\nformato = "pequeno"\nidioma = "es"\ntitulo = "{largo}"\nautor = "{largo}"\n'
+                 'semilla = 1\ntemas = "../temas/largo.toml"\n[cantidad]\nmedio = 8\ndificil = 8\n')
+        sudokus = 'formato = "pequeno"\n' + SUDOKU.replace("Nadie", largo).replace('"es"', '"en"')
+        for nombre, toml, total in (("chico-sopa", sopas, 2 + 16 + 8), ("chico-sudoku", sudokus, 2 + 19 + 4)):
+            with self.subTest(nombre):
+                c = crear(nombre, toml)
+                self.assertEqual(comprobar.comprobar(c, TMP / "registro.txt"), [])
+                paginas = PdfReader(c / "interior.pdf").pages
+                self.assertEqual(len(paginas), total)
+                self.assertEqual({tuple(map(float, p.mediabox)) for p in paginas}, {(0, 0, 396, 612)})
+        # Una página con el tamaño del otro formato, y un libro.json que dice el formato que no es.
+        self.falla_pdf(c, lambda w: w.pages[3].__setitem__(
+            NameObject("/MediaBox"), ArrayObject([FloatObject(v) for v in (0, 0, 612, 792)])), "5,5x8,5")
+        self.falla_json(c, lambda b: b.update(formato="grande"), "8,5x11")
+
+    def test_formato_desconocido(self):
+        for valor in ('"mediano"', '"Pequeno"', "1", '["pequeno"]'):
+            with self.subTest(valor):
+                (TMP / "libros/formato.toml").write_text(f"formato = {valor}\n" + SUDOKU, encoding="utf-8")
+                r = orden("generar", "libros/formato.toml")
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn("ERROR: formato", r.stderr)
+                self.assertFalse((TMP / "salida/formato").exists())
+        for cambio in (lambda b: b.pop("formato"), lambda b: b.update(formato="mediano"),
+                       lambda b: b.update(formato=[])):
+            c = self.copia(SO)
+            libro = leer(c)
+            cambio(libro)
+            (c / "libro.json").write_text(json.dumps(libro, ensure_ascii=False), encoding="utf-8")
+            r = orden("comprobar", str(c))
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+
+    def test_sin_formato_es_el_grande(self):
+        sin = (TMP / "libros/sopa-es.toml").read_text(encoding="utf-8")
+        c = crear("sopa-es", 'formato = "grande"\n' + sin)
+        antes = (SO / "interior.pdf").read_bytes()
+        crear("sopa-es", sin)
+        self.assertEqual((c / "interior.pdf").read_bytes(), antes)
+        self.assertEqual(leer(c)["formato"], "grande")
+
+
+class Edicion:
+    """Como `Pequeno`: se suma a una clase corta para no abrir otro proceso."""
+
+    def test_edicion(self):
+        sin = (TMP / "libros/sopa-es.toml").read_text(encoding="utf-8")
+        for edicion in ("Volumen 1", "Edición verano", "W" * 30):
+            with self.subTest(edicion):
+                c = crear("edicion", f'formato = "pequeno"\nedicion = "{edicion}"\n' + sin)
+                self.assertEqual(comprobar.comprobar(c, TMP / "registro.txt"), [])
+                self.assertEqual(leer(c)["edicion"], edicion)
+                self.assertIn(edicion, PdfReader(c / "interior.pdf").pages[0].extract_text().split("\n"))
+        # Falseada en el JSON: otra, quitada, movida al autor o demasiado larga.
+        self.falla_json(c, lambda b: b.update(edicion="Volumen 2"), "la edicion no está en su sitio")
+        self.falla_json(c, lambda b: b.update(edicion=""), "el autor no está en su sitio")
+        self.falla_json(c, lambda b: b.update(edicion="W" * 31), "30 caracteres")
+        self.falla_json(SO, lambda b: b.update(edicion="Volumen 1"), "la edicion no está en su sitio")
+        for cambio in (lambda b: b.pop("edicion"), lambda b: b.update(edicion=1)):
+            with self.assertRaisesRegex(ValueError, "edicion"):
+                self.falla_json(c, cambio, "")
+        # Vacía es lo mismo que no ponerla: el mismo PDF, sin hueco.
+        vacia = crear("sopa-es", 'edicion = ""\n' + sin)
+        antes = (vacia / "interior.pdf").read_bytes()
+        crear("sopa-es", sin)
+        self.assertEqual((vacia / "interior.pdf").read_bytes(), antes)
+        for mala in ('"' + "W" * 31 + '"', '"   "', '"Volumen  1"', "1"):
+            with self.subTest(mala):
+                ruta = TMP / "libros/edicion.toml"
+                ruta.write_text(f"edicion = {mala}\n" + sin, encoding="utf-8")
+                with self.assertRaisesRegex(generar.Error, "edicion"):
+                    generar.leer_config(ruta)
+
+
+class Sopas(Pequeno, Edicion, Base):
     def test_fallos_en_el_json(self):
         def poner(b, i, casillas, texto):
             g = [list(f) for f in b["pasatiempos"][i]["cuadricula"]]
@@ -605,7 +691,58 @@ def vivo(pid):
         return False
 
 
-class Ronda3(Base):
+class DosPorPagina:
+    """`por_pagina = 2`. Como `Pequeno`, se suma a una clase corta para no abrir otro proceso."""
+
+    def test_dos_por_pagina(self):
+        toml = 'formato = "pequeno"\npor_pagina = 2\n' + SUDOKU.replace("facil = 17", "facil = 29")
+        c = crear("dos", toml)  # 31, impar: el mínimo que llega a las 24 páginas
+        self.assertEqual(comprobar.comprobar(c, TMP / "registro.txt"), [])
+        paginas = PdfReader(c / "interior.pdf").pages
+        self.assertEqual(len(paginas), 24)
+        self.assertEqual([p.extract_text().count("Sudoku ") for p in paginas[2:18]], [2] * 15 + [1])
+
+        def intercambiados(x, y, s, tam):  # en la primera página, el rótulo de cada uno sobre el otro
+            if "Solución" in s and s.startswith(("Sudoku 1 ", "Sudoku 2 ")):
+                y = 295 if s.startswith("Sudoku 1 ") else 568
+            return x, y
+
+        def lejos(x, y, s, tam):  # el rótulo del de abajo, pegado al de arriba
+            return x, 312 if "Solución" in s and s.startswith("Sudoku 2 ") else y
+
+        self.falla_dibujo(c, intercambiados, "no es el esperado")
+        self.falla_dibujo(c, lejos, "junto a su cuadrícula")
+        # Un libro.json que dice una paginación que no es la del PDF, o una que no existe.
+        self.falla_json(c, lambda b: b.update(por_pagina=1), "páginas y deberían")
+        for libro_de, cambio in ((c, lambda b: b.pop("por_pagina")), (c, lambda b: b.update(por_pagina=3)),
+                                 (c, lambda b: b.update(por_pagina="2")), (SU, lambda b: b.update(por_pagina=True)),
+                                 (SU, lambda b: b.update(por_pagina=2)),  # formato grande
+                                 (SO, lambda b: b.update(por_pagina=2))):
+            with self.assertRaisesRegex(ValueError, "paginación"):
+                self.falla_json(libro_de, cambio, "")
+
+    def test_limites(self):
+        ruta = TMP / "libros/limite.toml"
+        dos = 'formato = "pequeno"\npor_pagina = 2\n' + SUDOKU
+
+        def leer_toml(texto):  # solo la configuración: el límite salta antes de calcular ningún sudoku
+            ruta.write_text(texto, encoding="utf-8")
+            return generar.leer_config(ruta)
+
+        sopa = (TMP / "libros/sopa-es.toml").read_text(encoding="utf-8")
+        for malo, mensaje in (
+                (dos.replace("= 2\n", "= 3\n"), "1 o 2"), (dos.replace("= 2\n", "= true\n"), "1 o 2"),
+                ("por_pagina = 2\n" + SUDOKU, "solo vale"), ('formato = "pequeno"\npor_pagina = 2\n' + sopa, "solo vale"),
+                (dos.replace("= 17", "= 239"), "como mucho 240"), (dos.replace("= 17", "= 221"), "páginas")):
+            with self.subTest(mensaje), self.assertRaisesRegex(generar.Error, mensaje):
+                leer_toml(malo)
+        self.assertEqual(leer_toml(dos.replace("= 17", "= 220"))["por_pagina"], 2)  # 222: 150 páginas justas
+        for faciles, mensaje in ((239, "más de 240"), (221, "más de 150 páginas")):
+            with self.assertRaisesRegex(ValueError, mensaje):
+                self.falla_json(SU, lambda b: b["cantidad"].update(facil=faciles), "")
+
+
+class Ronda3(DosPorPagina, Base):
     def falla_dibujo(self, carpeta, mover, esperado):
         """Vuelve a pintar el PDF con el generador haciendo trampas: mover(x, y, texto, tamaño) -> (x, y)."""
         bueno = generar.texto

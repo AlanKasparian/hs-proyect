@@ -1,0 +1,9 @@
+# Textos de venta. Entre llaves, datos que salen del libro: {n}, {niveles}, {por_pagina}, {paginas}; en sopas, {temas} y {direcciones}.
+subtitulo = "Para el tren, la playa y la sala de espera"
+gancho = "¿Un rato libre?\nYa tienes plan."
+reclamos = [
+  "{n} sopas de letras de {temas}.",
+  "{niveles}.",
+  "{direcciones}",
+  "Todas las soluciones, al final del libro.",
+]

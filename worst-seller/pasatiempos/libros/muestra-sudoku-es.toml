@@ -1,0 +1,12 @@
+# MUESTRA del formato pequeño: no publicar.
+tipo = "sudoku"
+formato = "pequeno"
+idioma = "es"
+titulo = "Sudokus para un rato"
+autor = "Worst Seller Studio"  # nombre provisional
+semilla = 2027
+
+[cantidad]
+facil = 32
+medio = 32
+dificil = 32

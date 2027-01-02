@@ -44,14 +44,57 @@ import sopa
 import sudoku
 
 AQUI = Path(__file__).resolve().parent
-NORMAL, NEGRITA = "AtkinsonHyperlegible-Regular", "AtkinsonHyperlegible-Bold"
+# Fira Sans: el cero va sin tachar, el 1, el 7, el 6, el 8 y el 3 no se confunden, y sus letras son casi tan anchas
+# como las de la letra anterior, así que caben en las mismas casillas.
+NORMAL, NEGRITA = "FiraSans-Regular", "FiraSans-Bold"
 for _f in (NORMAL, NEGRITA):
     pdfmetrics.registerFont(TTFont(_f, AQUI / "fuentes" / f"{_f}.ttf"))
 
 NIVELES = ("facil", "medio", "dificil")
-POR_PAGINA = {"sudoku": 6, "sopa": 4}
-ANCHO, ALTO = 612, 792  # 8,5 x 11 pulgadas (72 puntos por pulgada)
-DENTRO, FUERA = 36, 28.8  # márgenes de 0,5 y 0,4 pulgadas
+DENTRO, FUERA = 36, 28.8  # márgenes de 0,5 y 0,4 pulgadas, iguales en los dos formatos
+# Medidas de cada formato, en puntos (72 por pulgada). El pequeño no es el grande encogido: la letra tiene un
+# mínimo, así que cada posición se calcula para su hoja. «y» se mide desde abajo y es la línea base del texto o el
+# borde de arriba de una cuadrícula.
+FORMATOS = {
+    "grande": {  # 8,5 x 11 pulgadas
+        "pagina": (612, 792),
+        "folio": (12, FUERA + 6),  # (tamaño, y)
+        "titulo": (40, 560), "autor": (18, 30),  # (tamaño, y) y (tamaño, aire bajo el título)
+        "como": (24, 700), "ayuda": (16, 650, 30, 8),  # (tamaño, y, sangría, líneas por párrafo)
+        "cabecera": (24, 730), "ver": (14, 706),  # «Sudoku 1 · Fácil» y «Solución en la página…»
+        "sudoku": (54, 30, 650),  # (lado de la casilla, cifra, y)
+        "tema": (18, 680), "sopa": (29, 20, 635),
+        "lista": (450, 3, 178, 22, 14),  # (ancho, columnas, y, interlínea, tamaño)
+        "soluciones": (20, 735), "rotulo": 12,
+        # Por página, dx: columnas respecto al centro; y: primer rótulo; paso: entre filas; hueco: rótulo-cuadrícula.
+        "sol_sudoku": {"por": 6, "dx": (-136, 136), "y": 708, "paso": 226, "hueco": 6, "lado": 21, "tam": 14},
+        # Casilla de 17,6 y letra de 10: el contorno pasa entre sus letras (tilde de la Ñ, esquinas de la
+        # W) y las de la diagonal de al lado, que está a solo 12,4 puntos.
+        "sol_sopa": {"por": 4, "dx": (-136, 136), "y": 700, "paso": 320, "hueco": 10, "lado": 17.6, "tam": 10},
+    },
+    "pequeno": {  # 5,5 x 8,5 pulgadas
+        "pagina": (396, 612),
+        "folio": (10, 31.5),  # lo más abajo que deja el margen: las dos sopas de soluciones llegan casi hasta él
+        "titulo": (30, 440), "autor": (15, 24),
+        "como": (20, 490), "ayuda": (14, 452, 8, 14),
+        "cabecera": (18, 495), "ver": (12, 475),
+        "sudoku": (36, 22, 458),  # 324 de ancho: todo lo que dejan los márgenes
+        # Con dos por página manda el alto: 26 es la casilla que deja sitio a dos rótulos, un aire claro entre
+        # los dos sudokus y el folio. «y»: borde de arriba de cada cuadrícula; «solo»: el impar, a media hoja.
+        # «hueco»: de la cuadrícula a la línea base de su rótulo.
+        "dos": {"lado": 26, "tam": 18, "y": (561, 288), "solo": 415, "hueco": 7, "rotulo": 12},
+        # La sopa llena la hoja: sus textos van más arriba que los del sudoku. Con casillas de 21,6, una letra de
+        # más de 16 tocaría el marco.
+        "cabecera_sopa": (18, 563), "ver_sopa": (12, 546),
+        "tema": (14, 524), "sopa": (21.6, 16, 494),
+        "lista": (324, 2, 150, 16.5, 13),
+        "soluciones": (12, 571.5), "rotulo": 10,
+        # 16,4 y no 16,5: así las líneas caen en décimas justas, que es a lo que redondea `comprobar`.
+        "sol_sudoku": {"por": 6, "dx": (-82, 82), "y": 548, "paso": 172, "hueco": 5, "lado": 16.4, "tam": 11},
+        # Una debajo de otra. 16,4 es casi la casilla más pequeña en la que un contorno no toca letras de 10.
+        "sol_sopa": {"por": 2, "dx": (0,), "y": 558, "paso": 265, "hueco": 4.75, "lado": 16.4, "tam": 10},
+    },
+}
 
 TEXTOS = {
     "es": {
@@ -124,8 +167,19 @@ def leer_config(ruta):
         raise Error("tipo debe ser «sudoku» o «sopa»")
     if c["tipo"] == "sopa":
         claves.add("temas")
+    c.setdefault("formato", "grande")  # las opcionales se guardan siempre en libro.json
+    c.setdefault("por_pagina", 1)
+    c.setdefault("edicion", "")  # vacía = sin edición
+    claves |= {"formato", "por_pagina", "edicion"}
     if set(c) != claves:
         raise Error(f"claves desconocidas: {sorted(set(c) - claves)}; faltan: {sorted(claves - set(c))}")
+    if c["formato"] not in ("grande", "pequeno"):  # una tupla, no el diccionario: admite que llegue una lista
+        raise Error("formato debe ser «grande» o «pequeno»")
+    pp = c["por_pagina"]
+    if type(pp) is not int or pp not in (1, 2):  # type: «true» y 2.0 no valen
+        raise Error("por_pagina debe ser 1 o 2")
+    if pp == 2 and (c["tipo"], c["formato"]) != ("sudoku", "pequeno"):
+        raise Error("por_pagina = 2 solo vale en sudokus de formato pequeno")
     if c["tipo"] == "sopa" and not isinstance(c["temas"], str):
         raise Error("temas debe ser la ruta de un archivo")
     if c["idioma"] not in ("es", "en"):
@@ -133,6 +187,10 @@ def leer_config(ruta):
     for k in ("titulo", "autor"):
         if not isinstance(c[k], str) or not c[k].strip():
             raise Error(f"{k} debe ser un texto no vacío")
+    ed = c["edicion"]
+    # Sin espacios de más: al componer la línea se perderían y el PDF ya no la llevaría tal cual.
+    if not isinstance(ed, str) or len(ed) > 30 or ed != " ".join(ed.split()):
+        raise Error("edicion debe ser un texto de hasta 30 caracteres, sin espacios repetidos ni en los extremos")
     cant = c["cantidad"]
     if type(c["semilla"]) is not int:
         raise Error("semilla debe ser un número entero")
@@ -144,9 +202,9 @@ def leer_config(ruta):
     total = sum(cant.values())
     # Antes de calcular nada: dividir un entero de cientos de cifras revienta con OverflowError. El mensaje no
     # lo repite, porque serían cientos de cifras.
-    if total > 150:
-        raise Error("un libro pide como mucho 150 pasatiempos")
-    paginas = 2 + total + math.ceil(total / POR_PAGINA[c["tipo"]])
+    if total > 240:
+        raise Error("un libro pide como mucho 240 pasatiempos")
+    paginas = 2 + math.ceil(total / pp) + math.ceil(total / FORMATOS[c["formato"]]["sol_" + c["tipo"]]["por"])
     if not 24 <= paginas <= 150:
         raise Error(f"el libro tendría {paginas} páginas y deben ser de 24 a 150")
     return c
@@ -268,8 +326,8 @@ def letras(lienzo, x, y, lado, filas, tam):
     for f, fila in enumerate(filas):
         for c, ch in enumerate(fila):
             if ch not in "0":
-                # 0,334 = media altura de las mayúsculas de esta letra
-                texto(lienzo, x + (c + .5) * lado, y - (f + .5) * lado - .334 * tam, ch, tam, centrado=True)
+                # 0,3445 = media altura de las mayúsculas de esta letra
+                texto(lienzo, x + (c + .5) * lado, y - (f + .5) * lado - .3445 * tam, ch, tam, centrado=True)
 
 
 def rejilla_sudoku(lienzo, x, y, lado, cifras, tam):
@@ -303,7 +361,7 @@ def rejilla_sopa(lienzo, x, y, lado, filas, tam, marcas=()):
     lienzo.setLineWidth(.6)
     for f, c, df, dc, n in marcas:
         contorno(lienzo, (x + (c + .5) * lado, y - (f + .5) * lado),
-                 (x + (c + dc * (n - 1) + .5) * lado, y - (f + df * (n - 1) + .5) * lado), .364 * lado)
+                 (x + (c + dc * (n - 1) + .5) * lado, y - (f + df * (n - 1) + .5) * lado), .372 * lado)
     lienzo.setLineWidth(1.5)
     lienzo.rect(x, y - 15 * lado, 15 * lado, 15 * lado)
     letras(lienzo, x, y, lado, filas, tam)
@@ -311,9 +369,11 @@ def rejilla_sopa(lienzo, x, y, lado, filas, tam, marcas=()):
 
 def pdf(libro, ruta):
     t, tipo, lista = TEXTOS[libro["idioma"]], libro["tipo"], libro["pasatiempos"]
-    por = POR_PAGINA[tipo]
+    m = FORMATOS[libro.get("formato", "grande")]
+    sol, (ancho_hoja, alto_hoja) = m["sol_" + tipo], m["pagina"]
+    por = sol["por"]
     # invariant: sin fecha ni identificador aleatorio. initialFontName: si no, cuela Helvetica sin incrustar.
-    lienzo = Canvas(str(ruta), pagesize=(ANCHO, ALTO), invariant=True, pageCompression=1,
+    lienzo = Canvas(str(ruta), pagesize=(ancho_hoja, alto_hoja), invariant=True, pageCompression=1,
                     initialFontName=NORMAL, initialFontSize=12)
     lienzo.setTitle(libro["titulo"])
     lienzo.setAuthor(libro["autor"])
@@ -323,62 +383,89 @@ def pdf(libro, ruta):
         nonlocal pagina
         pagina += 1
         izq = DENTRO if pagina % 2 else FUERA  # las impares van a la derecha: el lomo está a su izquierda
-        ancho = ANCHO - DENTRO - FUERA
+        ancho = ancho_hoja - DENTRO - FUERA
         return izq, ancho, izq + ancho / 2
 
     def cerrar():
         _, _, centro = margen
-        texto(lienzo, centro, FUERA + 6, str(pagina), 12, centrado=True)
+        texto(lienzo, centro, m["folio"][1], str(pagina), m["folio"][0], centrado=True)
         lienzo.showPage()
 
     margen = nueva()
     izq, ancho, centro = margen
-    y = parrafo(lienzo, centro, 560, libro["titulo"], NEGRITA, 40, ancho, 7, True)
-    parrafo(lienzo, centro, y - 30, libro["autor"], NORMAL, 18, ancho, 3, True)
+    y = parrafo(lienzo, centro, m["titulo"][1], libro["titulo"], NEGRITA, m["titulo"][0], ancho, 7, True)
+    if libro.get("edicion"):  # una sola línea: 30 caracteres caben siempre
+        y = parrafo(lienzo, centro, y, libro["edicion"], NORMAL, m["autor"][0], ancho, 1, True)
+    parrafo(lienzo, centro, y - m["autor"][1], libro["autor"], NORMAL, m["autor"][0], ancho, 3, True)
     cerrar()
     margen = nueva()
     izq, ancho, centro = margen
-    texto(lienzo, centro, 700, t["como"], 24, NEGRITA, True)
-    y = 650
+    texto(lienzo, centro, m["como"][1], t["como"], m["como"][0], NEGRITA, True)
+    tam, y, sangria, lineas = m["ayuda"]
     for p in t[f"ayuda_{tipo}"]:
-        y = parrafo(lienzo, izq + 30, y, p, NORMAL, 16, ancho - 60, 8) - 12
+        y = parrafo(lienzo, izq + sangria, y, p, NORMAL, tam, ancho - 2 * sangria, lineas) - 12
     cerrar()
 
-    for i, p in enumerate(lista):
+    pp = libro.get("por_pagina", 1)
+    de_pasatiempos = math.ceil(len(lista) / pp)  # las soluciones empiezan detrás
+
+    def ver_en(i):
+        return f"{t['pagina']} {3 + de_pasatiempos + i // por}"
+
+    def rotulo(p):
+        return f"{t[tipo]} {p['numero']} · {t[p['nivel']]}"
+
+    if pp == 2:
+        dos = m["dos"]
+        lado = dos["lado"]
+        for i in range(0, len(lista), 2):
+            margen = nueva()
+            centro = margen[2]
+            grupo = lista[i:i + 2]
+            for k, (p, y) in enumerate(zip(grupo, dos["y"] if len(grupo) == 2 else (dos["solo"],))):
+                # Todo el rótulo en una línea: cada línea de más le quitaría tamaño a las dos cuadrículas.
+                texto(lienzo, centro, y + dos["hueco"], f"{rotulo(p)} · {ver_en(i + k)}", dos["rotulo"],
+                      centrado=True)
+                rejilla_sudoku(lienzo, centro - 4.5 * lado, y, lado, p["pistas"], dos["tam"])
+            cerrar()
+
+    for i, p in enumerate(lista if pp == 1 else ()):
         margen = nueva()
         izq, ancho, centro = margen
-        texto(lienzo, centro, 730, f"{t[tipo]} {p['numero']} · {t[p['nivel']]}", 24, NEGRITA, True)
-        texto(lienzo, centro, 706, f"{t['pagina']} {3 + len(lista) + i // por}", 14, centrado=True)
+        tam, y = m.get(f"cabecera_{tipo}", m["cabecera"])
+        texto(lienzo, centro, y, rotulo(p), tam, NEGRITA, True)
+        tam, y = m.get(f"ver_{tipo}", m["ver"])
+        texto(lienzo, centro, y, ver_en(i), tam, centrado=True)
         if tipo == "sudoku":
-            rejilla_sudoku(lienzo, centro - 243, 650, 54, p["pistas"], 30)
+            lado, tam, y = m["sudoku"]
+            rejilla_sudoku(lienzo, centro - 4.5 * lado, y, lado, p["pistas"], tam)
         else:
-            parrafo(lienzo, centro, 680, p["tema"], NEGRITA, 18, ancho, 2, True)
-            rejilla_sopa(lienzo, centro - 217.5, 635, 29, p["cuadricula"], 20)
-            col = 450 / 3
+            parrafo(lienzo, centro, m["tema"][1], p["tema"], NEGRITA, m["tema"][0], ancho, 2, True)
+            lado, tam, y = m["sopa"]
+            rejilla_sopa(lienzo, centro - 7.5 * lado, y, lado, p["cuadricula"], tam)
+            ancho_lista, columnas, y, interlinea, tam_lista = m["lista"]
+            col = ancho_lista / columnas
             for k, palabra in enumerate(p["palabras"]):
-                _, tam = ajustar(palabra, NORMAL, 14, col - 10, 1)
-                texto(lienzo, centro - 225 + (k % 3 + .5) * col, 178 - (k // 3) * 22, palabra, tam, centrado=True)
+                _, tam = ajustar(palabra, NORMAL, tam_lista, col - 10, 1)
+                texto(lienzo, centro - ancho_lista / 2 + (k % columnas + .5) * col,
+                      y - (k // columnas) * interlinea, palabra, tam, centrado=True)
         cerrar()
 
     for inicio in range(0, len(lista), por):
         margen = nueva()
         izq, ancho, centro = margen
-        texto(lienzo, centro, 735, t["soluciones"], 20, NEGRITA, True)
+        texto(lienzo, centro, m["soluciones"][1], t["soluciones"], m["soluciones"][0], NEGRITA, True)
         for k, p in enumerate(lista[inicio:inicio + por]):
-            cx = centro + (-136 if k % 2 == 0 else 136)
-            rotulo = f"{t[tipo]} {p['numero']} · {t[p['nivel']]}"
+            cx = centro + sol["dx"][k % len(sol["dx"])]
+            # El aire sobre cada rótulo es mucho mayor que el de debajo: se ve a qué cuadrícula pertenece.
+            arriba = sol["y"] - (k // len(sol["dx"])) * sol["paso"]
+            texto(lienzo, cx, arriba, rotulo(p), m["rotulo"], centrado=True)
+            lado, tam, y = sol["lado"], sol["tam"], arriba - sol["hueco"]
             if tipo == "sudoku":
-                # 22 puntos de aire sobre cada rótulo y 3 por debajo: se ve a qué cuadrícula pertenece.
-                arriba = 708 - (k // 2) * 226
-                texto(lienzo, cx, arriba, rotulo, 12, centrado=True)
-                rejilla_sudoku(lienzo, cx - 94.5, arriba - 6, 21, p["solucion"], 14)
+                rejilla_sudoku(lienzo, cx - 4.5 * lado, y, lado, p["solucion"], tam)
             else:
-                arriba = 700 - (k // 2) * 320
-                texto(lienzo, cx, arriba, rotulo, 12, centrado=True)
                 marcas = [(*s, len(sopa.normalizar(w, libro["idioma"]))) for s, w in zip(p["solucion"], p["palabras"])]
-                # Casilla de 17,6 y letra de 10: el contorno pasa entre sus letras (tilde de la Ñ, esquinas de la
-                # W) y las de la diagonal de al lado, que está a solo 12,4 puntos.
-                rejilla_sopa(lienzo, cx - 132, arriba - 10, 17.6, p["cuadricula"], 10, marcas)
+                rejilla_sopa(lienzo, cx - 7.5 * lado, y, lado, p["cuadricula"], tam, marcas)
         cerrar()
     lienzo.save()
 

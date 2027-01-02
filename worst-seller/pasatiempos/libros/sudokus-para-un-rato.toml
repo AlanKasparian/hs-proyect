@@ -1,0 +1,14 @@
+# Primer libro de la colección "<JUEGO> para un rato". Candidato: falta que Alan lo apruebe.
+# No cambiar la semilla después de publicar: con ella se vuelve a crear exactamente el mismo libro.
+tipo = "sudoku"
+formato = "pequeno"
+por_pagina = 2
+idioma = "es"
+titulo = "Sudokus para un rato"
+autor = "Worst Seller Studio"
+semilla = 20270301
+
+[cantidad]
+facil = 70
+medio = 70
+dificil = 60
